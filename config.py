@@ -18,6 +18,12 @@ class Settings(BaseSettings):
     port: int = 8000
     admin_token: str = "atlas-vsu-2026"
 
+    # СУБД PostgreSQL (основное хранилище). Если строка пустая — используется резервный SQLite.
+    database_url: str = ""
+    db_pool_min: int = 2
+    db_pool_max: int = 10
+    db_file: str = ""
+
     llm_base_url: str = "https://api.groq.com/openai/v1"
     llm_api_key: str = ""
     llm_model: str = "openai/gpt-oss-120b"
@@ -25,7 +31,6 @@ class Settings(BaseSettings):
 
     nla_check_interval_min: int = 360
     reminder_check_interval_min: int = 60
-    db_file: str = ""
 
     @property
     def data_dir(self) -> Path:
@@ -36,12 +41,21 @@ class Settings(BaseSettings):
         return BASE_DIR / "static"
 
     @property
+    def sql_schema_path(self) -> Path:
+        return BASE_DIR / "sql" / "schema.sql"
+
+    @property
     def db_path(self) -> Path:
         if self.db_file:
             p = Path(self.db_file)
             p.parent.mkdir(parents=True, exist_ok=True)
             return p
         return BASE_DIR / "atlas.db"
+
+    @property
+    def use_postgres(self) -> bool:
+        url = self.database_url.strip().lower()
+        return url.startswith(("postgresql://", "postgres://"))
 
     @property
     def is_sovereign_llm(self) -> bool:

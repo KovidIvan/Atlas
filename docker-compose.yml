@@ -1,16 +1,39 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: atlas-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - atlas_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   atlas:
     build: .
     container_name: atlas-app
     restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
     env_file:
       - .env
     environment:
       - HOST=0.0.0.0
       - PORT=8005
-      - DB_FILE=/app/storage/atlas.db
+      - DATABASE_URL=postgresql://atlas:atlas_password@postgres:5432/atlas
     ports:
       - "8005:8005"
     volumes:
       - ./data:/app/data
-      - ./atlas_data:/app/storage
+
+volumes:
+  atlas_pgdata:

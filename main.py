@@ -30,8 +30,8 @@ logger = logging.getLogger("atlas.main")
 
 
 async def run_all() -> None:
-    await db.init_db()
     registry.reload()
+    await db.init_db()
 
     bot, dp = create_bot_and_dispatcher()
     set_active_bot(bot)
@@ -68,6 +68,7 @@ async def run_all() -> None:
             t.cancel()
         if bot is not None:
             await bot.session.close()
+        await db.close_db()
 
 
 if __name__ == "__main__":

@@ -12,39 +12,9 @@ from openai import AsyncOpenAI
 
 from config import persist_llm_config, settings
 from loader import registry
+from privacy import scrub_pii
 
 logger = logging.getLogger("atlas.ai")
-
-
-# --- Privacy Firewall (локальное обезличивание ПД до отправки в любой ИИ) ---
-# Порядок от точных форматов (карта, 14-значный ID, паспорт) к общим (телефон)
-_PII_PATTERNS: list[tuple[re.Pattern[str], str]] = [
-    # Email
-    (re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[СКРЫТО_EMAIL]"),
-    # Номера банковских карт (16 цифр с пробелами/дефисами или слитно)
-    (re.compile(r"(?<!\d)(?:\d{4}[\s\-]?){3}\d{4}(?!\d)"), "[СКРЫТО_КАРТА]"),
-    # Личный номер РБ (14 символов: 7 цифр + буква + 3 цифры + 2 буквы + цифра)
-    (re.compile(r"\b\d{7}[A-ZА-Я]\d{3}[A-ZА-Я]{2}\d\b", re.IGNORECASE), "[СКРЫТО_ИДЕНТИФИКАТОР]"),
-    # ПИНФЛ / 14-значный национальный идентификатор
-    (re.compile(r"(?<!\d)\d{14}(?!\d)"), "[СКРЫТО_ИДЕНТИФИКАТОР]"),
-    # Номера паспортов (РБ/РУз: 2 буквы + 7 цифр; КНР: E/G + 8 цифр; РФ: 4 цифры + 6 цифр)
-    (
-        re.compile(r"\b(?:[A-ZА-Я]{2}\s?\d{7}|[EG]\d{8}|\d{2}\s?\d{2}\s?\d{6})\b", re.IGNORECASE),
-        "[СКРЫТО_ПАСПОРТ]",
-    ),
-    # Телефоны (РБ, СНГ, международные: 10–15 цифр)
-    (re.compile(r"(?<!\d)(?:\+?\d[\s\-()]*){9,14}\d(?!\d)"), "[СКРЫТО_ТЕЛЕФОН]"),
-]
-
-
-def scrub_pii(text: str) -> tuple[str, int]:
-    """Удаляет персональные данные из текста до отправки во внешние сервисы (Закон РБ № 99-З)."""
-    scrubbed = text
-    total_hits = 0
-    for pattern, placeholder in _PII_PATTERNS:
-        scrubbed, count = pattern.subn(placeholder, scrubbed)
-        total_hits += count
-    return scrubbed, total_hits
 
 
 class VerifiedSource(BaseModel):

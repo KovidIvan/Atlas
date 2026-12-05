@@ -19,10 +19,13 @@ logger = logging.getLogger("atlas.web")
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    await db.init_db()
     registry.reload()
+    await db.init_db()
     ai.rag_index.rebuild()
-    yield
+    try:
+        yield
+    finally:
+        await db.close_db()
 
 
 app = FastAPI(
@@ -109,6 +112,7 @@ async def get_modules() -> dict:
             "pii_firewall": True,
             "sovereign_llm": settings.is_sovereign_llm,
             "law_ref": "Закон РБ № 99-З · Указ № 60",
+            "database": db.get_backend_info(),
         },
     }
 
@@ -492,6 +496,7 @@ async def admin_reply_ticket(
 async def admin_reload_modules(x_admin_token: str | None = Header(None)) -> dict:
     _require_admin(x_admin_token)
     counts = registry.reload()
+    await db.sync_reference_catalogs()
     ai.rag_index.rebuild()
     return {"ok": True, "loaded": counts, "rag_chunks": len(ai.rag_index.chunks)}
 
