@@ -179,7 +179,7 @@ _POI_INTENTS: list[tuple[str, re.Pattern[str], list[tuple[str, str]], bool, dict
             r"sayr|bog['‘’`]|xiyobon|公园|散步)",
             re.I,
         ),
-        [("leisure", "park"), ("leisure", "garden"), ("tourism", "viewpoint")],
+        [("leisure", "park"), ("leisure", "garden")],
         False,
         {"ru": "парки и скверы", "by": "паркі і скверы", "en": "parks", "uz": "bog‘lar", "zh": "parks"},
     ),
@@ -229,7 +229,7 @@ _POI_INTENTS: list[tuple[str, re.Pattern[str], list[tuple[str, str]], bool, dict
             r"dam\s+olish|ko['‘’`]?ngilochar|qayerga\s+borish|kino|娱乐|好玩|去哪玩|电影|保龄球|周末)",
             re.I,
         ),
-        [("amenity", "cinema"), ("amenity", "theatre"), ("leisure", "bowling_alley"), ("tourism", "museum"), ("amenity", "cafe")],
+        [("amenity", "cinema"), ("amenity", "theatre"), ("tourism", "museum")],
         False,
         {"ru": "развлечения и куда сходить", "by": "куды схадзіць", "en": "things to do", "uz": "dam olish joylari", "zh": "things to do"},
     ),
@@ -306,10 +306,10 @@ def detect_live_poi_intent(query: str) -> tuple[str, list[tuple[str, str]], bool
 
 async def _fetch_overpass_elements(bbox: str, tag_pairs: list[tuple[str, str]]) -> list[dict]:
     clauses = [f'node["{k}"="{v}"]({bbox});way["{k}"="{v}"]({bbox});' for k, v in tag_pairs]
-    overpass_ql = f'[out:json][timeout:6];({"".join(clauses)});out center;'
+    overpass_ql = f'[out:json][timeout:8];({"".join(clauses)});out center;'
     headers = {"User-Agent": _USER_AGENT}
 
-    async with httpx.AsyncClient(timeout=6.0, headers=headers) as client:
+    async with httpx.AsyncClient(timeout=8.5, headers=headers) as client:
         for endpoint in _OVERPASS_ENDPOINTS:
             try:
                 resp = await client.post(endpoint, data={"data": overpass_ql})
@@ -321,6 +321,76 @@ async def _fetch_overpass_elements(bbox: str, tag_pairs: list[tuple[str, str]]) 
             except Exception as exc:
                 logger.warning("Overpass mirror %s недоступен: %s", endpoint, exc)
     return []
+
+
+async def _fetch_nominatim_fallback(
+    city_ru: str,
+    kw_ru: str,
+    clat: float,
+    clon: float,
+    dlat: float,
+    dlon: float,
+) -> list[dict]:
+    """Резервный поиск через Nominatim OpenStreetMap, если Overpass перегружен или вернул пустой ответ."""
+    viewbox = f"{clon - dlon:.4f},{clat + dlat:.4f},{clon + dlon:.4f},{clat - dlat:.4f}"
+    # Для слишком широких фраз используем точный короткий запрос
+    short_kw = kw_ru.split(" и ")[0].strip()
+    search_queries = [f"{short_kw} {city_ru}"]
+    if short_kw.lower() in ("развлечения", "парки", "бытовые услуги"):
+        search_queries = [f"музей {city_ru}", f"парк {city_ru}"] if short_kw.lower() != "бытовые услуги" else [f"парикмахерская {city_ru}"]
+
+    headers = {"User-Agent": _USER_AGENT}
+    out_elements: list[dict] = []
+    async with httpx.AsyncClient(timeout=7.0, headers=headers) as client:
+        for q_text in search_queries:
+            try:
+                resp = await client.get(
+                    "https://nominatim.openstreetmap.org/search",
+                    params={
+                        "q": q_text,
+                        "format": "jsonv2",
+                        "addressdetails": 1,
+                        "extratags": 1,
+                        "bounded": 1,
+                        "viewbox": viewbox,
+                        "limit": 10,
+                    },
+                )
+                if resp.status_code != 200:
+                    continue
+                items = resp.json()
+                if not isinstance(items, list):
+                    continue
+                for item in items:
+                    try:
+                        lat = float(item["lat"])
+                        lon = float(item["lon"])
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    addr_obj = item.get("address") or {}
+                    extra = item.get("extratags") or {}
+                    name = (item.get("name") or "").strip()
+                    if not name:
+                        continue
+                    tags: dict[str, str] = {"name": name}
+                    street = addr_obj.get("road") or addr_obj.get("pedestrian") or ""
+                    if street:
+                        tags["addr:street"] = street
+                    house = addr_obj.get("house_number") or ""
+                    if house:
+                        tags["addr:housenumber"] = str(house)
+                    if extra.get("opening_hours"):
+                        tags["opening_hours"] = str(extra["opening_hours"])
+                    if extra.get("cuisine"):
+                        tags["cuisine"] = str(extra["cuisine"])
+                    if extra.get("diet:halal"):
+                        tags["diet:halal"] = str(extra["diet:halal"])
+                    if item.get("type"):
+                        tags["amenity"] = str(item["type"])
+                    out_elements.append({"lat": lat, "lon": lon, "tags": tags})
+            except Exception as exc:
+                logger.warning("Nominatim fallback (%s) недоступен: %s", q_text, exc)
+    return out_elements
 
 
 def _pick_place_name(tags: dict, lang: str) -> str:
@@ -397,6 +467,8 @@ async def search_osm_places(
     else:
         bbox = f"{clat - dlat:.4f},{clon - dlon:.4f},{clat + dlat:.4f},{clon + dlon:.4f}"
         elements = await _fetch_overpass_elements(bbox, tag_pairs)
+        if not elements:
+            elements = await _fetch_nominatim_fallback(city_ru, kw_map["ru"], clat, clon, dlat, dlon)
         if elements:
             _MEM_CACHE[cache_key] = (now, elements)
 

@@ -1082,10 +1082,67 @@ _LANG_NAMES = {
 }
 
 
-def _format_osm_live_answer(osm_res: LivePoiResult, dest_code: str, lcode: str) -> str:
+def _find_verified_leisure_card(
+    osm_res: LivePoiResult,
+    matched: list[tuple[float, RagChunk]],
+    dest_code: str,
+    university_id: str | None,
+) -> tuple[str, str] | None:
+    """Возвращает (title, content) проверенной карточки досуга из модулей «Атласа», если город совпадает."""
+    if osm_res.intent_key not in ("leisure", "parks", "culture"):
+        return None
+
+    city_low = osm_res.city_name.lower()
+
+    # 1. Ищем уже найденную RAG-карточку досуга
+    for _, ch in matched:
+        if ch.kind == "card" and "leisure" in ch.id.lower():
+            if not city_low or city_low in ch.title.lower() or city_low in ch.content.lower():
+                return ch.title, ch.content
+
+    # 2. Проверяем активный модуль вуза (только если город запроса совпадает с городом вуза)
+    uni = registry.universities.get(university_id or "") if university_id else None
+    if uni and (uni.city.lower() in city_low or city_low in uni.city.lower() or osm_res.city_name.lower() in {"vitebsk", "віцебск", "维捷布斯克"} and "витебск" in uni.city.lower() or osm_res.city_name.lower() in {"minsk", "мінск", "明斯克"} and "минск" in uni.city.lower()):
+        for card in uni.cards:
+            if "leisure" in card.id.lower():
+                return card.title, card.content
+
+    # 3. Если город — Витебск/Минск, подберём профильную карточку из любого загруженного вуза этой страны
+    for u in registry.universities.values():
+        if u.country_code.upper() != dest_code:
+            continue
+        u_city = u.city.lower()
+        same_city = (
+            u_city in city_low
+            or city_low in u_city
+            or (city_low in ("vitebsk", "віцебск", "维捷布斯克") and "витебск" in u_city)
+            or (city_low in ("minsk", "мінск", "明斯克") and "минск" in u_city)
+        )
+        if same_city:
+            for card in u.cards:
+                if "leisure" in card.id.lower():
+                    return card.title, card.content
+
+    # 4. Карточка досуга уровня страны (например, для Узбекистана)
+    country = registry.countries.get(dest_code)
+    if country:
+        for card in country.cards:
+            if "leisure" in card.id.lower():
+                return card.title, card.content
+    return None
+
+
+def _format_osm_live_answer(
+    osm_res: LivePoiResult,
+    matched: list[tuple[float, RagChunk]],
+    dest_code: str,
+    university_id: str | None,
+    lcode: str,
+) -> str:
     """
-    Детерминированно форматирует ответ по живым точкам OpenStreetMap на 5 языках.
-    LLM вообще не участвует в генерации названий/адресов заведений, поэтому галлюцинации исключены.
+    Детерминированно форматирует ответ по живым точкам OpenStreetMap (и проверенной карточке досуга
+    «Атласа» для общих вопросов о прогулках/отдыхе) на 5 языках.
+    LLM не участвует в генерации названий/адресов заведений, поэтому галлюцинации исключены.
     """
     dist_unit = {"ru": "км", "by": "км", "en": "km", "uz": "km", "zh": "公里"}.get(lcode, "км")
     all_link_text = {
@@ -1097,16 +1154,32 @@ def _format_osm_live_answer(osm_res: LivePoiResult, dest_code: str, lcode: str) 
     }.get(lcode, "Все места на Google Картах")
 
     city = osm_res.city_name
-    if osm_res.places:
-        header = {
-            "ru": f"Вот реальные места в г. {city} по живым данным OpenStreetMap (не придуманы ИИ; ниже прикреплены кнопки точного GPS-маршрута):",
-            "by": f"Вось рэальныя месцы ў г. {city} па жывых даных OpenStreetMap (не прыдуманы ШІ; ніжэй — кнопкі дакладнага GPS-маршруту):",
-            "en": f"Here are real places in {city} from live OpenStreetMap data (not invented by AI; exact GPS route buttons are attached below):",
-            "uz": f"OpenStreetMap jonli ma’lumotlari bo‘yicha {city} shahridagi haqiqiy joylar (AI to‘qimagan; quyida aniq GPS-yo‘nalish tugmalari bor):",
-            "zh": f"以下是通过 OpenStreetMap 实时检索到的 {city} 真实地点（非 AI 编造，下方附有精确 GPS 导航按钮）：",
-        }.get(lcode, f"Вот реальные места в г. {city} по живым данным OpenStreetMap (не придуманы ИИ; ниже прикреплены кнопки точного GPS-маршрута):")
+    leisure_card = _find_verified_leisure_card(osm_res, matched, dest_code, university_id)
+    lines: list[str] = []
 
-        lines = [header]
+    if leisure_card and lcode in ("ru", "by"):
+        c_title, c_content = leisure_card
+        lines.append(f"**{c_title}**\n{c_content}")
+
+    if osm_res.places:
+        header = (
+            {
+                "ru": f"\nТакже вот конкретные места в г. {city} по живым данным OpenStreetMap (ниже — кнопки точного GPS-маршрута):",
+                "by": f"\nТаксама вось канкрэтныя месцы ў г. {city} па жывых даных OpenStreetMap (ніжэй — кнопкі GPS-маршруту):",
+                "en": f"Here are real places in {city} from live OpenStreetMap data (not invented by AI; exact GPS route buttons are attached below):",
+                "uz": f"OpenStreetMap jonli ma’lumotlari bo‘yicha {city} shahridagi haqiqiy joylar (AI to‘qimagan; quyida aniq GPS-yo‘nalish tugmalari bor):",
+                "zh": f"以下是通过 OpenStreetMap 实时检索到的 {city} 真实地点（非 AI 编造，下方附有精确 GPS 导航按钮）：",
+            }.get(lcode)
+            if (leisure_card and lcode in ("ru", "by"))
+            else {
+                "ru": f"Вот реальные места в г. {city} по живым данным OpenStreetMap (не придуманы ИИ; ниже прикреплены кнопки точного GPS-маршрута):",
+                "by": f"Вось рэальныя месцы ў г. {city} па жывых даных OpenStreetMap (не прыдуманы ШІ; ніжэй — кнопкі дакладнага GPS-маршруту):",
+                "en": f"Here are real places in {city} from live OpenStreetMap data (not invented by AI; exact GPS route buttons are attached below):",
+                "uz": f"OpenStreetMap jonli ma’lumotlari bo‘yicha {city} shahridagi haqiqiy joylar (AI to‘qimagan; quyida aniq GPS-yo‘nalish tugmalari bor):",
+                "zh": f"以下是通过 OpenStreetMap 实时检索到的 {city} 真实地点（非 AI 编造，下方附有精确 GPS 导航按钮）：",
+            }.get(lcode)
+        )
+        lines.append(header or f"OpenStreetMap ({city}):")
         for p in osm_res.places[:6]:
             meta_parts = [x for x in (p.address, p.hours) if x]
             meta_parts.append(f"~{p.distance_km} {dist_unit}")
@@ -1114,18 +1187,27 @@ def _format_osm_live_answer(osm_res: LivePoiResult, dest_code: str, lcode: str) 
 
         if osm_res.search_maps_url:
             lines.append(f"\n[{all_link_text}]({osm_res.search_maps_url})")
-    else:
-        empty_msg = {
-            "ru": f"По живым данным OpenStreetMap сейчас не удалось получить точный список мест в г. {city} (или сервис временно недоступен). Я не выдумываю названия заведений от себя — откройте актуальный список с отзывами и часами работы напрямую:",
-            "by": f"Па жывых даных OpenStreetMap зараз не ўдалося атрымаць дакладны спіс месцаў у г. {city} (або сэрвіс часова недаступны). Я не прыдумляю назвы ўстаноў — адкрыйце актуальны спіс на карце:",
-            "en": f"Live OpenStreetMap data returned no exact matches for {city} right now (or the service is temporarily unavailable). I will not invent venue names — open the live list with reviews and hours directly:",
-            "uz": f"Hozircha OpenStreetMap orqali {city} bo‘yicha aniq joylar ro‘yxati olinmadi (yoki xizmat vaqtincha band). Taxminiy nomlar yozmayman — aktual ro‘yxatni xaritada oching:",
-            "zh": f"目前 OpenStreetMap 暂时未返回 {city} 的精确地点（或服务暂时不可用）。为避免编造店名，请直接打开实时地图查看：",
-        }.get(lcode, f"По живым данным OpenStreetMap сейчас не удалось получить точный список мест в г. {city}. Я не выдумываю названия заведений — откройте актуальный список напрямую:")
-
-        lines = [empty_msg]
+    elif leisure_card and lcode in ("ru", "by"):
         if osm_res.search_maps_url:
-            lines.append(f"[{all_link_text}]({osm_res.search_maps_url})")
+            lines.append(f"\n[{all_link_text}]({osm_res.search_maps_url})")
+    else:
+        if leisure_card:
+            c_title, c_content = leisure_card
+            lines.append(f"**{c_title}**\n{c_content}")
+            if osm_res.search_maps_url:
+                lines.append(f"\n[{all_link_text}]({osm_res.search_maps_url})")
+        else:
+            empty_msg = {
+                "ru": f"По живым данным OpenStreetMap сейчас не удалось получить точный список мест в г. {city} (или сервис временно недоступен). Я не выдумываю названия заведений от себя — откройте актуальный список с отзывами и часами работы напрямую:",
+                "by": f"Па жывых даных OpenStreetMap зараз не ўдалося атрымаць дакладны спіс месцаў у г. {city} (або сэрвіс часова недаступны). Я не прыдумляю назвы ўстаноў — адкрыйце актуальны спіс на карце:",
+                "en": f"Live OpenStreetMap data returned no exact matches for {city} right now (or the service is temporarily unavailable). I will not invent venue names — open the live list with reviews and hours directly:",
+                "uz": f"Hozircha OpenStreetMap orqali {city} bo‘yicha aniq joylar ro‘yxati olinmadi (yoki xizmat vaqtincha band). Taxminiy nomlar yozmayman — aktual ro‘yxatni xaritada oching:",
+                "zh": f"目前 OpenStreetMap 暂时未返回 {city} 的精确地点（或服务暂时不可用）。为避免编造店名，请直接打开实时地图查看：",
+            }.get(lcode, f"По живым данным OpenStreetMap сейчас не удалось получить точный список мест в г. {city}. Я не выдумываю названия заведений — откройте актуальный список напрямую:")
+
+            lines.append(empty_msg)
+            if osm_res.search_maps_url:
+                lines.append(f"[{all_link_text}]({osm_res.search_maps_url})")
 
     if osm_res.alcohol_query and dest_code == "BY":
         reminder = {
@@ -1274,7 +1356,7 @@ async def ask_aist(
         # ответ формируется детерминированно из живого OpenStreetMap без участия LLM.
         if osm_res is not None and not explicit_add:
             return AiAnswer(
-                answer=_format_osm_live_answer(osm_res, dest_code, lcode),
+                answer=_format_osm_live_answer(osm_res, matched, dest_code, university_id, lcode),
                 sources=[],
                 is_legal=False,
                 confident=True,
