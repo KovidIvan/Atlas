@@ -4215,12 +4215,12 @@
             restoreProfileOrDefault();
           }
         }
-        if (data.live_places && data.live_places.length) {
+        if ((data.live_places && data.live_places.length) || data.live_search_url) {
           const cityTag = data.live_city ? ` · ${escapeHtml(data.live_city)}` : "";
           const moreLink = data.live_search_url
             ? `<a target="_blank" rel="noopener" href="${escapeHtml(data.live_search_url)}">${escapeHtml(t("osmAllMapsLink"))}</a>`
             : "";
-          const rowsHtml = data.live_places.slice(0, 5).map(lp => {
+          const rowsHtml = (data.live_places || []).slice(0, 5).map(lp => {
             const metaParts = [];
             if (lp.address) metaParts.push(lp.address);
             if (lp.hours) metaParts.push(lp.hours);

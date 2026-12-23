@@ -1,5 +1,5 @@
-const STATIC_CACHE = "atlas-shell-v6";
-const RUNTIME_CACHE = "atlas-runtime-v6";
+const STATIC_CACHE = "atlas-shell-v7";
+const RUNTIME_CACHE = "atlas-runtime-v7";
 
 const PRECACHE_URLS = [
   "/app",

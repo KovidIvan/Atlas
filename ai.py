@@ -1082,6 +1082,64 @@ _LANG_NAMES = {
 }
 
 
+def _format_osm_live_answer(osm_res: LivePoiResult, dest_code: str, lcode: str) -> str:
+    """
+    Детерминированно форматирует ответ по живым точкам OpenStreetMap на 5 языках.
+    LLM вообще не участвует в генерации названий/адресов заведений, поэтому галлюцинации исключены.
+    """
+    dist_unit = {"ru": "км", "by": "км", "en": "km", "uz": "km", "zh": "公里"}.get(lcode, "км")
+    all_link_text = {
+        "ru": "Все места на Google Картах",
+        "by": "Усе месцы на Google Картах",
+        "en": "All places on Google Maps",
+        "uz": "Barcha joylar Google Xaritada",
+        "zh": "在 Google 地图查看全部地点",
+    }.get(lcode, "Все места на Google Картах")
+
+    city = osm_res.city_name
+    if osm_res.places:
+        header = {
+            "ru": f"Вот реальные места в г. {city} по живым данным OpenStreetMap (не придуманы ИИ; ниже прикреплены кнопки точного GPS-маршрута):",
+            "by": f"Вось рэальныя месцы ў г. {city} па жывых даных OpenStreetMap (не прыдуманы ШІ; ніжэй — кнопкі дакладнага GPS-маршруту):",
+            "en": f"Here are real places in {city} from live OpenStreetMap data (not invented by AI; exact GPS route buttons are attached below):",
+            "uz": f"OpenStreetMap jonli ma’lumotlari bo‘yicha {city} shahridagi haqiqiy joylar (AI to‘qimagan; quyida aniq GPS-yo‘nalish tugmalari bor):",
+            "zh": f"以下是通过 OpenStreetMap 实时检索到的 {city} 真实地点（非 AI 编造，下方附有精确 GPS 导航按钮）：",
+        }.get(lcode, f"Вот реальные места в г. {city} по живым данным OpenStreetMap (не придуманы ИИ; ниже прикреплены кнопки точного GPS-маршрута):")
+
+        lines = [header]
+        for p in osm_res.places[:6]:
+            meta_parts = [x for x in (p.address, p.hours) if x]
+            meta_parts.append(f"~{p.distance_km} {dist_unit}")
+            lines.append(f"- **{p.name}** ({' · '.join(meta_parts)})")
+
+        if osm_res.search_maps_url:
+            lines.append(f"\n[{all_link_text}]({osm_res.search_maps_url})")
+    else:
+        empty_msg = {
+            "ru": f"По живым данным OpenStreetMap сейчас не удалось получить точный список мест в г. {city} (или сервис временно недоступен). Я не выдумываю названия заведений от себя — откройте актуальный список с отзывами и часами работы напрямую:",
+            "by": f"Па жывых даных OpenStreetMap зараз не ўдалося атрымаць дакладны спіс месцаў у г. {city} (або сэрвіс часова недаступны). Я не прыдумляю назвы ўстаноў — адкрыйце актуальны спіс на карце:",
+            "en": f"Live OpenStreetMap data returned no exact matches for {city} right now (or the service is temporarily unavailable). I will not invent venue names — open the live list with reviews and hours directly:",
+            "uz": f"Hozircha OpenStreetMap orqali {city} bo‘yicha aniq joylar ro‘yxati olinmadi (yoki xizmat vaqtincha band). Taxminiy nomlar yozmayman — aktual ro‘yxatni xaritada oching:",
+            "zh": f"目前 OpenStreetMap 暂时未返回 {city} 的精确地点（或服务暂时不可用）。为避免编造店名，请直接打开实时地图查看：",
+        }.get(lcode, f"По живым данным OpenStreetMap сейчас не удалось получить точный список мест в г. {city}. Я не выдумываю названия заведений — откройте актуальный список напрямую:")
+
+        lines = [empty_msg]
+        if osm_res.search_maps_url:
+            lines.append(f"[{all_link_text}]({osm_res.search_maps_url})")
+
+    if osm_res.alcohol_query and dest_code == "BY":
+        reminder = {
+            "ru": "Напоминание: в Беларуси продажа алкоголя разрешена с 18 лет, а распитие алкоголя и пива на улицах, набережных и в парках вне заведений и летних террас запрещено (ст. 19.3 КоАП РБ).",
+            "by": "Напамін: у Беларусі продаж алкаголю дазволены з 18 гадоў, а распіццё алкаголю і піва на вуліцах, набярэжных і ў парках па-за ўстановамі забаронена (арт. 19.3 КоАП РБ).",
+            "en": "Reminder: in Belarus, alcohol sales are 18+ only, and drinking alcohol or beer on streets, embankments, or parks outside licensed venues/terraces is prohibited (Art. 19.3 of the Code of Administrative Offenses of Belarus).",
+            "uz": "Eslatma: Belarusda spirtli ichimliklar 18 yoshdan sotiladi; ko‘cha, qirg‘oq va bog‘larda (kafe/terrasadan tashqarida) ichish taqiqlanadi (Belarus Ma’muriy kodeksi 19.3-modda).",
+            "zh": "提醒：在白俄罗斯，酒精饮料仅限 18 岁以上购买；禁止在餐厅/露天座以外的街道、河岸或公园饮酒（白俄罗斯行政违法法典第 19.3 条）。",
+        }.get(lcode, "Напоминание: в Беларуси продажа алкоголя с 18 лет, а распитие на улицах и в парках вне заведений запрещено (ст. 19.3 КоАП РБ).")
+        lines.append(f"\n{reminder}")
+
+    return "\n".join(lines)
+
+
 async def ask_aist(
     question: str,
     destination: str | None = None,
@@ -1210,9 +1268,29 @@ async def ask_aist(
         live_places_list = osm_res.places if osm_res else []
         live_search_url = osm_res.search_maps_url if osm_res else ""
         live_city_name = osm_res.city_name if osm_res else ""
+        dest_code = (destination or "BY").upper()
+
+        # Жёсткий нулевой уровень галлюцинаций: для запросов о реальных заведениях/местах
+        # ответ формируется детерминированно из живого OpenStreetMap без участия LLM.
+        if osm_res is not None and not explicit_add:
+            return AiAnswer(
+                answer=_format_osm_live_answer(osm_res, dest_code, lcode),
+                sources=[],
+                is_legal=False,
+                confident=True,
+                escalate_to_university=False,
+                pii_redacted_count=pii_hits,
+                scrubbed_query=clean_q,
+                retrieved_chunks=len(matched),
+                topic="culture",
+                mode="verified_kb",
+                disclaimer="",
+                live_places=live_places_list[:6],
+                live_search_url=live_search_url,
+                live_city=live_city_name,
+            )
 
         if client is not None:
-            dest_code = (destination or "BY").upper()
             country = registry.countries.get(dest_code)
             uni = registry.universities.get(university_id or "") if university_id else None
             c_name = country.name if country else dest_code
