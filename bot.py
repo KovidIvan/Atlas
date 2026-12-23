@@ -318,6 +318,14 @@ async def handle_question(message: Message) -> None:
         parts.append(
             f"\n🔒 <i>Privacy Firewall скрыл персональные данные ({res.pii_redacted_count}) перед обработкой.</i>"
         )
+    if res.live_places:
+        parts.append(f"\n📍 <b>OpenStreetMap ({html.escape(res.live_city or 'карта')}):</b>")
+        for lp in res.live_places[:5]:
+            meta = " · ".join([x for x in (lp.address, lp.hours) if x])
+            meta_str = f" ({html.escape(meta)})" if meta else ""
+            parts.append(f"• <a href=\"{html.escape(lp.maps_url)}\">{html.escape(lp.name)}</a>{meta_str}")
+        if res.live_search_url:
+            parts.append(f"🔎 <a href=\"{html.escape(res.live_search_url)}\">Открыть все места в Google Картах</a>")
     if res.is_legal and res.sources:
         parts.append("\n<b>Нормативная основа:</b>")
         for s in res.sources:

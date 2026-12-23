@@ -1216,6 +1216,47 @@
       gap: 8px;
     }
 
+    /* Live OpenStreetMap places block in chat */
+    .osm-places-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .osm-places-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .osm-places-head a {
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .osm-places-head a:hover { text-decoration: underline; }
+    .osm-place-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 17px;
+    }
+    .osm-place-info { min-width: 0; }
+    .osm-place-name { font-weight: 600; color: var(--text-1); }
+    .osm-place-meta { font-size: 11.5px; color: var(--text-2); }
+    .md-body a { color: var(--accent); text-decoration: underline; }
+
     /* Rich markdown formatting in chat bubbles */
     .md-body p { margin: 0 0 8px 0; }
     .md-body p:last-child { margin-bottom: 0; }
@@ -2227,6 +2268,8 @@
         aiCardOpenBtn: "Открыть в чек-листе →",
         aiCardDue: "Срок:",
         aiCardPlace: "Где оформить:",
+        osmLiveTitle: "Живые точки OpenStreetMap",
+        osmAllMapsLink: "Все в Google Картах →",
         unitM: "м",
         unitKm: "км",
         cacheUpdatedTpl: "Кэш обновлён {stamp} · план, адреса, ЕРИП, карточки и SOS доступны без интернета",
@@ -2378,6 +2421,8 @@
         aiCardOpenBtn: "Адкрыць у чэк-лісце →",
         aiCardDue: "Тэрмін:",
         aiCardPlace: "Дзе аформіць:",
+        osmLiveTitle: "Жывыя кропкі OpenStreetMap",
+        osmAllMapsLink: "Усе ў Google Картах →",
         unitM: "м",
         unitKm: "км",
         cacheUpdatedTpl: "Кэш абноўлены {stamp} · план, адрасы, АРІП, карткі і SOS даступны без інтэрнэту",
@@ -2529,6 +2574,8 @@
         aiCardOpenBtn: "Open checklist →",
         aiCardDue: "Due:",
         aiCardPlace: "Where:",
+        osmLiveTitle: "Live OpenStreetMap places",
+        osmAllMapsLink: "All on Google Maps →",
         unitM: "m",
         unitKm: "km",
         cacheUpdatedTpl: "Cache updated {stamp} · plan, addresses, ERIP, cards and SOS available offline",
@@ -2680,6 +2727,8 @@
         aiCardOpenBtn: "Rejada ochish →",
         aiCardDue: "Muddat:",
         aiCardPlace: "Qayerda:",
+        osmLiveTitle: "OpenStreetMap jonli manzillari",
+        osmAllMapsLink: "Barchasi Google Xaritada →",
         unitM: "m",
         unitKm: "km",
         cacheUpdatedTpl: "Kesh yangilandi {stamp} · reja, manzillar, ERIP, kartochkalar va SOS oflayn ishlaydi",
@@ -2831,6 +2880,8 @@
         aiCardOpenBtn: "在清单中查看 →",
         aiCardDue: "期限：",
         aiCardPlace: "办理地点：",
+        osmLiveTitle: "OpenStreetMap 实时地点",
+        osmAllMapsLink: "在 Google 地图查看全部 →",
         unitM: "米",
         unitKm: "公里",
         cacheUpdatedTpl: "缓存已更新 {stamp} · 计划、地址、ERIP、出示卡与急救电话均可离线使用",
@@ -3779,6 +3830,7 @@
     function formatChatMarkdown(raw) {
       const safe = escapeHtml(raw || "");
       const formatInline = (line) => line
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a target="_blank" rel="noopener" href="$2">$1</a>')
         .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
@@ -4162,6 +4214,36 @@
           if (data.step_auto_added) {
             restoreProfileOrDefault();
           }
+        }
+        if (data.live_places && data.live_places.length) {
+          const cityTag = data.live_city ? ` · ${escapeHtml(data.live_city)}` : "";
+          const moreLink = data.live_search_url
+            ? `<a target="_blank" rel="noopener" href="${escapeHtml(data.live_search_url)}">${escapeHtml(t("osmAllMapsLink"))}</a>`
+            : "";
+          const rowsHtml = data.live_places.slice(0, 5).map(lp => {
+            const metaParts = [];
+            if (lp.address) metaParts.push(lp.address);
+            if (lp.hours) metaParts.push(lp.hours);
+            if (lp.distance_km !== undefined && lp.distance_km !== null) metaParts.push(`~${lp.distance_km} ${t("unitKm")}`);
+            return `
+              <div class="osm-place-item">
+                <div class="osm-place-info">
+                  <div class="osm-place-name">${escapeHtml(lp.name)}</div>
+                  ${metaParts.length ? `<div class="osm-place-meta">${escapeHtml(metaParts.join(" · "))}</div>` : ""}
+                </div>
+                <a class="place-action-btn" target="_blank" rel="noopener" href="${escapeHtml(lp.maps_url)}"><span>${escapeHtml(t("routeBtn"))}</span>${ICONS.link}</a>
+              </div>
+            `;
+          }).join("");
+          html += `
+            <div class="osm-places-box">
+              <div class="osm-places-head">
+                <span>${escapeHtml(t("osmLiveTitle"))}${cityTag}</span>
+                ${moreLink}
+              </div>
+              ${rowsHtml}
+            </div>
+          `;
         }
         if (data.is_legal && data.sources && data.sources.length) {
           html += `<div class="sources-box"><div><strong>${escapeHtml(t("sourcesLabel"))}:</strong> ` + data.sources.map(

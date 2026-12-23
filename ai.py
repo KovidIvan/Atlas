@@ -14,6 +14,7 @@ from openai import AsyncOpenAI
 from config import persist_llm_config, settings
 import i18n_content
 from loader import MapPoint, registry
+from osm_places import LivePlace, LivePoiResult, search_osm_places
 
 logger = logging.getLogger("atlas.ai")
 
@@ -84,6 +85,9 @@ class AiAnswer(BaseModel):
     suggested_step: SuggestedPlanStep | None = None
     step_auto_added: bool = False
     added_step_id: str = ""
+    live_places: list[LivePlace] = Field(default_factory=list)
+    live_search_url: str = ""
+    live_city: str = ""
 
 
 class RagChunk(BaseModel):
@@ -585,12 +589,16 @@ _LEGAL_INTENT_RE = re.compile(
 
 _EVERYDAY_INTENT_RE = re.compile(
     r"(?:развлеч\w*|развлечен\w*|куда\s+сходить|сходить|погулять|гулять|отдохнуть|отдых\w*|досуг\w*|"
-    r"кино\w*|фильм\w*|парк\w*|музе[йяе]\w*|театр\w*|концерт\w*|выставк\w*|достопримечательн\w*|"
-    r"вечер\w*|выходн\w*|посмотреть|скучно|кофе\w*|кафе\b|ресторан\w*|поесть|еда\b|кухн\w*|сувенир\w*|"
-    r"погод\w*|одежд\w*|шопинг\w*|тц\b|трц\b|трк\b|магазин\w*|прогул\w*|интересн\w*|"
-    r"fun\b|entertainment|leisure|hangout|sightseeing|park\b|museum|cinema|theater|theatre|walk\b|cafe|food|eat|weather|"
-    r"dam\s+olish|sayr|ko['‘’`]?ngilochar|muzey|qayerga\s+borish|ovqat|ob-havo|"
-    r"娱乐|好玩|散步|景点|公园|电影|博物馆|去哪玩|逛街|餐厅|天气|吃饭)",
+    r"кино\w*|фильм\w*|парк\w*|музе[йяеи]\w*|театр\w*|концерт\w*|выставк\w*|достопримечательн\w*|"
+    r"вечер\w*|выходн\w*|посмотреть|скучно|кофе\w*|кафе\b|ресторан\w*|поесть|покушат\w*|пообедат\w*|поужинат\w*|еда\b|кухн\w*|сувенир\w*|"
+    r"выпит\w*|выпіц\w*|бар\b|бары\b|баре\b|паб\b|пабы\b|пив[оае]\b|пивн\w*|коктейл\w*|кальян\w*|клуб\b|клубы\b|караоке|боулинг\w*|бильярд\w*|"
+    r"пицц\w*|суши|бургер\w*|шаурм\w*|пекарн\w*|десерт\w*|завтрак\w*|столов\w*|халял\w*|"
+    r"спортзал\w*|тренажер\w*|тренажёр\w*|фитнес\w*|бассейн\w*|каток|парикмахер\w*|барбер\w*|пострич\w*|прачечн\w*|химчистк\w*|"
+    r"погод\w*|одежд\w*|шопинг\w*|тц\b|трц\b|трк\b|торгов\w+\s+центр\w*|супермаркет\w*|магазин\w*|прогул\w*|интересн\w*|"
+    r"fun\b|entertainment|leisure|hangout|sightseeing|park\b|museum|cinema|theater|theatre|walk\b|cafe|coffee|food|eat|restaurant|"
+    r"\bbar\b|\bbars\b|\bpub\b|\bbeer\b|\bdrinks?\b|nightlife|bowling|gym\b|fitness|mall\b|shopping|halal|barber|laundry|weather|"
+    r"dam\s+olish|sayr|ko['‘’`]?ngilochar|muzey|qayerga\s+borish|ovqat|oshxona|qahva|halol|sportzal|bozor|ob-havo|"
+    r"娱乐|好玩|散步|景点|公园|电影|博物馆|去哪玩|逛街|餐厅|咖啡|酒吧|喝酒|啤酒|清真|健身房|商场|超市|天气|吃饭)",
     re.IGNORECASE,
 )
 
@@ -1184,45 +1192,97 @@ async def ask_aist(
         "Не добавляй PLAN_CARD для простых приветствий или чисто справочных вопросов без действия."
     )
 
-    # --- РЕЖИМ B: Городской и бытовой гид (не требует строгой привязки к законам) ---
+    # --- РЕЖИМ B: Городской и бытовой гид с живым поиском OpenStreetMap (без галлюцинаций) ---
     if not is_legal:
+        osm_res: LivePoiResult | None = None
+        if not _CONVERSATIONAL_PATTERNS.match(clean_q.strip()):
+            try:
+                osm_res = await search_osm_places(
+                    clean_q,
+                    destination=destination,
+                    university_id=university_id,
+                    lang=lcode,
+                    limit=7,
+                )
+            except Exception as exc:
+                logger.warning("Живой поиск OpenStreetMap завершился с ошибкой: %s", exc)
+
+        live_places_list = osm_res.places if osm_res else []
+        live_search_url = osm_res.search_maps_url if osm_res else ""
+        live_city_name = osm_res.city_name if osm_res else ""
+
         if client is not None:
             dest_code = (destination or "BY").upper()
             country = registry.countries.get(dest_code)
             uni = registry.universities.get(university_id or "") if university_id else None
             c_name = country.name if country else dest_code
-            city_name = uni.city if uni else c_name
-            uni_hint = f" (университет: {uni.short_name})" if uni else ""
+            city_name = live_city_name or (uni.city if uni else c_name)
+            uni_hint = f" (университет: {uni.short_name})" if uni and not live_city_name else ""
+
+            osm_lines: list[str] = []
+            for p in live_places_list:
+                meta_bits = []
+                if p.address:
+                    meta_bits.append(f"адрес: {p.address}")
+                else:
+                    meta_bits.append("точные GPS-координаты есть на карте (улица в OSM не указана — НЕ придумывай адрес!)")
+                if p.hours:
+                    meta_bits.append(f"часы: {p.hours}")
+                if p.cuisine:
+                    meta_bits.append(f"кухня: {p.cuisine}")
+                meta_bits.append(f"~{p.distance_km} км от центра")
+                osm_lines.append(f"• «{p.name}» ({'; '.join(meta_bits)})")
+
+            osm_block = (
+                f"\n\nЖИВЫЕ ДАННЫЕ КАРТЫ OpenStreetMap (реальные заведения г. {city_name}):\n" + "\n".join(osm_lines)
+                if osm_lines
+                else (
+                    f"\n\nЖИВЫЕ ДАННЫЕ КАРТЫ OpenStreetMap: по этому узкому фильтру в г. {city_name} точных карточек с названиями не нашлось "
+                    "(НЕ выдумывай названия заведений от себя — предложи воспользоваться кнопкой живого поиска в Google Картах под ответом)."
+                    if osm_res is not None
+                    else ""
+                )
+            )
 
             context_blocks = [
                 f"• {ch.title}: {ch.content}"
-                for _, ch in matched[:4]
+                for _, ch in matched[:3]
             ]
             ctx_text = (
-                "\n\nПодходящие места и заметки из справочника «Атлас»:\n" + "\n".join(context_blocks)
+                "\n\nПроверенные заметки и ориентиры из справочника «Атлас»:\n" + "\n".join(context_blocks)
                 if context_blocks
                 else ""
             )
 
+            alcohol_rule = (
+                "\n7. Так как вопрос касается баров или алкоголя в Беларуси, в конце ответа коротко (одним предложением) "
+                "напомни иностранному гостю важное правило: продажа алкоголя строго с 18 лет, а распитие алкоголя и пива "
+                "на улицах, набережных и в парках вне заведений/летних террас запрещено (ст. 19.3 КоАП РБ)."
+                if (osm_res and osm_res.alcohol_query and dest_code == "BY")
+                else ""
+            )
+
             city_prompt = (
-                f"Ты — AIst, дружелюбный городской помощник платформы «Атлас» для студентов и гостей.\n"
-                f"Текущая локация пользователя: {c_name}, г. {city_name}{uni_hint}.\n"
-                "ПРАВИЛА ОТВЕТА:\n"
-                "1. Отвечай живо, понятно и практично на любые бытовые, культурные, прогулочные и досуговые вопросы "
-                "(куда сходить, где погулять, что посмотреть, как отдохнуть, советы по городу, приветствия).\n"
-                "2. Если ниже есть проверенные места и адреса из справочника «Атлас», обязательно используй их в первую очередь, "
-                "и свободно дополняй общеизвестными фактами об этом городе (парки, улицы, музеи, досуг, полезные советы).\n"
-                "3. НЕ возвращай NO_DATA и НЕ добавляй служебную строку SOURCES.\n"
-                "4. Не выдумывай конкретные номера телефонов, точные цены билетов или юридические/миграционные сроки.\n"
-                f"5. Язык ответа: {target_lang_desc}.\n"
-                f"6. {plan_card_instruction}"
+                f"Ты — AIst, точный и дружелюбный городской помощник платформы «Атлас» для студентов и гостей.\n"
+                f"Текущая локация запроса: {c_name}, г. {city_name}{uni_hint}.\n"
+                "ЖЁСТКИЕ ПРАВИЛА ПРОТИВ ГАЛЛЮЦИНАЦИЙ:\n"
+                "1. СТРОГО ЗАПРЕЩЕНО выдумывать или вспоминать по собственной памяти названия баров, пабов, кафе, ресторанов, "
+                "клубов, магазинов, салонов, их улицы, номера домов, телефоны и цены.\n"
+                "2. Называй ТОЛЬКО те конкретные заведения и места, которые явно перечислены ниже в блоках "
+                "«ЖИВЫЕ ДАННЫЕ КАРТЫ OpenStreetMap» и «Справочник Атлас».\n"
+                "3. Если у заведения из OpenStreetMap написано, что улица не указана — НЕ додумывай и НЕ приписывай ему адрес или улицу; "
+                "укажи только название и часы работы (кнопки точного GPS-маршрута автоматически прикрепятся под твоим ответом).\n"
+                "4. Если в OpenStreetMap нашлось мало точек или запрос очень специфический — честно перечисли то, что реально нашлось, "
+                "подскажи центральные прогулочные улицы из справочника и порекомендуй открыть полный список с отзывами по кнопке Google Карт ниже.\n"
+                "5. НЕ возвращай NO_DATA и НЕ добавляй служебную строку SOURCES.\n"
+                f"6. Язык ответа: {target_lang_desc}. {plan_card_instruction}{alcohol_rule}"
             )
             city_messages: list[dict[str, str]] = [{"role": "system", "content": city_prompt}]
             city_messages.extend(clean_history[-4:])
             city_messages.append(
                 {
                     "role": "user",
-                    "content": f"Вопрос пользователя: {clean_q}{ctx_text}",
+                    "content": f"Вопрос пользователя: {clean_q}{osm_block}{ctx_text}",
                 }
             )
             try:
@@ -1249,9 +1309,41 @@ async def ask_aist(
                         disclaimer="",
                         suggested_step=suggested,
                         step_auto_added=bool(explicit_add and suggested is not None),
+                        live_places=live_places_list[:6],
+                        live_search_url=live_search_url,
+                        live_city=live_city_name,
                     )
             except Exception as exc:
                 logger.warning("Ошибка вызова LLM в режиме городского гида (%s)", exc)
+
+        if live_places_list:
+            header_by_lang = {
+                "ru": f"Реальные места в г. {live_city_name} по данным OpenStreetMap:",
+                "by": f"Рэальныя месцы ў г. {live_city_name} па даных OpenStreetMap:",
+                "en": f"Verified OpenStreetMap places in {live_city_name}:",
+                "uz": f"OpenStreetMap bo‘yicha {live_city_name} shahridagi joylar:",
+                "zh": f"OpenStreetMap 实时检索到的 {live_city_name} 地点：",
+            }
+            bullet_lines = [header_by_lang.get(lcode, header_by_lang["ru"])]
+            for p in live_places_list[:6]:
+                extra = " · ".join([x for x in (p.address, p.hours) if x])
+                bullet_lines.append(f"- **{p.name}**" + (f" ({extra})" if extra else ""))
+            return AiAnswer(
+                answer="\n".join(bullet_lines),
+                sources=[],
+                is_legal=False,
+                confident=True,
+                escalate_to_university=False,
+                pii_redacted_count=pii_hits,
+                scrubbed_query=clean_q,
+                retrieved_chunks=len(matched),
+                topic="culture",
+                mode="verified_kb",
+                disclaimer="",
+                live_places=live_places_list[:6],
+                live_search_url=live_search_url,
+                live_city=live_city_name,
+            )
 
         if matched:
             return _local_fallback_answer()
