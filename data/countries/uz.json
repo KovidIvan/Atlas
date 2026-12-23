@@ -71,6 +71,16 @@
       "source_title": "Uzbekistan.travel / справка «Атлас»",
       "source_url": "https://uzbekistan.travel",
       "verified_at": "2026-11-22"
+    },
+    {
+      "id": "uz_leisure_guide",
+      "topic": "culture",
+      "title": "Куда сходить и что посмотреть в Узбекистане",
+      "content": "Ташкент: сквер Амира Темура, комплекс Хазрати Имам, традиционный базар Чорсу, прогулочные парки Magic City и Tashkent City. Самарканд: площадь Регистан, комплекс Шахи-Зинда и обсерватория Улугбека. Бухара: ансамбль Пои-Калян, крепость Арк и площадь Ляби-Хауз. Андижан: парк имени Бабура и старый город.",
+      "tags": ["досуг", "развлечения", "развлечься", "куда сходить", "погулять", "отдых", "парк", "музей", "достопримечательности", "ташкент", "самарканд", "бухара", "андижан"],
+      "source_title": "Uzbekistan.travel / справка «Атлас»",
+      "source_url": "https://uzbekistan.travel",
+      "verified_at": "2026-12-23"
     }
   ],
   "phrasebook": [
@@ -79,28 +89,32 @@
       "ru": "Здравствуйте! / Спасибо!",
       "by": "Добры дзень! / Дзякуй!",
       "uz": "Assalomu alaykum! / Rahmat!",
-      "en": "Hello! / Thank you!"
+      "en": "Hello! / Thank you!",
+      "zh": "您好！/ 谢谢！"
     },
     {
       "situation": "На базаре",
       "ru": "Сколько это стоит? Можно немного дешевле?",
       "by": "Колькі гэта каштуе? Можна крыху танней?",
       "uz": "Bu qancha turadi? Biroz arzonroq bo‘ladimi?",
-      "en": "How much is this? Could you make it a bit cheaper?"
+      "en": "How much is this? Could you make it a bit cheaper?",
+      "zh": "这个多少钱？可以便宜一点吗？"
     },
     {
       "situation": "В мечети / на экскурсии",
       "ru": "Можно здесь фотографировать?",
       "by": "Ці можна тут фатаграфаваць?",
       "uz": "Bu yerda rasmga tushish mumkinmi?",
-      "en": "May I take photos here?"
+      "en": "May I take photos here?",
+      "zh": "这里可以拍照吗？"
     },
     {
       "situation": "Навигация",
       "ru": "Где находится ближайшая аптека?",
       "by": "Дзе знаходзіцца бліжэйшая аптэка?",
       "uz": "Eng yaqin dorixona qayerda joylashgan?",
-      "en": "Where is the nearest pharmacy?"
+      "en": "Where is the nearest pharmacy?",
+      "zh": "最近的药店在哪里？"
     }
   ],
   "sos_contacts": [

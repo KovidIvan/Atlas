@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 from collections import Counter
+from datetime import date, timedelta
 import json
 import logging
 import math
@@ -11,7 +12,8 @@ from pydantic import BaseModel, Field
 from openai import AsyncOpenAI
 
 from config import persist_llm_config, settings
-from loader import registry
+import i18n_content
+from loader import MapPoint, registry
 
 logger = logging.getLogger("atlas.ai")
 
@@ -55,9 +57,22 @@ class VerifiedSource(BaseModel):
     verified_at: str
 
 
+class SuggestedPlanStep(BaseModel):
+    title: str
+    description: str
+    due_in_days: int = 2
+    deadline_date: str = ""
+    location: str = ""
+    map_point_id: str = ""
+    lat: float | None = None
+    lon: float | None = None
+    place_hours: str = ""
+
+
 class AiAnswer(BaseModel):
     answer: str
     sources: list[VerifiedSource] = Field(default_factory=list)
+    is_legal: bool = False
     confident: bool = True
     escalate_to_university: bool = False
     pii_redacted_count: int = 0
@@ -65,7 +80,10 @@ class AiAnswer(BaseModel):
     retrieved_chunks: int = 0
     topic: str = "general"
     mode: str = "verified_kb"  # sovereign_llm | cloud_llm_scrubbed | verified_kb
-    disclaimer: str = "Справочный ответ на основе верифицированной базы «Атлас»."
+    disclaimer: str = ""
+    suggested_step: SuggestedPlanStep | None = None
+    step_auto_added: bool = False
+    added_step_id: str = ""
 
 
 class RagChunk(BaseModel):
@@ -108,7 +126,7 @@ _MULTILINGUAL_BRIDGES: list[tuple[tuple[str, ...], str]] = [
         "общежитие заселение пропуск студгородок",
     ),
     (
-        ("sim", "mobile", "telecom", "mts", "bank", "card", "exchange", "currency", "pay", "payment", "erip", "aloqa", "to'lov", "tolov", "картк", "аплат", "ерип", "арип", "пошлин", "валют", "обмен", "беларусбанк", "银行", "电话卡", "支付", "缴费"),
+        ("sim", "сим", "сим-карт", "симкарт", "симк", "mobile", "telecom", "mts", "мтс", "a1", "bank", "card", "exchange", "currency", "pay", "payment", "erip", "aloqa", "to'lov", "tolov", "картк", "аплат", "ерип", "арип", "пошлин", "валют", "обмен", "беларусбанк", "银行", "电话卡", "支付", "缴费"),
         "сим связь мтс а1 банк беларусбанк карта обмен оплата ерип госпошлина",
     ),
     (
@@ -138,6 +156,10 @@ _MULTILINGUAL_BRIDGES: list[tuple[tuple[str, ...], str]] = [
     (
         ("international office", "dean", "международный отдел", "деканат", "фоиг", "умс", "201б", "ленинградская", "xalqaro bo'lim", "国际处"),
         "международный отдел связей корпус 201б фоиг умс",
+    ),
+    (
+        ("развлеч", "развлечен", "сходить", "погулять", "гулять", "отдохнуть", "отдых", "досуг", "кино", "парк", "музей", "театр", "достопримечательн", "вечером", "выходн", "посмотреть", "скучно", "кофе", "тц", "трц", "fun", "entertainment", "leisure", "hangout", "sightseeing", "park", "museum", "cinema", "walk", "dam olish", "sayr", "ko'ngilochar", "muzey", "qayerga borish", "娱乐", "好玩", "散步", "景点", "公园", "电影", "去哪玩"),
+        "досуг развлечения прогулки достопримечательности парк музей кино театр кафе куда сходить погулять отдохнуть",
     ),
 ]
 
@@ -176,6 +198,14 @@ def _tokenize_list(text: str) -> list[str]:
         stem = _stem_token(w_clean)
         if stem != w_clean:
             tokens.append(stem)
+        if "-" in w_clean:
+            for part in w_clean.split("-"):
+                p_clean = part.strip(".")
+                if len(p_clean) >= 2 and p_clean not in _STOPWORDS:
+                    tokens.append(p_clean)
+                    p_stem = _stem_token(p_clean)
+                    if p_stem != p_clean:
+                        tokens.append(p_stem)
     cjk_chars = re.findall(r"[\u4e00-\u9fff]", text)
     for i in range(len(cjk_chars) - 1):
         tokens.append(cjk_chars[i] + cjk_chars[i + 1])
@@ -536,6 +566,357 @@ _CONVERSATIONAL_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 
+_LEGAL_INTENT_RE = re.compile(
+    r"(?:закон\w*|коап|нпа|правов\w*|указ\w*|поправк\w*|стать[яеюи]\b|24\.35|99-з|105-з|"
+    r"регистрац\w*|рэгістрац\w*|прописк\w*|рвп\b|внж\b|огим|агім|угим|дгим|миграц\w*|"
+    r"срок\w*\s+(?:пребыван|регистрац|подач)|пребыван\w*|просроч\w*|штраф\w*|депортац\w*|высылк\w*|наказан\w*|базов\w+\s+величин|"
+    r"виз[аеуы]\b|безвиз\w*|бязвіз\w*|через\s+(?:рф|росси\w*)|праз\s+расі\w*|границ\w*|штамп\w*|въезд\w*|уезд\w*|выезд\w*|"
+    r"паспорт\w*|утер\w*|потерял\w*|украли|документ\w*|нотариус\w*|белтпп|перевод\s+паспорт\w*|справк\w*|"
+    r"спецразрешен\w*|разрешен\w*\s+на\s+работ\w*|наём|наем|трудоустр\w*|контракт\w*|договор\w*|"
+    r"страховк\w*|полис\w*|медосмотр\w*|белгосстрах|белэксимгарант|"
+    r"ерип|аріп|госпошлин\w*|пошлин\w*|реквизит\w*|оплат\w*\s+(?:общежит|обучен|пошлин|регистрац)|"
+    r"e-pasluga|епэу|emehmon|e-mehmon|заселен\w*|пропуск\w*|международн\w+\s+отдел|фоиг|умс|посольств\w*|консульств\w*|"
+    r"law\b|legal|fine\w*|penalty|overstay|deport\w*|registration|register|ogim|migration|visa|visafree|"
+    r"border|russia|passport|lost|stolen|notary|insurance|medical\s+checkup|erip|fee|tuition|embassy|consulate|"
+    r"ro['‘’`]?yxat|jarima|qonun|chegara|rossiya|sug['‘’`]?urta|notarius|elchixona|to['‘’`]?lov|"
+    r"法规|法律|罚款|逾期|注册|登记|移民|签证|免签|俄罗斯|护照|丢失|公证|保险|体检|缴费|使馆|领事|许可)",
+    re.IGNORECASE,
+)
+
+_EVERYDAY_INTENT_RE = re.compile(
+    r"(?:развлеч\w*|развлечен\w*|куда\s+сходить|сходить|погулять|гулять|отдохнуть|отдых\w*|досуг\w*|"
+    r"кино\w*|фильм\w*|парк\w*|музе[йяе]\w*|театр\w*|концерт\w*|выставк\w*|достопримечательн\w*|"
+    r"вечер\w*|выходн\w*|посмотреть|скучно|кофе\w*|кафе\b|ресторан\w*|поесть|еда\b|кухн\w*|сувенир\w*|"
+    r"погод\w*|одежд\w*|шопинг\w*|тц\b|трц\b|трк\b|магазин\w*|прогул\w*|интересн\w*|"
+    r"fun\b|entertainment|leisure|hangout|sightseeing|park\b|museum|cinema|theater|theatre|walk\b|cafe|food|eat|weather|"
+    r"dam\s+olish|sayr|ko['‘’`]?ngilochar|muzey|qayerga\s+borish|ovqat|ob-havo|"
+    r"娱乐|好玩|散步|景点|公园|电影|博物馆|去哪玩|逛街|餐厅|天气|吃饭)",
+    re.IGNORECASE,
+)
+
+
+_EXPLICIT_PLAN_ADD_RE = re.compile(
+    r"(?:добав\w*\s+(?:это\s+|шаг\s+|задач\w*\s+|карточк\w*\s+|пункт\s+)?в\s+(?:мой\s+|наш\s+)?(?:план|чек[\s\-]?лист|список)|"
+    r"созда\w*\s+(?:шаг|карточк\w*|плашк\w*|задач\w*|пункт)(?:\s+в\s+(?:план|чек[\s\-]?лист))?|"
+    r"внес\w*\s+в\s+(?:мой\s+|наш\s+)?(?:план|чек[\s\-]?лист)|"
+    r"запиш\w*\s+в\s+(?:мой\s+|наш\s+)?(?:план|чек[\s\-]?лист)|"
+    r"add\s+(?:this\s+)?to\s+(?:my\s+)?(?:plan|checklist)|"
+    r"create\s+(?:a\s+)?(?:step|task|card)\s+(?:in|for)\s+(?:my\s+)?(?:plan|checklist)|"
+    r"reja(?:ga)?\s+qo['‘’`]?sh|添加到计划|加入清单)",
+    re.IGNORECASE,
+)
+
+_PLAN_CARD_LINE_RE = re.compile(r"(?:^|\n)\s*PLAN_CARD\s*:\s*([^\n]+)", re.IGNORECASE)
+
+
+def _extract_plan_card(raw_text: str) -> tuple[str, tuple[str, str, int] | None]:
+    """Вырезает служебную строку PLAN_CARD: title | desc | due_days из текста ответа."""
+    if not raw_text:
+        return "", None
+    match = _PLAN_CARD_LINE_RE.search(raw_text)
+    if not match:
+        return raw_text.strip(), None
+    payload = match.group(1).strip()
+    cleaned = (raw_text[: match.start()] + "\n" + raw_text[match.end() :]).strip()
+    parts = [p.strip() for p in payload.split("|")]
+    title = parts[0][:120] if parts and parts[0] else ""
+    if not title or title.upper() in ("NONE", "NO", "N/A", "-"):
+        return cleaned, None
+    desc = parts[1][:450] if len(parts) > 1 else ""
+    due_days = 2
+    if len(parts) > 2:
+        m_num = re.search(r"(\d{1,2})", parts[2])
+        if m_num:
+            due_days = max(1, min(30, int(m_num.group(1))))
+    return cleaned, (title, desc, due_days)
+
+
+def _find_best_map_point(
+    uni,
+    query: str,
+    title: str,
+    description: str,
+    matched: list[tuple[float, RagChunk]],
+) -> MapPoint | None:
+    if not uni or not uni.map_points:
+        return None
+    pts = [p for p in uni.map_points if p.lat is not None and p.lon is not None]
+    if not pts:
+        return None
+
+    # 1. Прямая привязка из найденного чанка карты
+    for _, ch in matched:
+        if ch.kind == "place" and ch.id.startswith("place_"):
+            pid = ch.id.removeprefix("place_")
+            for pt in pts:
+                if pt.id == pid:
+                    return pt
+
+    hay = f"{title} {query} {description}".lower()
+    # 2. Точное совпадение адреса или названия
+    for pt in pts:
+        if (len(pt.address) >= 5 and pt.address.lower() in hay) or (len(pt.name) >= 6 and pt.name.lower() in hay):
+            return pt
+
+    # 3. Тематическая привязка по практическим действиям
+    def _by_id(*ids: str) -> MapPoint | None:
+        for pid in ids:
+            for pt in pts:
+                if pt.id == pid:
+                    return pt
+        return None
+
+    def _by_cat(cat: str) -> MapPoint | None:
+        for pt in pts:
+            if pt.category == cat:
+                return pt
+        return None
+
+    if any(k in hay for k in ("сим", "sim", "мтс", "a1", "life", "связ", "тариф", "телефон")):
+        return _by_id("mts_9k1", "minsk_mts_a1") or _by_cat("telecom")
+    if any(k in hay for k in ("белтпп", "перевод паспорт", "бюро перевод")):
+        return _by_id("beltpp") or _by_cat("services")
+    if any(k in hay for k in ("нотариус", "нотариальн", "заверен")):
+        return _by_id("notary_1") or _by_cat("services")
+    if any(k in hay for k in ("белгосстрах", "страховк", "полис")):
+        return _by_id("belgosstrakh", "minsk_belgosstrakh") or _by_cat("services")
+    if any(k in hay for k in ("поликлиник", "медосмотр", "врач")):
+        return _by_id("polyclinic_3", "minsk_33_clinic") or _by_cat("pharmacy")
+    if any(k in hay for k in ("аптек", "лекарств")):
+        return _by_id("pharmacy_127", "minsk_pharmacy_24") or _by_cat("pharmacy")
+    if any(k in hay for k in ("банк", "беларусбанк", "карт", "валют", "обмен", "ерип", "пошлин")):
+        return _by_id("bank_45b", "minsk_belarusbank") or _by_cat("bank")
+    if any(k in hay for k in ("огим", "регистрац", "миграц", "рвп")):
+        return _by_id("ogim_okt", "minsk_ogim_moskovsky") or _by_cat("ogim")
+    if any(k in hay for k in ("общежит", "заселен", "пропуск")):
+        return _by_id("vsu_dorm_1_2", "bsu_dorm_village_11") or _by_cat("dorm")
+    if any(k in hay for k in ("международн", "фоиг", "умс", "201б", "ленинградск")):
+        return _by_id("bsu_ums", "vsu_main") or _by_cat("university")
+    return None
+
+
+_NO_DATA_LEGAL_BY_LANG = {
+    "ru": "В проверенной нормативной базе «Атласа» пока нет точных сведений по этому вопросу. Чтобы исключить ошибки в сроках и документах, ассистент не додумывает правила — вы можете оставить заявку или обращение на рассмотрение кнопкой ниже.",
+    "by": "У праверанай нарматыўнай базе «Атласа» пакуль няма дакладных звестак па гэтым пытанні. Каб пазбегнуць памылак, асістэнт не дадумвае правілы — вы можаце пакінуць заяўку або зварот кнопкай ніжэй.",
+    "en": "Atlas does not yet have verified legal details for this exact question. To avoid errors with deadlines or documents, the assistant will not guess — you can leave a request or inquiry using the button below.",
+    "uz": "«Atlas» tasdiqlangan huquqiy bazasida bu savol bo‘yicha aniq ma’lumot hozircha yo‘q. Xatolikka yo‘l qo‘ymaslik uchun yordamchi taxmin qilmaydi — quyidagi tugma orqali ariza yoki murojaat qoldiring.",
+    "zh": "Atlas 核验法规库中暂未收录该问题的确切规定。为避免期限或证件办理出错，助手不会猜测 — 您可点击下方按钮提交申请或咨询。",
+}
+
+_NO_DATA_OFFLINE_BY_LANG = {
+    "ru": "Сейчас внешний ИИ-модуль недоступен, а в локальной офлайн-базе пока нет карточки по этому запросу. Попробуйте спросить о прогулках, кафе, аптеках или документах, либо оставьте заявку или обращение кнопкой ниже.",
+    "by": "Зараз знешні ШІ-модуль недаступны, а ў лакальнай афлайн-базе няма карткі па гэтым запыце. Пакіньце заяўку або зварот кнопкай ніжэй.",
+    "en": "The external AI service is temporarily unavailable and no offline card matches this request. Try asking about walks, cafes, pharmacies or documents, or leave a request below.",
+    "uz": "Tashqi AI moduli vaqtincha ishlamayapti va oflayn bazada bu so‘rov bo‘yicha kartochka yo‘q. Quyidagi tugma orqali ariza qoldirishingiz mumkin.",
+    "zh": "外部 AI 服务暂时不可用，离线库中暂无对应词条。您可尝试询问景点、餐厅、药店或证件，或在下方提交申请。",
+}
+
+_DISCLAIMER_BY_LANG = {
+    "ru": "Справочный ответ по нормативной базе «Атлас».",
+    "by": "Даведачны адказ па нарматыўнай базе «Атлас».",
+    "en": "Reference answer based on the verified Atlas legal database.",
+    "uz": "«Atlas» tasdiqlangan huquqiy bazasiga asoslangan ma’lumotnoma javob.",
+    "zh": "基于 Atlas 核验法规库的参考答复。",
+}
+
+_AUTO_ADDED_MSG_BY_LANG = {
+    "ru": "Добавил задачу «{title}» в ваш чек-лист.",
+    "by": "Дадаў задачу «{title}» у ваш чэк-ліст.",
+    "en": "Added “{title}” to your checklist.",
+    "uz": "«{title}» vazifasi chek-listingizga qo‘shildi.",
+    "zh": "已将“{title}”添加到您的清单。",
+}
+
+
+async def translate_batch_texts(prompt: str) -> str:
+    """Лёгкий вызов подключённой LLM для пакетного перевода пользовательских карточек плана."""
+    client = _llm_client()
+    if client is None:
+        return ""
+    return await _call_chat_llm(client, [{"role": "user", "content": prompt}], max_tokens=1024)
+
+
+def _localize_point_for_step(pt: MapPoint, lang: str) -> tuple[str, str]:
+    lp = i18n_content.localize_map_point_dict(pt.model_dump(), lang)
+    return f"{lp['name']}, {lp['address']}", lp.get("hours", "")
+
+
+def _build_or_enrich_suggested_step(
+    parsed_card: tuple[str, str, int] | None,
+    query: str,
+    matched: list[tuple[float, RagChunk]],
+    destination: str | None,
+    university_id: str | None,
+    lang: str = "ru",
+    explicit_add: bool = False,
+) -> SuggestedPlanStep | None:
+    lcode = i18n_content.norm_lang(lang)
+    if _CONVERSATIONAL_PATTERNS.match(query.strip()) and not explicit_add:
+        return None
+
+    dest_code = (destination or "BY").upper()
+    uni = registry.universities.get(university_id or "") if university_id else None
+    low = query.lower()
+
+    title = ""
+    desc = ""
+    due_days = 2
+
+    if parsed_card is not None:
+        title, desc, due_days = parsed_card
+    else:
+        templates_i18n: list[tuple[tuple[str, ...], dict[str, tuple[str, str]], int]] = [
+            (
+                ("сим", "sim", "телефон", "связ", "мтс", "a1", "电话卡"),
+                {
+                    "ru": ("Оформить местную SIM-карту", "Возьмите оригинал паспорта и обратитесь в официальный салон связи (МТС, A1 или life:))."),
+                    "by": ("Аформіць мясцовую SIM-картку", "Вазьміце арыгінал пашпарта і звярніцеся ў афіцыйны салон сувязі (МТС, A1 або life:))."),
+                    "en": ("Get a local SIM card", "Bring your original passport to an official MTS, A1 or life:) telecom store."),
+                    "uz": ("Mahalliy SIM-karta olish", "Pasportingiz bilan rasmiy MTS, A1 yoki life:) aloqa saloniga murojaat qiling."),
+                    "zh": ("办理本地电话卡", "请携带护照原件前往 MTS、A1 或 life:) 官方营业厅办理。"),
+                },
+                1,
+            ),
+            (
+                ("белтпп", "перевод паспорт", "бюро перевод", "翻译"),
+                {
+                    "ru": ("Сделать перевод паспорта (БелТПП)", "Возьмите паспорт и уточните срок выполнения перевода. Затем заверьте его у нотариуса."),
+                    "by": ("Зрабіць пераклад пашпарта (БелТПП)", "Вазьміце пашпарт і ўдакладніце тэрмін перакладу. Потым заверце ў натарыуса."),
+                    "en": ("Translate passport (BelCCI)", "Bring your passport and confirm the turnaround time, then notarize the translation."),
+                    "uz": ("Pasport tarjimasini qilish (BelTPP)", "Pasportni oling va tarjima muddatini aniqlang, so‘ng notariusda tasdiqlating."),
+                    "zh": ("办理护照翻译（工商会 BelCCI）", "请携带护照确认翻译周期，随后前往公证处公证。"),
+                },
+                2,
+            ),
+            (
+                ("нотариус", "нотариальн", "заверен", "公证"),
+                {
+                    "ru": ("Заверить перевод паспорта у нотариуса", "Возьмите оригинал паспорта и готовый перевод (желательно записаться по телефону)."),
+                    "by": ("Заверыць пераклад пашпарта ў натарыуса", "Вазьміце пашпарт і гатовы пераклад (пажадана запісацца па тэлефоне)."),
+                    "en": ("Notarize passport translation", "Bring your original passport and translated copy (call ahead to book)."),
+                    "uz": ("Pasport tarjimasini notariusda tasdiqlash", "Pasport va tayyor tarjimani oling (oldindan yozilish tavsiya etiladi)."),
+                    "zh": ("公证护照翻译件", "请携带护照原件及翻译件（建议提前电话预约）。"),
+                },
+                2,
+            ),
+            (
+                ("страховк", "белгосстрах", "полис", "sug'urta", "保险"),
+                {
+                    "ru": ("Оформить медицинскую страховку", "Возьмите паспорт и оформите полис обязательного медстрахования («Белгосстрах» или «Белэксимгарант»)."),
+                    "by": ("Аформіць медыцынскую страхоўку", "Вазьміце пашпарт і аформіце поліс медстрахавання («Белдзяржстрах» або «Белэксімгарант»)."),
+                    "en": ("Buy medical insurance policy", "Bring your passport to purchase mandatory medical insurance (Belgosstrakh or Beleximgarant)."),
+                    "uz": ("Tibbiy sug‘urta rasmiylashtirish", "Pasport bilan majburiy tibbiy sug‘urta polisini oling (Belgosstrax / Beleksimgarant)."),
+                    "zh": ("办理强制医疗保险", "请携带护照办理覆盖全程的医疗保险（Belgosstrakh 或 Beleximgarant）。"),
+                },
+                1,
+            ),
+            (
+                ("медосмотр", "поликлиник", "врач", "medical checkup", "体检"),
+                {
+                    "ru": ("Пройти обязательный медосмотр", "Возьмите паспорт, страховку и направление от университета."),
+                    "by": ("Прайсці абавязковы медагляд", "Вазьміце пашпарт, страхоўку і накіраванне ад універсітэта."),
+                    "en": ("Complete mandatory medical checkup", "Bring your passport, insurance policy and university referral."),
+                    "uz": ("Majburiy tibbiy ko‘rikdan o‘tish", "Pasport, sug‘urta va universitet yo‘llanmasini oling."),
+                    "zh": ("完成入学体检", "请携带护照、保险单及学校转诊单前往指定医院。"),
+                },
+                5,
+            ),
+            (
+                ("ерип", "оплат", "пошлин", "банк", "валют", "обмен", "карт", "erip", "bank", "缴费"),
+                {
+                    "ru": ("Обменять валюту / оплатить через ЕРИП", "Возьмите паспорт и номер договора / лицевой счёт из вкладки «ЕРИП». Сохраните чек."),
+                    "by": ("Абмяняць валюту / аплаціць праз АРІП", "Вазьміце пашпарт і нумар дагавора з укладкі «АРІП». Захавайце чэк."),
+                    "en": ("Exchange currency / pay via ERIP", "Bring your passport and account number from the ERIP tab. Keep the receipt."),
+                    "uz": ("Valyuta almashtirish / ERIP to‘lovi", "Pasport va «ERIP» bo‘limidagi hisob raqamini oling. Chekni saqlang."),
+                    "zh": ("换汇 / 通过 ERIP 缴费", "请携带护照及 ERIP 页中的缴费账号，并保存回执。"),
+                },
+                2,
+            ),
+            (
+                ("общежит", "заселен", "пропуск", "dorm", "宿舍"),
+                {
+                    "ru": ("Заселиться в общежитие и получить пропуск", "Возьмите паспорт, направление от международного отдела и фото для пропуска."),
+                    "by": ("Засяліцца ў інтэрнат і атрымаць пропуск", "Вазьміце пашпарт, накіраванне і фота для пропуску."),
+                    "en": ("Check in to dorm & get pass", "Bring your passport, international office referral and pass photos."),
+                    "uz": ("Yotoqxonaga joylashish va ruxsatnoma olish", "Pasport, yo‘llanma va rasm oling."),
+                    "zh": ("入住学生宿舍并领取通行证", "请携带护照、国际处分配单及证件照。"),
+                },
+                2,
+            ),
+            (
+                ("регистрац", "огим", "рвп", "register", "ogim", "注册", "登记"),
+                {
+                    "ru": ("Подать документы на временную регистрацию", "Возьмите паспорт, билет о въезде и медстраховку."),
+                    "by": ("Падаць дакументы на часовую рэгістрацыю", "Вазьміце пашпарт, білет аб уездзе і медстрахоўку."),
+                    "en": ("Submit temporary registration documents", "Bring your passport, entry ticket and medical insurance."),
+                    "uz": ("Vaqtinchalik ro‘yxatga hujjat topshirish", "Pasport, kirish chiptasi va tibbiy sug‘urtani oling."),
+                    "zh": ("提交临时居留登记材料", "请携带护照、入境车票/登机牌及医疗保险。"),
+                },
+                3,
+            ),
+        ]
+        for keys, tpl_map, tpl_days in templates_i18n:
+            if any(k in low for k in keys):
+                t_pair = tpl_map.get(lcode) or tpl_map["ru"]
+                if t_pair[0].startswith(("Подать документы", "Падаць", "Submit", "Vaqtinchalik", "提交临时")) and any(w in low for w in ("штраф", "fine", "jarima", "коап", "24.35")):
+                    continue
+                title, desc, due_days = t_pair[0], t_pair[1], tpl_days
+                break
+
+        if not title and explicit_add:
+            cleaned_task = _EXPLICIT_PLAN_ADD_RE.sub("", query).strip(" :,—-.")
+            title = (cleaned_task[:90] or "AIst task").capitalize()
+            desc = (
+                "Задача добавлена по вашей просьбе из чата AIst."
+                if lcode == "ru"
+                else ("Added from AIst chat." if lcode == "en" else ("已从 AIst 对话添加。" if lcode == "zh" else "AIst chatidan qo‘shildi."))
+            )
+            due_days = 2
+
+    if not title:
+        return None
+
+    pt = _find_best_map_point(uni, query, title, desc, matched)
+    if pt:
+        location, place_hours = _localize_point_for_step(pt, lcode)
+    else:
+        place_hours = ""
+        if uni:
+            utr = i18n_content.get_university_tr(uni.id, lcode)
+            location = utr.get("city") or uni.city
+        else:
+            location = i18n_content.get_country_name(dest_code, "Беларусь" if dest_code == "BY" else dest_code, lcode)
+    deadline_date = (date.today() + timedelta(days=due_days)).isoformat()
+
+    return SuggestedPlanStep(
+        title=title,
+        description=desc,
+        due_in_days=due_days,
+        deadline_date=deadline_date,
+        location=location,
+        map_point_id=pt.id if pt else "",
+        lat=pt.lat if pt else None,
+        lon=pt.lon if pt else None,
+        place_hours=place_hours,
+    )
+
+
+def _is_legal_or_formality_query(query: str, matched: list[tuple[float, RagChunk]]) -> bool:
+    if _CONVERSATIONAL_PATTERNS.match(query.strip()):
+        return False
+    if _LEGAL_INTENT_RE.search(query):
+        return True
+    if _EVERYDAY_INTENT_RE.search(query):
+        return False
+    for score, ch in matched[:2]:
+        if score >= 2.2 and (
+            ch.kind in ("rule", "erip")
+            or ch.topic == "migration"
+            or ch.id in ("by_penalties_2435", "by_reg_online", "by_medicine_insurance", "by_lost_passport", "by_tourism_visafree", "uz_reg_emehmon")
+        ):
+            return True
+    return False
+
 
 def _build_overview_chunk(destination: str | None, university_id: str | None) -> RagChunk:
     dest_code = (destination or "BY").upper()
@@ -598,6 +979,7 @@ def _parse_llm_output(raw: str, valid_ids: set[str]) -> tuple[str, list[str], st
             pass
 
     # Основной надёжный текстовый формат с финальной строкой SOURCES: id1, id2
+    cleaned, _ = _extract_plan_card(cleaned)
     used_ids: list[str] = []
     src_match = re.search(r"(?:^|\n)\s*SOURCES?\s*:\s*([^\n]+)\s*$", cleaned, flags=re.I)
     if src_match:
@@ -732,34 +1114,28 @@ async def ask_aist(
         top_k=5,
     )
 
+    is_legal = _is_legal_or_formality_query(clean_q, matched)
+    explicit_add = bool(_EXPLICIT_PLAN_ADD_RE.search(clean_q))
     if not matched and _CONVERSATIONAL_PATTERNS.match(clean_q):
         matched = [(5.0, _build_overview_chunk(destination, university_id))]
+        is_legal = False
 
-    if not matched:
-        return AiAnswer(
-            answer=(
-                "В проверенной базе «Атласа» пока нет точных сведений по этому вопросу. "
-                "Чтобы исключить ошибки в сроках и документах, ассистент не додумывает факты — "
-                "передайте вопрос специалисту международного отдела кнопкой ниже."
-            ),
-            sources=[],
-            confident=False,
-            escalate_to_university=True,
-            pii_redacted_count=pii_hits,
-            scrubbed_query=clean_q,
-            retrieved_chunks=0,
-            topic="unanswered",
-            mode="verified_kb",
-        )
-
-    chunks_by_id = {ch.id: ch for _, ch in matched}
     client = _llm_client()
+    mode_label = (
+        ("sovereign_llm" if settings.is_sovereign_llm else "cloud_llm_scrubbed")
+        if client is not None
+        else "verified_kb"
+    )
+    target_lang_desc = _LANG_NAMES.get(lang, lang)
 
-    def _local_fallback_answer() -> AiAnswer:
-        synth_text, used_chunks = _synthesize_local_rag_answer(matched, lang=lang)
+    def _build_verified_sources(chunks_list: list[RagChunk]) -> list[VerifiedSource]:
+        if not is_legal:
+            return []
         seen_urls: set[tuple[str, str]] = set()
         sources: list[VerifiedSource] = []
-        for ch in used_chunks:
+        for ch in chunks_list:
+            if ch.topic == "culture" or ch.id == "atlas_overview":
+                continue
             key = (ch.source_title, ch.source_url)
             if key not in seen_urls:
                 seen_urls.add(key)
@@ -772,9 +1148,19 @@ async def ask_aist(
                         verified_at=ch.verified_at,
                     )
                 )
+        return sources
+
+    lcode = i18n_content.norm_lang(lang)
+    def _local_fallback_answer() -> AiAnswer:
+        synth_text, used_chunks = _synthesize_local_rag_answer(matched, lang=lcode)
+        legal_flag = is_legal
+        suggested = _build_or_enrich_suggested_step(
+            None, clean_q, matched, destination, university_id, lang=lcode, explicit_add=explicit_add
+        )
         return AiAnswer(
             answer=synth_text,
-            sources=sources,
+            sources=_build_verified_sources(used_chunks),
+            is_legal=legal_flag,
             confident=True,
             escalate_to_university=False,
             pii_redacted_count=pii_hits,
@@ -782,7 +1168,145 @@ async def ask_aist(
             retrieved_chunks=len(matched),
             topic=used_chunks[0].topic,
             mode="verified_kb",
+            disclaimer=_DISCLAIMER_BY_LANG.get(lcode, _DISCLAIMER_BY_LANG["ru"]) if legal_flag else "",
+            suggested_step=suggested,
+            step_auto_added=bool(explicit_add and suggested is not None),
         )
+
+    plan_card_instruction = (
+        "Если пользователь спрашивает, как или где выполнить практическое действие (оформить SIM-карту, "
+        "обменять валюту / открыть карту, оплатить через ЕРИП, перевести и заверить паспорт, оформить страховку, "
+        "пройти медосмотр, подать документы на регистрацию, заселиться в общежитие, посетить конкретное место) "
+        "либо прямо просит добавить задачу в план/чек-лист — в самом конце ответа (перед строкой SOURCES, если она есть) "
+        "добавь ОДНУ строку строго в формате (название и описание пиши СТРОГО на языке ответа: "
+        f"{target_lang_desc}):\n"
+        "PLAN_CARD: Short task title | Where to go, what to bring and deadline | Days_integer (1..14)\n"
+        "Не добавляй PLAN_CARD для простых приветствий или чисто справочных вопросов без действия."
+    )
+
+    # --- РЕЖИМ B: Городской и бытовой гид (не требует строгой привязки к законам) ---
+    if not is_legal:
+        if client is not None:
+            dest_code = (destination or "BY").upper()
+            country = registry.countries.get(dest_code)
+            uni = registry.universities.get(university_id or "") if university_id else None
+            c_name = country.name if country else dest_code
+            city_name = uni.city if uni else c_name
+            uni_hint = f" (университет: {uni.short_name})" if uni else ""
+
+            context_blocks = [
+                f"• {ch.title}: {ch.content}"
+                for _, ch in matched[:4]
+            ]
+            ctx_text = (
+                "\n\nПодходящие места и заметки из справочника «Атлас»:\n" + "\n".join(context_blocks)
+                if context_blocks
+                else ""
+            )
+
+            city_prompt = (
+                f"Ты — AIst, дружелюбный городской помощник платформы «Атлас» для студентов и гостей.\n"
+                f"Текущая локация пользователя: {c_name}, г. {city_name}{uni_hint}.\n"
+                "ПРАВИЛА ОТВЕТА:\n"
+                "1. Отвечай живо, понятно и практично на любые бытовые, культурные, прогулочные и досуговые вопросы "
+                "(куда сходить, где погулять, что посмотреть, как отдохнуть, советы по городу, приветствия).\n"
+                "2. Если ниже есть проверенные места и адреса из справочника «Атлас», обязательно используй их в первую очередь, "
+                "и свободно дополняй общеизвестными фактами об этом городе (парки, улицы, музеи, досуг, полезные советы).\n"
+                "3. НЕ возвращай NO_DATA и НЕ добавляй служебную строку SOURCES.\n"
+                "4. Не выдумывай конкретные номера телефонов, точные цены билетов или юридические/миграционные сроки.\n"
+                f"5. Язык ответа: {target_lang_desc}.\n"
+                f"6. {plan_card_instruction}"
+            )
+            city_messages: list[dict[str, str]] = [{"role": "system", "content": city_prompt}]
+            city_messages.extend(clean_history[-4:])
+            city_messages.append(
+                {
+                    "role": "user",
+                    "content": f"Вопрос пользователя: {clean_q}{ctx_text}",
+                }
+            )
+            try:
+                raw_city = await _call_chat_llm(client, city_messages, max_tokens=1600)
+                cleaned_city = re.sub(r"<think>.*?</think>", "", raw_city or "", flags=re.S | re.I).strip()
+                cleaned_city = re.sub(r"(?:^|\n)\s*SOURCES?\s*:[^\n]*$", "", cleaned_city, flags=re.I).strip()
+                cleaned_city, parsed_card = _extract_plan_card(cleaned_city)
+                if cleaned_city:
+                    suggested = _build_or_enrich_suggested_step(
+                        parsed_card, clean_q, matched, destination, university_id, lang=lang, explicit_add=explicit_add
+                    )
+                    topic_val = matched[0][1].topic if matched else "culture"
+                    return AiAnswer(
+                        answer=cleaned_city,
+                        sources=[],
+                        is_legal=False,
+                        confident=True,
+                        escalate_to_university=False,
+                        pii_redacted_count=pii_hits,
+                        scrubbed_query=clean_q,
+                        retrieved_chunks=len(matched),
+                        topic=topic_val,
+                        mode=mode_label,
+                        disclaimer="",
+                        suggested_step=suggested,
+                        step_auto_added=bool(explicit_add and suggested is not None),
+                    )
+            except Exception as exc:
+                logger.warning("Ошибка вызова LLM в режиме городского гида (%s)", exc)
+
+        if matched:
+            return _local_fallback_answer()
+
+        suggested = _build_or_enrich_suggested_step(
+            None, clean_q, [], destination, university_id, lang=lcode, explicit_add=explicit_add
+        )
+        if explicit_add and suggested is not None:
+            return AiAnswer(
+                answer=_AUTO_ADDED_MSG_BY_LANG.get(lcode, _AUTO_ADDED_MSG_BY_LANG["ru"]).format(title=suggested.title),
+                sources=[],
+                is_legal=False,
+                confident=True,
+                escalate_to_university=False,
+                pii_redacted_count=pii_hits,
+                scrubbed_query=clean_q,
+                retrieved_chunks=0,
+                topic="general",
+                mode="verified_kb",
+                disclaimer="",
+                suggested_step=suggested,
+                step_auto_added=True,
+            )
+
+        return AiAnswer(
+            answer=_NO_DATA_OFFLINE_BY_LANG.get(lcode, _NO_DATA_OFFLINE_BY_LANG["ru"]),
+            sources=[],
+            is_legal=False,
+            confident=False,
+            escalate_to_university=True,
+            pii_redacted_count=pii_hits,
+            scrubbed_query=clean_q,
+            retrieved_chunks=0,
+            topic="unanswered",
+            mode="verified_kb",
+            disclaimer="",
+        )
+
+    # --- РЕЖИМ A: Правовой и процедурный Strict RAG ---
+    if not matched:
+        return AiAnswer(
+            answer=_NO_DATA_LEGAL_BY_LANG.get(lcode, _NO_DATA_LEGAL_BY_LANG["ru"]),
+            sources=[],
+            is_legal=True,
+            confident=False,
+            escalate_to_university=True,
+            pii_redacted_count=pii_hits,
+            scrubbed_query=clean_q,
+            retrieved_chunks=0,
+            topic="unanswered",
+            mode="verified_kb",
+            disclaimer="",
+        )
+
+    chunks_by_id = {ch.id: ch for _, ch in matched}
 
     # Надёжный локальный синтез, если API-ключ ещё не указан
     if client is None:
@@ -792,15 +1316,15 @@ async def ask_aist(
         f"[{ch.id}] ({ch.kind}) {ch.title}\n{ch.content}"
         for _, ch in matched
     ]
-    target_lang_desc = _LANG_NAMES.get(lang, lang)
     system_prompt = (
         "Ты — AIst, интеллектуальный ассистент платформы «Атлас» для иностранных студентов и гостей Беларуси.\n"
-        "ПРАВИЛА ОТВЕТА (STRICT RAG):\n"
+        "ПРАВИЛА ОТВЕТА (STRICT RAG ДЛЯ ПРАВОВЫХ И ПРОЦЕДУРНЫХ ВОПРОСОВ):\n"
         "1. Дай чёткий, полезный и хорошо структурированный ответ (обычным читаемым текстом, БЕЗ JSON) строго на основе переданных фрагментов базы.\n"
         "2. Обязательно включай точные сроки, статьи законов, адреса, кабинеты, телефоны, часы работы и шаги ЕРИП из фрагментов.\n"
-        "3. Не выдумывай факты, цены или адреса, которых нет во фрагментах. Только если во фрагментах совсем нет информации по сути вопроса — напиши ровно одно слово: NO_DATA\n"
+        "3. Не выдумывай факты, нормы, цены или адреса, которых нет во фрагментах. Если во фрагментах нет точного ответа по сути вопроса — напиши ровно одно слово: NO_DATA\n"
         f"4. Язык ответа: {target_lang_desc}.\n"
-        "5. В самом конце ответа на отдельной новой строке укажи ID использованных фрагментов в формате:\n"
+        f"5. {plan_card_instruction}\n"
+        "6. В самом конце ответа на отдельной новой строке укажи ID использованных фрагментов в формате:\n"
         "SOURCES: id1, id2"
     )
 
@@ -819,7 +1343,8 @@ async def ask_aist(
 
     try:
         raw_content = await _call_chat_llm(client, messages, max_tokens=2048)
-        answer_text, used_ids, status = _parse_llm_output(raw_content, set(chunks_by_id.keys()))
+        raw_no_card, parsed_card = _extract_plan_card(raw_content)
+        answer_text, used_ids, status = _parse_llm_output(raw_no_card, set(chunks_by_id.keys()))
     except Exception as exc:
         logger.warning("Ошибка вызова LLM (%s), переключение на локальный синтез RAG", exc)
         return _local_fallback_answer()
@@ -831,52 +1356,43 @@ async def ask_aist(
 
     if status == "no_data" or not answer_text:
         return AiAnswer(
-            answer=(
-                "По этой детали нет подтверждённых данных в верифицированной базе, поэтому я не стану угадывать. "
-                "Нажмите кнопку ниже, чтобы передать вопрос специалисту международного отдела вуза."
-            ),
+            answer=_NO_DATA_LEGAL_BY_LANG.get(lcode, _NO_DATA_LEGAL_BY_LANG["ru"]),
             sources=[],
+            is_legal=True,
             confident=False,
             escalate_to_university=True,
             pii_redacted_count=pii_hits,
             scrubbed_query=clean_q,
             retrieved_chunks=len(matched),
             topic="unanswered",
-            mode="sovereign_llm" if settings.is_sovereign_llm else "cloud_llm_scrubbed",
+            mode=mode_label,
+            disclaimer="",
         )
 
     if not used_ids:
         used_ids = [matched[0][1].id]
 
-    seen_src: set[tuple[str, str]] = set()
-    verified_sources: list[VerifiedSource] = []
-    for cid in used_ids:
-        ch = chunks_by_id[cid]
-        key = (ch.source_title, ch.source_url)
-        if key not in seen_src:
-            seen_src.add(key)
-            verified_sources.append(
-                VerifiedSource(
-                    card_id=ch.id,
-                    title=ch.title,
-                    source_title=ch.source_title,
-                    source_url=ch.source_url,
-                    verified_at=ch.verified_at,
-                )
-            )
-
-    topic = chunks_by_id[used_ids[0]].topic if used_ids else matched[0][1].topic
+    used_chunks = [chunks_by_id[cid] for cid in used_ids if cid in chunks_by_id]
+    verified_sources = _build_verified_sources(used_chunks)
+    topic = used_chunks[0].topic if used_chunks else matched[0][1].topic
+    suggested = _build_or_enrich_suggested_step(
+        parsed_card, clean_q, matched, destination, university_id, lang=lcode, explicit_add=explicit_add
+    )
 
     return AiAnswer(
         answer=answer_text,
         sources=verified_sources,
+        is_legal=True,
         confident=True,
         escalate_to_university=False,
         pii_redacted_count=pii_hits,
         scrubbed_query=clean_q,
         retrieved_chunks=len(matched),
         topic=topic,
-        mode="sovereign_llm" if settings.is_sovereign_llm else "cloud_llm_scrubbed",
+        mode=mode_label,
+        disclaimer=_DISCLAIMER_BY_LANG.get(lcode, _DISCLAIMER_BY_LANG["ru"]),
+        suggested_step=suggested,
+        step_auto_added=bool(explicit_add and suggested is not None),
     )
 
 

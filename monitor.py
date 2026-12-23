@@ -88,6 +88,7 @@ async def check_deadline_reminders(bot) -> None:
     users = await db.get_users_with_arrival()
     for user in users:
         completed = await db.get_checklist_progress(user["tg_id"])
+        custom_items = await db.get_user_plan_items(user["tg_id"])
         plan = build_personal_plan(
             citizenship=user["citizenship"],
             destination=user["destination"],
@@ -97,6 +98,7 @@ async def check_deadline_reminders(bot) -> None:
             entry_via_rf=bool(user["entry_via_rf"]),
             arrival_date=user["arrival_date"],
             completed_map=completed,
+            custom_items=custom_items,
         )
         for step in plan.steps:
             if step.completed or step.days_left is None:

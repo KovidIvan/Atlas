@@ -1,0 +1,266 @@
+{
+  "vsu_main": {
+    "by": {"name": "ВДУ імя П. М. Машэрава (галоўны корпус, каб. 201б)", "address": "пр-т Маскоўскі, 33", "note": "Аддзел міжнародных сувязяў (каб. 201б), ФНЗГ (+375 212 37-99-16)"},
+    "en": {"name": "VSU Main Building (Room 201b)", "address": "33 Moskovsky Ave.", "note": "International Relations Office (Room 201b), Faculty for Foreign Citizens (+375 212 37-99-16)"},
+    "uz": {"name": "VDU bosh binosi (201b-xona)", "address": "Moskovskiy shoh ko‘ch., 33", "note": "Xalqaro aloqalar bo‘limi (201b-xona), xorijliklar fakulteti (+375 212 37-99-16)"},
+    "zh": {"name": "VSU 主教学楼（201b室）", "address": "莫斯科大道 33号 (пр-т Московский, 33)", "note": "国际交流处 (201b室)，留学生学院 (+375 212 37-99-16)"}
+  },
+  "vsu_dorm_1_2": {
+    "by": {"name": "Інтэрнаты ВДУ № 1 і № 2", "address": "пр-т Фрунзе, 29 і 31", "note": "Студгарадок на пр-це Фрунзе, Кастрычніцкі раён"},
+    "en": {"name": "VSU Dormitories #1 and #2", "address": "29 & 31 Frunze Ave.", "note": "Student campus on Frunze Ave., Oktyabrsky District"},
+    "uz": {"name": "VDU № 1 va № 2 yotoqxonalari", "address": "Frunze shoh ko‘ch., 29 va 31", "note": "Frunze shoh ko‘chasidagi talabalar shaharchasi, Oktyabrskiy tumani"},
+    "zh": {"name": "VSU 1号和2号学生宿舍", "address": "伏龙芝大道 29、31号 (пр-т Фрунзе, 29, 31)", "note": "伏龙芝大道宿舍区，十月区"}
+  },
+  "vsu_dorm_3_med": {
+    "by": {"name": "Інтэрнат ВДУ № 3 і Здраўпункт ВДУ", "address": "пр-т Фрунзе, 33", "note": "Інтэрнат № 3 і ўніверсітэцкі здраўпункт першаснай меддапамогі"},
+    "en": {"name": "VSU Dormitory #3 & Health Point", "address": "33 Frunze Ave.", "note": "Dorm #3 and primary university health office"},
+    "uz": {"name": "VDU № 3 yotoqxonasi va tibbiy punkti", "address": "Frunze shoh ko‘ch., 33", "note": "3-yotoqxona va universitet birlamchi tibbiy yordam punkti"},
+    "zh": {"name": "VSU 3号宿舍与校医室", "address": "伏龙芝大道 33号 (пр-т Фрунзе, 33)", "note": "3号宿舍及校内基础医疗室"}
+  },
+  "vsu_dorm_6": {
+    "by": {"name": "Інтэрнат ВДУ № 6", "address": "вул. Церашковай, 18", "note": "У пешай даступнасці ад АГіМ Кастрычніцкага раёна"},
+    "en": {"name": "VSU Dormitory #6", "address": "18 Tereshkovoy St.", "note": "Walking distance to Oktyabrsky District OGiM"},
+    "uz": {"name": "VDU № 6 yotoqxonasi", "address": "Tereshkova ko‘ch., 18", "note": "Oktyabrskiy tumani OGiM yaqinida (piyoda masofada)"},
+    "zh": {"name": "VSU 6号学生宿舍", "address": "捷列什科娃街 18号 (ул. Терешковой, 18)", "note": "步行可达十月区移民局 (OGiM)"}
+  },
+  "vsu_dorm_5": {
+    "by": {"name": "Інтэрнат ВДУ № 5", "address": "вул. Лазо, 88", "note": "Кастрычніцкі раён г. Віцебска"},
+    "en": {"name": "VSU Dormitory #5", "address": "88 Lazo St.", "note": "Oktyabrsky District, Vitebsk"},
+    "uz": {"name": "VDU № 5 yotoqxonasi", "address": "Lazo ko‘ch., 88", "note": "Vitebsk, Oktyabrskiy tumani"},
+    "zh": {"name": "VSU 5号学生宿舍", "address": "拉佐街 88号 (ул. Лазо, 88)", "note": "维捷布斯克市十月区"}
+  },
+  "ogim_okt": {
+    "by": {"name": "АГіМ Кастрычніцкага раёна г. Віцебска", "address": "вул. Церашковай, 24", "note": "Абслугоўвае ўсе інтэрнаты ВДУ (пр-т Фрунзе, вул. Церашковай, вул. Лазо)"},
+    "en": {"name": "OGiM — Oktyabrsky District (Vitebsk)", "address": "24 Tereshkovoy St.", "note": "Serves all VSU dormitories (Frunze, Tereshkovoy, Lazo)"},
+    "uz": {"name": "Vitebsk Oktyabrskiy tumani OGiM", "address": "Tereshkova ko‘ch., 24", "note": "Barcha VDU yotoqxonalariga xizmat ko‘rsatadi"},
+    "zh": {"name": "维捷布斯克十月区移民局 (OGiM)", "address": "捷列什科娃街 24号 (ул. Терешковой, 24)", "note": "负责办理全部 VSU 宿舍学生的居留登记"}
+  },
+  "ogim_perv": {
+    "by": {"name": "АГіМ Першамайскага раёна г. Віцебска", "address": "пр-т Будаўнікоў, 12", "note": "Рэгістрацыя пры пражыванні ў Першамайскім раёне (Маскоўскі пр-т, Чкалава, Будаўнікоў)"},
+    "en": {"name": "OGiM — Pervomaysky District (Vitebsk)", "address": "12 Stroiteley Ave.", "note": "Registration for Pervomaysky District (Moskovsky, Chkalova, Stroiteley)"},
+    "uz": {"name": "Vitebsk Pervomayskiy tumani OGiM", "address": "Stroiteley shoh ko‘ch., 12", "note": "Pervomayskiy tumanida yashovchilar uchun (Moskovskiy, Chkalova, Stroiteley)"},
+    "zh": {"name": "维捷布斯克五一区移民局 (OGiM)", "address": "建设者大道 12号 (пр-т Строителей, 12)", "note": "负责五一区（莫斯科大道、契卡洛夫街等）登记"}
+  },
+  "ogim_zhd": {
+    "by": {"name": "АГіМ Чыгуначнага раёна г. Віцебска", "address": "вул. Кірава, 8/14", "note": "Рэгістрацыя пры пражыванні ў Чыгуначным раёне (раён вакзала)"},
+    "en": {"name": "OGiM — Zheleznodorozhny District (Vitebsk)", "address": "8/14 Kirova St.", "note": "Registration for Zheleznodorozhny District (railway station area)"},
+    "uz": {"name": "Vitebsk Temiryo‘l tumani OGiM", "address": "Kirova ko‘ch., 8/14", "note": "Vokzal atrofidagi tuman uchun ro‘yxatdan o‘tish"},
+    "zh": {"name": "维捷布斯克铁路区移民局 (OGiM)", "address": "基洛夫街 8/14号 (ул. Кирова, 8/14)", "note": "负责火车站周边铁路区的登记"}
+  },
+  "ugim_region": {
+    "by": {"name": "УГіМ УУС Віцебскага аблвыканкама", "address": "пр-т Фрунзе, 41А", "note": "Абласное ўпраўленне па грамадзянстве і міграцыі, побач са студгарадком"},
+    "en": {"name": "UGiM — Regional Migration Directorate", "address": "41A Frunze Ave.", "note": "Regional citizenship & migration office near the Frunze dorm campus"},
+    "uz": {"name": "Vitebsk viloyati migratsiya boshqarmasi (UGiM)", "address": "Frunze shoh ko‘ch., 41A", "note": "Viloyat boshqarmasi, Frunze talabalar shaharchasi yonida"},
+    "zh": {"name": "维捷布斯克州移民管理总局 (UGiM)", "address": "伏龙芝大道 41A号 (пр-т Фрунзе, 41А)", "note": "州级移民局，靠近伏龙芝大道宿舍区"}
+  },
+  "belgosstrakh": {
+    "by": {"name": "Белдзяржстрах — філіял па Віцебскай вобласці", "address": "вул. Леніна, 8Б (1 паверх)", "note": "Афармленне абавязковай медыцынскай страхоўкі для замежнікаў і студэнтаў"},
+    "en": {"name": "Belgosstrakh — Regional Insurance Office", "address": "8B Lenina St. (1st floor)", "note": "Mandatory medical insurance policies for foreign guests and students"},
+    "uz": {"name": "Belgosstrax — Vitebsk viloyati filiali", "address": "Lenina ko‘ch., 8B (1-qavat)", "note": "Xorijliklar va talabalar uchun majburiy tibbiy sug‘urta rasmiylashtirish"},
+    "zh": {"name": "白俄罗斯国家保险公司 (Belgosstrakh)", "address": "列宁街 8B号 1楼 (ул. Ленина, 8Б)", "note": "办理留学生及外国旅客强制医疗保险"}
+  },
+  "beltpp": {
+    "by": {"name": "Віцебскае аддзяленне БелТПП — бюро перакладаў", "address": "вул. Касманаўтаў, 4", "note": "Афіцыйны пераклад пашпарта і дакументаў аб адукацыі для АГіМ і медагляду"},
+    "en": {"name": "BelCCI Vitebsk — Translation Bureau", "address": "4 Kosmonavtov St.", "note": "Official translation of passports and diplomas for OGiM & medical checkup"},
+    "uz": {"name": "BelTPP Vitebsk — tarjima byurosi", "address": "Kosmonavtov ko‘ch., 4", "note": "OGiM va tibbiy ko‘rik uchun pasport hamda hujjatlarning rasmiy tarjimasi"},
+    "zh": {"name": "白俄罗斯工商会维捷布斯克翻译处 (BelCCI)", "address": "宇航员街 4号 (ул. Космонавтов, 4)", "note": "护照及学历文件官方翻译（供移民局及体检用）"}
+  },
+  "notary_1": {
+    "by": {"name": "Першая Віцебская натарыяльная кантора", "address": "праезд Гогаля, 11", "note": "Натарыяльнае завярэнне перакладаў пашпарта і даверанасцяў (запіс па тэлефоне)"},
+    "en": {"name": "First Vitebsk Notary Office", "address": "11 Gogolya Lane", "note": "Notarization of passport translations & powers of attorney (book by phone)"},
+    "uz": {"name": "Birinchi Vitebsk notarial idorasi", "address": "Gogolya o‘tishi, 11", "note": "Pasport tarjimalarini notarial tasdiqlash (telefon orqali yozilish)"},
+    "zh": {"name": "维捷布斯克第一公证处", "address": "果戈里巷 11号 (проезд Гоголя, 11)", "note": "护照翻译件公证与委托书公证（需电话预约）"}
+  },
+  "belpost_15": {
+    "by": {"name": "Галоўпаштамт / Белпошта (АПС № 15)", "address": "пр-т Маскоўскі, 10", "note": "Міжнародныя пасылкі, грашовыя пераводы, аплата дзяржпошлін"},
+    "en": {"name": "Main Post Office / Belpochta (#15)", "address": "10 Moskovsky Ave.", "note": "International parcels, money transfers, state fee payments"},
+    "uz": {"name": "Bosh pochta / Belpochta (#15)", "address": "Moskovskiy shoh ko‘ch., 10", "note": "Xalqaro jo‘natmalar, pul o‘tkazmalari va davlat boji to‘lovlari"},
+    "zh": {"name": "总邮局 / 白俄罗斯邮政 (15号网点)", "address": "莫斯科大道 10号 (пр-т Московский, 10)", "note": "国际包裹、汇款及规费缴纳"}
+  },
+  "rail_station": {
+    "by": {"name": "Чыгуначны вакзал Віцебск-Пасажырскі", "address": "вул. Касманаўтаў, 8", "note": "Цягнікі ў Мінск, Полацк, Брэст і РФ; побач прыпынкі да ВДУ"},
+    "en": {"name": "Vitebsk Central Railway Station", "address": "8 Kosmonavtov St.", "note": "Trains to Minsk, Polotsk, Brest & Russia; tram/bus stops to VSU nearby"},
+    "uz": {"name": "Vitebsk temir yo‘l vokzali", "address": "Kosmonavtov ko‘ch., 8", "note": "Minsk, Polotsk, Brest va Rossiyaga poyezdlar; VDU ga bekatlar yonida"},
+    "zh": {"name": "维捷布斯克火车站", "address": "宇航员街 8号 (ул. Космонавтов, 8)", "note": "开往明斯克、波洛茨克、布列斯特及俄罗斯；旁有电车/公交直达 VSU"}
+  },
+  "bus_station": {
+    "by": {"name": "Аўтавакзал Віцебск", "address": "вул. Касманаўтаў, 12", "note": "Міжгароднія аўтобусы і маршруткі, у 2 хвілінах ад чыг. вакзала"},
+    "en": {"name": "Vitebsk Bus Station", "address": "12 Kosmonavtov St.", "note": "Intercity buses & shuttles, 2 minutes walk from the railway station"},
+    "uz": {"name": "Vitebsk avtovokzali", "address": "Kosmonavtov ko‘ch., 12", "note": "Shaharlararo avtobuslar, temir yo‘l vokzalidan 2 daqiqa piyoda"},
+    "zh": {"name": "维捷布斯克长途汽车站", "address": "宇航员街 12号 (ул. Космонавтов, 12)", "note": "城际巴士与小巴，距火车站步行 2 分钟"}
+  },
+  "polyclinic_3": {
+    "by": {"name": "Віцебская гарадская паліклініка № 3", "address": "пр-т Маскоўскі, 43А", "note": "Бліжэйшая шматпрофільная паліклініка да галоўнага корпуса ВДУ"},
+    "en": {"name": "Vitebsk City Polyclinic #3", "address": "43A Moskovsky Ave.", "note": "Nearest general clinic to the main VSU building"},
+    "uz": {"name": "Vitebsk 3-shahar poliklinikasi", "address": "Moskovskiy shoh ko‘ch., 43A", "note": "VDU bosh binosiga eng yaqin ko‘p tarmoqli poliklinika"},
+    "zh": {"name": "维捷布斯克第 3 综合医院（门诊）", "address": "莫斯科大道 43A号 (пр-т Московский, 43А)", "note": "距 VSU 主楼最近的综合门诊"}
+  },
+  "pharmacy_127": {
+    "by": {"name": "Дзяжурная аптэка № 127 «Фармацыя» (24/7)", "address": "пр-т Чарняхоўскага, 9", "note": "Галоўная кругласутачная дзяржаўная аптэка Віцебска (даведка — 169)"},
+    "en": {"name": "24/7 Duty Pharmacy #127 (Farmatsiya)", "address": "9 Chernyakhovskogo Ave.", "note": "Main 24-hour state pharmacy in Vitebsk (pharmacy info line: 169)"},
+    "uz": {"name": "№ 127 navbatchi dorixona «Farmatsiya» (24/7)", "address": "Chernyaxovskiy shoh ko‘ch., 9", "note": "Vitebskdagi bosh tunu kun ishlaydigan davlat dorixonasi (ma’lumot: 169)"},
+    "zh": {"name": "第 127 号 24小时值班药店", "address": "切尔尼亚霍夫斯基大道 9号 (пр-т Черняховского, 9)", "note": "维捷布斯克主要 24h 国营药店（查药热线 169）"}
+  },
+  "pharmacy_47": {
+    "by": {"name": "Аптэка № 1 «Энергафарм» (ля 3-й паліклінікі)", "address": "пр-т Маскоўскі, 47, корп. 1", "note": "Бліжэйшая аптэка да Паліклінікі № 3 і прыпынку «ВДУ»"},
+    "en": {"name": "Pharmacy #1 Energofarm (by Polyclinic #3)", "address": "47 Moskovsky Ave., Bldg. 1", "note": "Nearest pharmacy to Polyclinic #3 and the VSU stop"},
+    "uz": {"name": "№ 1 «Energofarm» dorixonasi (3-poliklinika yonida)", "address": "Moskovskiy shoh ko‘ch., 47/1", "note": "3-poliklinika va «VDU» bekatiga eng yaqin dorixona"},
+    "zh": {"name": "第 1 号药店 Energofarm（第3医院旁）", "address": "莫斯科大道 47号1栋 (пр-т Московский, 47/1)", "note": "距第 3 综合医院及 VSU 站最近的药店"}
+  },
+  "pharmacy_8": {
+    "by": {"name": "Альфа-аптэка № 17 (ГЦ «Белвест»)", "address": "пр-т Маскоўскі, 8", "note": "Раён плошчы Перамогі, пачатак Маскоўскага праспекта"},
+    "en": {"name": "Alpha Pharmacy #17 (Belvest Center)", "address": "8 Moskovsky Ave.", "note": "Near Victory Square at the start of Moskovsky Ave."},
+    "uz": {"name": "Alfa-dorixona № 17 («Belvest» savdo markazi)", "address": "Moskovskiy shoh ko‘ch., 8", "note": "G‘alaba maydoni hududi"},
+    "zh": {"name": "Alpha 药店 17号（Belvest商场）", "address": "莫斯科大道 8号 (пр-т Московский, 8)", "note": "靠近胜利广场，莫斯科大道起点"}
+  },
+  "bank_45b": {
+    "by": {"name": "Беларусбанк — аддзяленне № 200/2029", "address": "пр-т Маскоўскі, 45Б", "note": "Бліжэйшае аддзяленне да ВДУ і Паліклінікі № 3: абмен валют, карткі, дзяржпошліны"},
+    "en": {"name": "Belarusbank — Branch #200/2029", "address": "45B Moskovsky Ave.", "note": "Closest branch to VSU & Polyclinic #3: exchange, cards, ERIP fees"},
+    "uz": {"name": "Belarusbank — № 200/2029 filiali", "address": "Moskovskiy shoh ko‘ch., 45B", "note": "VDU ga eng yaqin filial: valyuta ayirboshlash, kartalar va ERIP to‘lovlari"},
+    "zh": {"name": "白俄罗斯银行（200/2029网点）", "address": "莫斯科大道 45B号 (пр-т Московский, 45Б)", "note": "距 VSU 和第3医院最近：换汇、办卡及 ERIP 缴费"}
+  },
+  "bank_8a": {
+    "by": {"name": "Беларусбанк — абменны пункт і офіс", "address": "пр-т Маскоўскі, 8А", "note": "Раён плошчы Перамогі, аперацыі з карткамі і валютай"},
+    "en": {"name": "Belarusbank — Exchange & Office", "address": "8A Moskovsky Ave.", "note": "Victory Square area, currency exchange & card services"},
+    "uz": {"name": "Belarusbank — ayirboshlash punkti", "address": "Moskovskiy shoh ko‘ch., 8A", "note": "G‘alaba maydoni yaqinida, karta va valyuta xizmatlari"},
+    "zh": {"name": "白俄罗斯银行（换汇网点）", "address": "莫斯科大道 8A号 (пр-т Московский, 8А)", "note": "胜利广场附近，支持银行卡及外币兑换"}
+  },
+  "mts_9k1": {
+    "by": {"name": "Салон сувязі МТС", "address": "пр-т Маскоўскі, 9, корп. 1", "note": "Падключэнне беларускай SIM-карткі па пашпарце, побач з плошчай Перамогі"},
+    "en": {"name": "MTS Telecom Store", "address": "9 Moskovsky Ave., Bldg. 1", "note": "Local Belarusian SIM card registration with passport, near Victory Square"},
+    "uz": {"name": "MTS aloqa saloni", "address": "Moskovskiy shoh ko‘ch., 9/1", "note": "Pasport bilan Belarus SIM-kartasini olish, G‘alaba maydoni yonida"},
+    "zh": {"name": "MTS 运营商营业厅", "address": "莫斯科大道 9号1栋 (пр-т Московский, 9/1)", "note": "凭护照办理白俄罗斯本地 SIM 卡，靠近胜利广场"}
+  },
+  "a1_chkalova": {
+    "by": {"name": "Цэнтр продажаў і абслугоўвання A1", "address": "вул. Чкалава, 17", "note": "Афармленне SIM-карткі A1 замежнікам па пашпарце (Першамайскі раён)"},
+    "en": {"name": "A1 Sales & Service Center", "address": "17 Chkalova St.", "note": "A1 SIM cards for foreign citizens with passport (Pervomaysky District)"},
+    "uz": {"name": "A1 savdo va xizmat markazi", "address": "Chkalova ko‘ch., 17", "note": "Xorijliklarga pasport bilan A1 SIM-karta beriladi"},
+    "zh": {"name": "A1 运营商营业厅（契卡洛夫街）", "address": "契卡洛夫街 17号 (ул. Чкалова, 17)", "note": "外国人凭护照办理 A1 电话卡（五一区）"}
+  },
+  "a1_lenina": {
+    "by": {"name": "Фірменны цэнтр A1 (цэнтр горада)", "address": "вул. Леніна, 16А", "note": "Цэнтральны салон A1 недалёка ад плошчы Перамогі"},
+    "en": {"name": "A1 Flagship Store (City Center)", "address": "16A Lenina St.", "note": "Central A1 store near Victory Square"},
+    "uz": {"name": "A1 markaziy saloni", "address": "Lenina ko‘ch., 16A", "note": "G‘alaba maydoni yaqinidagi markaziy A1 saloni"},
+    "zh": {"name": "A1 旗舰营业厅（市中心）", "address": "列宁街 16A号 (ул. Ленина, 16А)", "note": "市中心门店，靠近胜利广场"}
+  },
+  "cafe_mustafa": {
+    "by": {"name": "Кафэ ўсходняй кухні «Мустафа»", "address": "пр-т Маскоўскі, 53", "note": "Усходняя кухня з курыцы і ялавічыны ў 10–15 хв ад ВДУ. Сертыфікат «Халяль» удакладняйце на месцы"},
+    "en": {"name": "Mustafa Eastern Cafe", "address": "53 Moskovsky Ave.", "note": "Chicken & beef dishes, 10–15 min from VSU. Confirm current Halal certificate at the counter"},
+    "uz": {"name": "«Mustafa» sharqona oshxonasi", "address": "Moskovskiy shoh ko‘ch., 53", "note": "VDU dan 10–15 daqiqada. «Halol» sertifikatini joyida aniqlashtiring"},
+    "zh": {"name": "Mustafa 东方风味餐厅", "address": "莫斯科大道 53号 (пр-т Московский, 53)", "note": "距 VSU 步行 10–15 分钟，主营鸡肉与牛肉料理（清真认证请现场确认）"}
+  },
+  "doner_pravdy": {
+    "by": {"name": "Doner Place (усходні фастфуд)", "address": "вул. Праўды, 64А", "note": "Стравы з курыцы і ялавічыны паміж ВДУ і студгарадком на пр-це Фрунзе"},
+    "en": {"name": "Doner Place (Eastern fast food)", "address": "64A Pravdy St.", "note": "Chicken & beef wraps between VSU and Frunze dorms. Confirm Halal status at checkout"},
+    "uz": {"name": "Doner Place (sharqona fastfud)", "address": "Pravdi ko‘ch., 64A", "note": "VDU va Frunze yotoqxonalari oralig‘ida joylashgan"},
+    "zh": {"name": "Doner Place 烤肉快餐", "address": "真理街 64A号 (ул. Правды, 64А)", "note": "位于 VSU 主楼与伏龙芝宿舍区之间（清真认证请向收银台确认）"}
+  },
+  "green_chkalova": {
+    "by": {"name": "Гіпермаркет Green (ГЦ «Greenцэнтр»)", "address": "вул. Чкалава, 35", "note": "Буйны гіпермаркет (бывае птушка з маркіроўкай «Халяль»), банкаматы, аптэка"},
+    "en": {"name": "Green Hypermarket (GreenCenter Mall)", "address": "35 Chkalova St.", "note": "Large grocery store (sometimes stocks Halal-labeled poultry), ATMs, pharmacy"},
+    "uz": {"name": "Green gipermarketi («Greencenter» SM)", "address": "Chkalova ko‘ch., 35", "note": "Katta oziq-ovqat do‘koni («Halol» belgili parranda go‘shti bo‘ladi), bankomat va dorixona"},
+    "zh": {"name": "Green 大型超市（GreenCenter 购物中心）", "address": "契卡洛夫街 35号 (ул. Чкалова, 35)", "note": "大型综合超市（常售清真标识禽肉），配 ATM 与药店"}
+  },
+  "euroopt_lazo": {
+    "by": {"name": "Супермаркет «Еўраопт Super» (р-н інтэрната № 5)", "address": "вул. Лазо, 137", "note": "Буйны прадуктовы супермаркет у мікрараёне Фрунзе/Лазо"},
+    "en": {"name": "Euroopt Super Supermarket (near Dorm #5)", "address": "137 Lazo St.", "note": "Large supermarket in Frunze/Lazo area; carries Halal-labeled poultry"},
+    "uz": {"name": "«Yevroopt Super» supermarketi (5-yotoqxona hududi)", "address": "Lazo ko‘ch., 137", "note": "Frunze/Lazo hududidagi yirik supermarket"},
+    "zh": {"name": "Euroopt Super 超市（5号宿舍附近）", "address": "拉佐街 137号 (ул. Лазо, 137)", "note": "伏龙芝/拉佐片区大型生鲜超市，有部分清真禽肉"}
+  },
+  "korona_stroiteley": {
+    "by": {"name": "Супермаркет «Карона» (ГЦ «Амега»)", "address": "пр-т Будаўнікоў, 11", "note": "Побач з АГіМ Першамайскага раёна, прадукты і гаспадарчыя тавары"},
+    "en": {"name": "Korona Supermarket (Omega Mall)", "address": "11 Stroiteley Ave.", "note": "Next to Pervomaysky OGiM; groceries & household goods, accessible entrance"},
+    "uz": {"name": "«Korona» supermarketi («Omega» SM)", "address": "Stroiteley shoh ko‘ch., 11", "note": "Pervomayskiy tumani OGiM yonida, oziq-ovqat va ro‘zg‘or buyumlari"},
+    "zh": {"name": "Korona 超市（Omega 商场）", "address": "建设者大道 11号 (пр-т Строителей, 11)", "note": "紧邻五一区移民局，食品与日用品齐全，无障碍入口"}
+  },
+  "marco_city": {
+    "by": {"name": "ГРК «Марка-сіці» (цэнтр, абменнікі, крамы)", "address": "вул. Леніна, 26А", "note": "Буйны гандлёвы цэнтр побач з пл. Свабоды: банкаматы, адзенне, фуд-корт"},
+    "en": {"name": "Marko-City Mall (ATMs, shops, food court)", "address": "26A Lenina St.", "note": "Major mall near Freedom Square: currency exchange, clothes, food court"},
+    "uz": {"name": "«Marko-siti» savdo markazi", "address": "Lenina ko‘ch., 26A", "note": "Svoboda maydoni yonidagi yirik savdo markazi: bankomatlar, kiyim va fud-kort"},
+    "zh": {"name": "Marko-City 购物中心", "address": "列宁街 26A号 (ул. Ленина, 26А)", "note": "自由广场旁大型商场：ATM、服饰及美食广场"}
+  },
+  "bsu_main": {
+    "by": {"name": "Галоўны корпус БДУ", "address": "пр-т Незалежнасці, 4", "note": "Цэнтральны кампус ля пл. Незалежнасці"},
+    "en": {"name": "BSU Main Building", "address": "4 Nezavisimosti Ave.", "note": "Central campus at Independence Square"},
+    "uz": {"name": "BDU bosh binosi", "address": "Nezavisimosti shoh ko‘ch., 4", "note": "Mustaqillik maydonidagi markaziy kampus"},
+    "zh": {"name": "BSU 主教学楼", "address": "独立大道 4号 (пр-т Независимости, 4)", "note": "独立广场旁中心校区"}
+  },
+  "bsu_ums": {
+    "by": {"name": "Упраўленне міжнародных сувязяў БДУ (корпус ФМА)", "address": "вул. Ленінградская, 20", "note": "4-ты паверх, рэгістрацыя і візавае суправаджэнне студэнтаў БДУ"},
+    "en": {"name": "BSU International Relations Dept. (FIR Bldg.)", "address": "20 Leningradskaya St.", "note": "4th floor, registration & visa support for BSU students"},
+    "uz": {"name": "BDU Xalqaro aloqalar boshqarmasi (FMO binosi)", "address": "Leningradskaya ko‘ch., 20", "note": "4-qavat, BDU talabalari uchun ro‘yxat va viza yordami"},
+    "zh": {"name": "BSU 国际关系部（国际关系系楼）", "address": "列宁格勒街 20号 (ул. Ленинградская, 20)", "note": "4层，负责留学生居留登记与签证事务"}
+  },
+  "bsu_dorm_village_11": {
+    "by": {"name": "Студэнцкая вёска (Інтэрнат № 11 БДУ)", "address": "пр-т Дзяржынскага, 97", "note": "Ст. м. «Пятроўшчына», Маскоўскі раён г. Мінска"},
+    "en": {"name": "Student Village (BSU Dormitory #11)", "address": "97 Dzerzhinskogo Ave.", "note": "Petrovshchina metro station, Moskovsky District"},
+    "uz": {"name": "Talabalar shaharchasi (BDU 11-yotoqxonasi)", "address": "Dzerjinskiy shoh ko‘ch., 97", "note": "«Petrovshchina» metrosi, Moskovskiy tumani"},
+    "zh": {"name": "学生村（BSU 11号宿舍）", "address": "捷尔任斯基大道 97号 (пр-т Дзержинского, 97)", "note": "地铁彼得罗夫希纳站，莫斯科区"}
+  },
+  "bsu_dorm_oktyabrskaya": {
+    "by": {"name": "Студэнцкі гарадок на вул. Кастрычніцкай (Інтэрнаты № 4–7)", "address": "вул. Кастрычніцкая, 10", "note": "Ленінскі раён, ст. м. «Першамайская»"},
+    "en": {"name": "Oktyabrskaya Student Campus (Dorms #4–7)", "address": "10 Oktyabrskaya St.", "note": "Leninsky District, Pervomayskaya metro station"},
+    "uz": {"name": "Oktyabrskaya talabalar shaharchasi (4–7 yotoqxonalar)", "address": "Oktyabrskaya ko‘ch., 10", "note": "Leninskiy tumani, «Pervomayskaya» metrosi"},
+    "zh": {"name": "十月街宿舍区（4–7号宿舍）", "address": "十月街 10号 (ул. Октябрьская, 10)", "note": "列宁区，地铁五一站"}
+  },
+  "minsk_ogim_moskovsky": {
+    "by": {"name": "АГіМ Маскоўскага РУУС г. Мінска", "address": "вул. Рафіева, 44", "note": "Абслугоўвае інтэрнаты Студэнцкай вёскі"},
+    "en": {"name": "OGiM — Moskovsky District (Minsk)", "address": "44 Rafieva St.", "note": "Serves BSU Student Village dormitories (Dzerzhinskogo / Churlionisa)"},
+    "uz": {"name": "Minsk Moskovskiy tumani OGiM", "address": "Rafiyev ko‘ch., 44", "note": "Talabalar shaharchasi yotoqxonalariga xizmat ko‘rsatadi"},
+    "zh": {"name": "明斯克莫斯科区移民局 (OGiM)", "address": "拉菲耶夫街 44号 (ул. Рафиева, 44)", "note": "负责学生村宿舍区学生登记"}
+  },
+  "minsk_ogim_leninsky": {
+    "by": {"name": "АГіМ Ленінскага РУУС г. Мінска", "address": "вул. Фабрычная, 19", "note": "Абслугоўвае кампус на вул. Кастрычніцкай і цэнтр Ленінскага р-на"},
+    "en": {"name": "OGiM — Leninsky District (Minsk)", "address": "19 Fabrichnaya St.", "note": "Serves Oktyabrskaya campus & central Leninsky District"},
+    "uz": {"name": "Minsk Leninskiy tumani OGiM", "address": "Fabrichnaya ko‘ch., 19", "note": "Oktyabrskaya kampusi va tuman markaziga xizmat ko‘rsatadi"},
+    "zh": {"name": "明斯克列宁区移民局 (OGiM)", "address": "工厂街 19号 (ул. Фабричная, 19)", "note": "负责十月街校区及列宁区登记"}
+  },
+  "minsk_rail_station": {
+    "by": {"name": "Чыг. вакзал «Мінск-Пасажырскі» і Аўтавакзал «Цэнтральны»", "address": "Прывакзальная пл., 3 / вул. Бабруйская, 6", "note": "Трансфер з аэрапорта (аўтобус 300Э), абмен валют 24/7"},
+    "en": {"name": "Minsk Central Rail & Bus Station", "address": "3 Privokzalnaya Sq. / 6 Bobruyskaya St.", "note": "Airport shuttle bus 300E, 24/7 currency exchange, ticket offices"},
+    "uz": {"name": "«Minsk-Passajirskiy» vokzali va «Sentralniy» avtovokzali", "address": "Privokzalnaya mayd., 3 / Bobruyskaya, 6", "note": "Aeroportdan 300E avtobus, 24/7 valyuta ayirboshlash"},
+    "zh": {"name": "明斯克中央火车站与汽车总站", "address": "站前广场 3号 / 博布鲁伊斯克街 6号", "note": "机场巴士 300E 终点站，24小时换汇与售票"}
+  },
+  "minsk_33_clinic": {
+    "by": {"name": "33-я гарадская студэнцкая паліклініка", "address": "вул. Сурганава, 45, корп. 4", "note": "Медагляд і амбулаторны прыём замежных студэнтаў Мінска"},
+    "en": {"name": "Minsk Student Polyclinic #33", "address": "45 Surganova St., Bldg. 4", "note": "Checkups & outpatient care for international students in Minsk"},
+    "uz": {"name": "33-shahar talabalar poliklinikasi", "address": "Surganov ko‘ch., 45, 4-bino", "note": "Minsk OTMlarining xorijlik talabalari uchun tibbiy ko‘rik"},
+    "zh": {"name": "明斯克第 33 学生综合医院", "address": "苏尔加诺夫街 45号4栋 (ул. Сурганова, 45/4)", "note": "明斯克高校外国留学生体检与门诊定点医院"}
+  },
+  "minsk_pharmacy_24": {
+    "by": {"name": "Дзяжурная аптэка РУП «Белфармацыя» № 13 (24/7)", "address": "пр-т Незалежнасці, 16", "note": "Дзяржаўная кругласутачная аптэка ў цэнтры Мінска"},
+    "en": {"name": "24/7 Duty Pharmacy #13 (Belfarmatsiya)", "address": "16 Nezavisimosti Ave.", "note": "24-hour state pharmacy in central Minsk"},
+    "uz": {"name": "№ 13 navbatchi dorixona «Belfarmatsiya» (24/7)", "address": "Nezavisimosti shoh ko‘ch., 16", "note": "Minsk markazidagi 24/7 davlat dorixonasi"},
+    "zh": {"name": "第 13 号 24小时值班药店（明斯克市中心）", "address": "独立大道 16号 (пр-т Независимости, 16)", "note": "国营 24 小时药店"}
+  },
+  "minsk_belarusbank": {
+    "by": {"name": "ААТ «ААБ Беларусбанк» (аддзяленне ля вакзала)", "address": "вул. Кірава, 2", "note": "Абмен валют, карткі Белкарт, аплата навучання і пошлін праз АРІП"},
+    "en": {"name": "Belarusbank (Central Station Branch)", "address": "2 Kirova St.", "note": "Currency exchange, Belkart cards, tuition & ERIP fee payments"},
+    "uz": {"name": "«Belarusbank» (vokzal yonidagi filial)", "address": "Kirova ko‘ch., 2", "note": "Valyuta ayirboshlash, Belkart kartalari, ERIP orqali to‘lov"},
+    "zh": {"name": "白俄罗斯银行（火车站网点）", "address": "基洛夫街 2号 (ул. Кирова, 2)", "note": "换汇、办理 Belkart 银行卡、学费及 ERIP 规费缴纳"}
+  },
+  "minsk_belgosstrakh": {
+    "by": {"name": "Белдзяржстрах (прадстаўніцтва ў цэнтры Мінска)", "address": "вул. Карла Маркса, 39", "note": "Полісы абавязковага медстрахавання для замежнікаў"},
+    "en": {"name": "Belgosstrakh (Central Minsk Office)", "address": "39 Karla Marksa St.", "note": "Mandatory medical insurance policies for foreign citizens"},
+    "uz": {"name": "Belgosstrax (Minsk markazidagi ofis)", "address": "Karl Marks ko‘ch., 39", "note": "Xorijliklar uchun majburiy tibbiy sug‘urta polislari"},
+    "zh": {"name": "白俄罗斯国家保险公司（明斯克中心）", "address": "卡尔·马克思街 39号 (ул. Карла Маркса, 39)", "note": "办理外国人强制医疗保险"}
+  },
+  "minsk_mts_a1": {
+    "by": {"name": "Салоны сувязі МТС і A1 (ГЦ Galileo)", "address": "вул. Бабруйская, 6", "note": "Афармленне SIM-карткі па пашпарце адразу па прыбыцці на вакзал"},
+    "en": {"name": "MTS & A1 Telecom Stores (Galileo Mall)", "address": "6 Bobruyskaya St.", "note": "Get a local SIM card with passport right after arriving at the station"},
+    "uz": {"name": "MTS va A1 aloqa salonlari (Galileo SM)", "address": "Bobruyskaya ko‘ch., 6", "note": "Vokzalga kelgandan darhol pasport bilan SIM-karta olish"},
+    "zh": {"name": "MTS 与 A1 营业厅（Galileo 商场）", "address": "博布鲁伊斯克街 6号 (ул. Бобруйская, 6)", "note": "抵达火车站后即可凭护照办理本地电话卡"}
+  },
+  "minsk_national_library": {
+    "by": {"name": "Нацыянальная бібліятэка Беларусі і аглядная пляцоўка", "address": "пр-т Незалежнасці, 116", "note": "Чытацкі білет для студэнтаў і турыстычная аглядная пляцоўка (ст. м. «Усход»)"},
+    "en": {"name": "National Library of Belarus & Observation Deck", "address": "116 Nezavisimosti Ave.", "note": "Student library card & panoramic city deck (Vostok metro)"},
+    "uz": {"name": "Belarus Milliy kutubxonasi va tomosha maydonchasi", "address": "Nezavisimosti shoh ko‘ch., 116", "note": "Talabalar uchun a’zolik va shahar panoramasi («Vostok» metrosi)"},
+    "zh": {"name": "白俄罗斯国家图书馆与观景台", "address": "独立大道 116号 (пр-т Независимости, 116)", "note": "学生借阅证及城市全景露台（地铁东方站）"}
+  },
+  "minsk_halal_plov": {
+    "by": {"name": "Чайхана і ўсходняя кухня «Чайхана Рахат» / ГРЦ Galleria", "address": "пр-т Пераможцаў, 9", "note": "Усходняя кухня без свініны і супермаркет з прадукцыяй «Халяль» (ст. м. «Няміга»)"},
+    "en": {"name": "Chaykhana Rakhat / Galleria Minsk Mall", "address": "9 Pobediteley Ave.", "note": "Pork-free Eastern cuisine & supermarket with Halal products (Nemiga metro)"},
+    "uz": {"name": "«Choyxona Rahat» / Galleria Minsk SM", "address": "Pobediteley shoh ko‘ch., 9", "note": "Cho‘chqa go‘shtisiz sharqona taomlar va «Halol» mahsulotlar («Nemiga» metrosi)"},
+    "zh": {"name": "Chaykhana Rakhat 茶馆 / Galleria 商场", "address": "胜利者大道 9号 (пр-т Победителей, 9)", "note": "无猪肉东方料理及清真食品超市（地铁涅米加站）"}
+  }
+}

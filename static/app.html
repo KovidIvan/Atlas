@@ -977,11 +977,13 @@
     }
 
     .sources-box {
-      margin-top: 12px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      line-height: 18px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(31, 27, 22, 0.035);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      line-height: 16px;
       color: var(--text-3);
     }
 
@@ -992,6 +994,324 @@
     }
 
     .sources-box a:hover { text-decoration: underline; }
+
+    /* Plan toolbar: urgency/proximity sorting + location anchor */
+    .plan-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .sort-seg {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--raised);
+      border: 1px solid var(--border);
+    }
+
+    .sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+
+    .sort-btn:hover { color: var(--text-1); }
+
+    .sort-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .loc-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 220px;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .anchor-select {
+      height: 32px;
+      max-width: 240px;
+      min-width: 140px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-1);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .anchor-select.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .nearby-banner {
+      display: none;
+      background: var(--accent-soft);
+      border: 1px solid rgba(14, 77, 64, 0.24);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .nearby-banner.visible {
+      display: block;
+      animation: tabEnter 180ms var(--ease) both;
+    }
+
+    .nearby-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .nearby-banner-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--text-1);
+    }
+
+    .step-nearby-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(14, 77, 64, 0.22);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .step-meta-row-label {
+      font-weight: 500;
+      color: var(--text-2);
+      margin-right: 4px;
+    }
+
+    .step-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .step-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .origin-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 14px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--raised);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+
+    .origin-badge.ai {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(14, 77, 64, 0.2);
+    }
+
+    .origin-badge.user {
+      background: #EFE9DF;
+      color: #5E554A;
+    }
+
+    .origin-badge.edited {
+      background: rgba(154, 107, 22, 0.1);
+      color: var(--ochre);
+    }
+
+    /* AI suggested checklist card inside chat bubble */
+    .ai-step-card {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid rgba(14, 77, 64, 0.28);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ai-step-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .ai-step-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 4px;
+    }
+
+    .ai-step-desc {
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--text-2);
+      margin-bottom: 8px;
+    }
+
+    .ai-step-meta {
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--text-2);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 10px;
+    }
+
+    .ai-step-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Rich markdown formatting in chat bubbles */
+    .md-body p { margin: 0 0 8px 0; }
+    .md-body p:last-child { margin-bottom: 0; }
+    .md-body h3, .md-body h4 {
+      margin: 10px 0 4px 0;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+    .md-body h3:first-child, .md-body h4:first-child { margin-top: 0; }
+    .md-body ul {
+      margin: 4px 0 8px 0;
+      padding-left: 18px;
+    }
+    .md-body li { margin-bottom: 3px; }
+    .md-body code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--raised);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .md-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 8px 0;
+    }
+
+    /* Step editor modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(31, 27, 22, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: tabEnter 160ms var(--ease) both;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 48px rgba(31, 27, 22, 0.22);
+    }
+
+    .modal-card textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-1);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 20px;
+      resize: vertical;
+    }
+
+    .modal-card .field { margin-bottom: 12px; }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .modal-actions-right {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .plan-reset-row {
+      display: none;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .plan-reset-row.visible { display: flex; }
 
     .chat-form {
       display: flex;
@@ -1450,7 +1770,28 @@
         <button class="btn btn-primary btn-full" style="margin-top:16px;" onclick="applyParams()" data-i18n="savePlanBtn">Обновить план</button>
       </div>
 
+      <div class="plan-toolbar" id="plan-toolbar">
+        <div class="sort-seg" role="group" aria-label="Сортировка плана">
+          <button type="button" class="sort-btn active" id="sort-time-btn" onclick="setPlanSortMode('time')" data-i18n="sortByTime">По срочности</button>
+          <button type="button" class="sort-btn" id="sort-nearby-btn" onclick="setPlanSortMode('nearby')" data-i18n="sortByDist">Рядом со мной</button>
+        </div>
+        <div class="loc-controls">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openStepEditor(null)" data-i18n="addStepBtn">+ Добавить шаг</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-icon" style="width:32px;height:32px;flex:0 0 32px;" id="plan-near-btn" onclick="toggleNearMe()" title="Определить моё местоположение" aria-label="Определить моё местоположение">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
+          </button>
+          <select class="anchor-select" id="plan-anchor-select" onchange="onPlanAnchorChange(this.value)" aria-label="Где я сейчас">
+            <option value="">Геопозиция выкл.</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="nearby-banner" id="plan-nearby-banner"></div>
+
       <div class="timeline" id="plan-steps"></div>
+      <div class="plan-reset-row" id="plan-reset-row">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="resetBuiltinSteps()" data-i18n="resetPlanBtn">Восстановить стандартные шаги</button>
+      </div>
       <div class="disclaimer" id="plan-disclaimer"></div>
     </section>
 
@@ -1509,9 +1850,9 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">AIst</h2>
-            <p class="card-sub" data-i18n="aiSub">Отвечает строго по верифицированной базе НПА и вуза, скрывая паспорта и телефоны до отправки</p>
+            <p class="card-sub" data-i18n="aiSub">Помогает по документам, срокам и жизни в городе: для законов указывает источник, личные данные скрывает до отправки</p>
           </div>
-          <span class="place-cat">Strict RAG · 99-З</span>
+          <span class="place-cat">AIst · 99-З</span>
         </div>
 
         <div class="quick-prompts" id="quick-prompts"></div>
@@ -1639,6 +1980,50 @@
     </section>
   </main>
 
+  <!-- Step Editor Modal -->
+  <div class="modal-backdrop" id="step-editor-modal" role="dialog" aria-modal="true" aria-labelledby="step-editor-title" onclick="if(event.target===this) closeStepEditor()">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom:14px;">
+        <div>
+          <h2 class="card-title" id="step-editor-title" data-i18n="editorTitleNew">Новый шаг в чек-листе</h2>
+          <p class="card-sub" data-i18n="editorSub">Укажите задачу, срок и место — шаг появится в плане и на карте</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeStepEditor()" data-i18n="closeBtn">Закрыть</button>
+      </div>
+      <input type="hidden" id="step-ed-id" value="" />
+      <input type="hidden" id="step-ed-origin" value="user" />
+      <div class="field">
+        <label for="step-ed-title" data-i18n="editorLblTitle">Название задачи</label>
+        <input type="text" id="step-ed-title" placeholder="Например: Оформить SIM-карту МТС" />
+      </div>
+      <div class="field">
+        <label for="step-ed-desc" data-i18n="editorLblDesc">Что сделать и какие документы взять</label>
+        <textarea id="step-ed-desc" placeholder="Возьмите паспорт, уточните тариф и сохраните договор"></textarea>
+      </div>
+      <div class="field">
+        <label for="step-ed-date" data-i18n="editorLblDate">Крайний срок</label>
+        <input type="date" id="step-ed-date" />
+      </div>
+      <div class="field">
+        <label for="step-ed-point" data-i18n="editorLblPoint">Привязать к проверенному месту на карте</label>
+        <select id="step-ed-point" onchange="onEditorPointChange(this.value)">
+          <option value="">Без привязки к точке</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="step-ed-loc" data-i18n="editorLblLoc">Куда обращаться (адрес или портал)</label>
+        <input type="text" id="step-ed-loc" placeholder="г. Витебск, пр-т Московский, 9, корп. 1" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger btn-sm" id="step-ed-delete-btn" style="display:none;" onclick="deleteCurrentEditedStep()" data-i18n="deleteStepBtn">Удалить</button>
+        <div class="modal-actions-right">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeStepEditor()" data-i18n="cancelBtn">Отмена</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveStepFromEditor()" data-i18n="saveStepBtn">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Full-screen Show-to-Local Card Overlay -->
   <div class="show-overlay" id="show-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-text">
     <div class="show-overlay-head">
@@ -1749,13 +2134,13 @@
         dirTitle: "Справочник адресов",
         dirSub: "Расстояние рассчитывается локально на телефоне без передачи геопозиции на сервер",
         searchPlaceholder: "Поиск по названию, улице или услуге",
-        aiSub: "Отвечает строго по верифицированной базе НПА и вуза, скрывая паспорта и телефоны до отправки",
-        aiWelcome: "Задайте вопрос о сроках регистрации, въезде через Россию, медосмотре, ЕРИП или загрузите фото вывески для перевода",
-        aiPlaceholder: "Вопрос о документах, учёбе или городе",
-        aiThinking: "Проверяю верифицированную базу НПА…",
+        aiSub: "Помогает по документам, срокам и жизни в городе: для законов указывает источник, личные данные скрывает до отправки",
+        aiWelcome: "Спросите о регистрации, въезде через Россию, ЕРИП, местах для прогулок и досуга или загрузите фото вывески",
+        aiPlaceholder: "Вопрос о документах, городе или досуге",
+        aiThinking: "Подбираю ответ…",
         photoThinking: "Распознаю вывеску в оперативной памяти без записи на диск…",
-        ticketsTitle: "Мои обращения в вуз",
-        ticketsSub: "Ответы специалистов международного отдела",
+        ticketsTitle: "Мои заявки и обращения",
+        ticketsSub: "Статус рассмотрения и ответы специалистов",
         refreshBtn: "Обновить",
         segCards: "Карточки",
         segErip: "ЕРИП",
@@ -1766,7 +2151,7 @@
         eripTitle: "Навигатор ЕРИП и госпошлин",
         eripSub: "Пошаговые пути оплаты общежития, обучения и регистрации без ошибок",
         phrasesTitle: "Ситуативный разговорник",
-        phrasesSub: "Русский, белорусский, английский и узбекский — любую фразу можно развернуть и озвучить",
+        phrasesSub: "Русский, белорусский, английский, узбекский и китайский — любую фразу можно развернуть и озвучить",
         sosTitle: "Экстренные номера и посольства",
         sosSub: "Нажмите на номер для вызова",
         offlineCardTitle: "Автономный пакет на первые 48 часов",
@@ -1796,12 +2181,69 @@
         copyPathBtn: "Скопировать путь",
         banksMapBtn: "Банки на карте",
         noUniOpt: "Без привязки к вузу (туризм)",
-        escalateBtn: "Передать вопрос в международный отдел",
+        escalateBtn: "Оставить заявку или обращение",
         piiMasked: "Privacy Firewall скрыл личные данные",
         piiSentAs: "Передано после фильтрации:",
-        sourcesLabel: "Проверенные источники",
-        ticketWaiting: "Ожидает ответа отдела",
+        sourcesLabel: "Нормативная основа",
+        ticketWaiting: "Ожидает ответа",
         ticketAnswered: "Ответ получен",
+        ticketSentMsg: "Заявка #{id} отправлена на рассмотрение. Ответ появится ниже в списке обращений.",
+        sortByTime: "По срочности",
+        sortByDist: "Рядом со мной",
+        whereAmILbl: "Где я сейчас",
+        locNone: "Геопозиция выкл.",
+        locGps: "GPS (моё место)",
+        submitDueLbl: "Срок подачи:",
+        submitPlaceLbl: "Куда подавать:",
+        atlasMapBtn: "На карте Атласа",
+        googleRouteBtn: "Маршрут в Google Картах",
+        nearbyStepBadge: "Вы рядом — можно зайти сейчас",
+        nearbyBannerTitle: "Поблизости есть пункт из вашего плана",
+        verifiedWord: "проверено",
+        addStepBtn: "+ Добавить шаг",
+        editStepBtn: "Изменить",
+        deleteStepBtn: "Удалить",
+        resetPlanBtn: "Восстановить стандартные шаги",
+        editorTitleNew: "Новый шаг в чек-листе",
+        editorTitleEdit: "Редактирование шага",
+        editorSub: "Укажите задачу, срок и место — шаг появится в плане и на карте",
+        editorLblTitle: "Название задачи",
+        editorLblDesc: "Что сделать и какие документы взять",
+        editorLblDate: "Крайний срок",
+        editorLblPoint: "Привязать к проверенному месту на карте",
+        editorLblLoc: "Куда обращаться (адрес или портал)",
+        noPointOpt: "Без привязки к точке",
+        cancelBtn: "Отмена",
+        saveStepBtn: "Сохранить",
+        originAi: "AIst",
+        originUser: "Свой шаг",
+        originEdited: "Изменено",
+        aiCardKicker: "AIst → Личный чек-лист",
+        aiCardSuggest: "Добавить шаг в план?",
+        aiCardAdded: "✓ Добавлено в чек-лист",
+        aiCardAddBtn: "+ Добавить в чек-лист",
+        aiCardAddedBtn: "✓ Добавлено · Открыть план",
+        aiCardEditBtn: "Настроить",
+        aiCardOpenBtn: "Открыть в чек-листе →",
+        aiCardDue: "Срок:",
+        aiCardPlace: "Где оформить:",
+        unitM: "м",
+        unitKm: "км",
+        cacheUpdatedTpl: "Кэш обновлён {stamp} · план, адреса, ЕРИП, карточки и SOS доступны без интернета",
+        ramProcessedNote: "Обработано в оперативной памяти (RAM) · 0 байт на диске",
+        photoFailMsg: "Не удалось отправить фото на перевод — проверьте подключение к сети",
+        offlineChatFallback: "Нет связи с сервером. Откройте вкладки «План», «Карта» или «Сервисы» — все проверенные адреса, сроки, ЕРИП и телефоны доступны из локального офлайн-кэша.",
+        confirmDeleteMsg: "Удалить настройки профиля, обращения и прогресс чек-листа из базы «Атлас»?",
+        deletedAlertMsg: "Данные профиля и локальный кэш удалены в соответствии с Законом РБ № 99-З",
+        offlineDocTitle: "Атлас — офлайн-памятка на первые 48 часов",
+        offlineDocSub: "Сформировано {date} · работает без интернета и роуминга",
+        offlineSec1: "1. Личный план по документам",
+        offlineSec2: "2. Карточки показа (покажите экран сотруднику)",
+        offlineSec3: "3. Навигатор ЕРИП и оплат",
+        offlineSec4: "4. Экстренные телефоны (SOS)",
+        offlineSec5: "5. Проверенные адреса",
+        offlineDueWord: "до",
+        offlineAddrWord: "Адрес:",
       },
       by: {
         appTitle: "Атлас",
@@ -1843,13 +2285,13 @@
         dirTitle: "Даведнік адрасоў",
         dirSub: "Адлегласць разлічваецца лакальна на тэлефоне без перадачы геапазіцыі",
         searchPlaceholder: "Пошук па назве, вуліцы або паслузе",
-        aiSub: "Адказвае строга па праверанай базе НПА і ВНУ, хаваючы пашпарты і тэлефоны да адпраўкі",
-        aiWelcome: "Задайце пытанне пра рэгістрацыю, уезд праз РФ, медагляд, АРІП або загрузіце фота шыльды",
-        aiPlaceholder: "Пытанне пра дакументы, вучобу або горад",
-        aiThinking: "Правяраю базу НПА…",
+        aiSub: "Дапамагае па дакументах, тэрмінах і жыцці ў горадзе: для законаў паказвае крыніцу, асабістыя даныя хавае",
+        aiWelcome: "Спытайце пра рэгістрацыю, уезд праз РФ, АРІП, месцы для адпачынку або загрузіце фота шыльды",
+        aiPlaceholder: "Пытанне пра дакументы, горад або вольны час",
+        aiThinking: "Падбіраю адказ…",
         photoThinking: "Распазнаю шыльду ў аператыўнай памяці без запісу на дыск…",
-        ticketsTitle: "Мае звароты ў ВНУ",
-        ticketsSub: "Адказы спецыялістаў міжнароднага аддзела",
+        ticketsTitle: "Мае заяўкі і звароты",
+        ticketsSub: "Статус разгляду і адказы спецыялістаў",
         refreshBtn: "Абнавіць",
         segCards: "Карткі",
         segErip: "АРІП",
@@ -1860,7 +2302,7 @@
         eripTitle: "Навігатар АРІП і дзяржпошлін",
         eripSub: "Паслядоўныя шляхі аплаты інтэрната, навучання і рэгістрацыі",
         phrasesTitle: "Сітуатыўны размоўнік",
-        phrasesSub: "Руская, беларуская, англійская і ўзбекская мовы з агучваннем",
+        phrasesSub: "Руская, беларуская, англійская, узбекская і кітайская мовы з агучваннем",
         sosTitle: "Экстранныя нумары і пасольствы",
         sosSub: "Націсніце на нумар для выкліку",
         offlineCardTitle: "Аўтаномны пакет на першыя 48 гадзін",
@@ -1890,12 +2332,69 @@
         copyPathBtn: "Скапіраваць шлях",
         banksMapBtn: "Банкі на карце",
         noUniOpt: "Без прывязкі да ВНУ (турызм)",
-        escalateBtn: "Перадаць пытанне ў міжнародны аддзел",
+        escalateBtn: "Пакінуць заяўку або зварот",
         piiMasked: "Privacy Firewall схаваў асабістыя даныя",
         piiSentAs: "Перададзена пасля фільтрацыі:",
-        sourcesLabel: "Правераныя крыніцы",
+        sourcesLabel: "Нарматыўная аснова",
         ticketWaiting: "Чакае адказу",
         ticketAnswered: "Адказ атрыманы",
+        ticketSentMsg: "Заяўка #{id} адпраўлена на разгляд. Адказ з’явіцца ніжэй у спісе зваротаў.",
+        sortByTime: "Па тэрміновасці",
+        sortByDist: "Побач са мной",
+        whereAmILbl: "Дзе я зараз",
+        locNone: "Геапазіцыя выкл.",
+        locGps: "GPS (маё месца)",
+        submitDueLbl: "Тэрмін падачы:",
+        submitPlaceLbl: "Куды падаваць:",
+        atlasMapBtn: "На карце Атласа",
+        googleRouteBtn: "Маршрут у Google Картах",
+        nearbyStepBadge: "Вы побач — можна зайсці зараз",
+        nearbyBannerTitle: "Побач ёсць пункт з вашага плана",
+        verifiedWord: "праверана",
+        addStepBtn: "+ Дадаць крок",
+        editStepBtn: "Змяніць",
+        deleteStepBtn: "Выдаліць",
+        resetPlanBtn: "Аднавіць стандартныя крокі",
+        editorTitleNew: "Новы крок у чэк-лісце",
+        editorTitleEdit: "Рэдагаванне кроку",
+        editorSub: "Укажыце задачу, тэрмін і месца — крок з’явіцца ў плане і на карце",
+        editorLblTitle: "Назва задачы",
+        editorLblDesc: "Што зрабіць і якія дакументы ўзяць",
+        editorLblDate: "Крайні тэрмін",
+        editorLblPoint: "Прывязаць да праверанага месца на карце",
+        editorLblLoc: "Куды звяртацца (адрас або партал)",
+        noPointOpt: "Без прывязкі да кропкі",
+        cancelBtn: "Адмена",
+        saveStepBtn: "Захаваць",
+        originAi: "AIst",
+        originUser: "Свой крок",
+        originEdited: "Зменена",
+        aiCardKicker: "AIst → Асабісты чэк-ліст",
+        aiCardSuggest: "Дадаць крок у план?",
+        aiCardAdded: "✓ Дададзена ў чэк-ліст",
+        aiCardAddBtn: "+ Дадаць у чэк-ліст",
+        aiCardAddedBtn: "✓ Дададзена · Адкрыць план",
+        aiCardEditBtn: "Наладзіць",
+        aiCardOpenBtn: "Адкрыць у чэк-лісце →",
+        aiCardDue: "Тэрмін:",
+        aiCardPlace: "Дзе аформіць:",
+        unitM: "м",
+        unitKm: "км",
+        cacheUpdatedTpl: "Кэш абноўлены {stamp} · план, адрасы, АРІП, карткі і SOS даступны без інтэрнэту",
+        ramProcessedNote: "Апрацавана ў аператыўнай памяці (RAM) · 0 байт на дыску",
+        photoFailMsg: "Не ўдалося адправіць фота на пераклад — праверце сувязь",
+        offlineChatFallback: "Няма сувязі з серверам. Адкрыйце ўкладкі «План», «Карта» або «Сэрвісы» — усе даныя даступны афлайн.",
+        confirmDeleteMsg: "Выдаліць налады профілю, звароты і прагрэс чэк-ліста з базы «Атлас»?",
+        deletedAlertMsg: "Даныя профілю і лакальны кэш выдалены (Закон РБ № 99-З)",
+        offlineDocTitle: "Атлас — афлайн-памятка на першыя 48 гадзін",
+        offlineDocSub: "Сфарміравана {date} · працуе без інтэрнэту і роўмінгу",
+        offlineSec1: "1. Асабісты план па дакументах",
+        offlineSec2: "2. Карткі паказу",
+        offlineSec3: "3. Навігатар АРІП",
+        offlineSec4: "4. Экстранныя нумары (SOS)",
+        offlineSec5: "5. Правераныя адрасы",
+        offlineDueWord: "да",
+        offlineAddrWord: "Адрас:",
       },
       en: {
         appTitle: "Atlas",
@@ -1937,13 +2436,13 @@
         dirTitle: "Verified directory",
         dirSub: "Distances are computed locally on your phone without sending GPS data to the server",
         searchPlaceholder: "Search by name, street or service",
-        aiSub: "Answers strictly from verified legal & university cards; passports and phones are redacted locally",
-        aiWelcome: "Ask about registration deadlines, entry via Russia, medical checkup, ERIP payments, or upload a sign photo to translate",
-        aiPlaceholder: "Ask about documents, dorms or city navigation",
-        aiThinking: "Checking verified legal knowledge base…",
+        aiSub: "Helps with documents, deadlines and city life; cites laws when relevant and redacts personal data locally",
+        aiWelcome: "Ask about registration, entry via Russia, ERIP payments, fun places to visit, or upload a sign photo to translate",
+        aiPlaceholder: "Ask about documents, city spots or leisure",
+        aiThinking: "Preparing an answer…",
         photoThinking: "Translating sign in RAM without saving to disk…",
-        ticketsTitle: "My university requests",
-        ticketsSub: "Replies from the international relations office",
+        ticketsTitle: "My requests & inquiries",
+        ticketsSub: "Review status and specialist replies",
         refreshBtn: "Refresh",
         segCards: "Show cards",
         segErip: "ERIP pay",
@@ -1954,7 +2453,7 @@
         eripTitle: "ERIP & state fee navigator",
         eripSub: "Step-by-step payment trees for dormitories, tuition and migration fees",
         phrasesTitle: "Situational phrasebook",
-        phrasesSub: "Russian, Belarusian, English and Uzbek — expand fullscreen or play audio",
+        phrasesSub: "Russian, Belarusian, English, Uzbek and Chinese — expand fullscreen or play audio",
         sosTitle: "Emergency numbers & embassies",
         sosSub: "Tap any phone number to call",
         offlineCardTitle: "First 48 hours offline kit",
@@ -1984,12 +2483,69 @@
         copyPathBtn: "Copy path",
         banksMapBtn: "Banks on map",
         noUniOpt: "No university (tourism)",
-        escalateBtn: "Forward question to international office",
+        escalateBtn: "Leave a request or inquiry",
         piiMasked: "Privacy Firewall redacted personal data",
         piiSentAs: "Sent after redaction:",
-        sourcesLabel: "Verified sources",
-        ticketWaiting: "Awaiting office reply",
+        sourcesLabel: "Legal basis",
+        ticketWaiting: "Awaiting reply",
         ticketAnswered: "Answered",
+        ticketSentMsg: "Request #{id} has been submitted for review. The reply will appear below.",
+        sortByTime: "By urgency",
+        sortByDist: "Near me",
+        whereAmILbl: "Current location",
+        locNone: "Location off",
+        locGps: "GPS (my location)",
+        submitDueLbl: "Due by:",
+        submitPlaceLbl: "Where to submit:",
+        atlasMapBtn: "On Atlas map",
+        googleRouteBtn: "Route in Google Maps",
+        nearbyStepBadge: "You're nearby — stop by now",
+        nearbyBannerTitle: "A step from your plan is nearby",
+        verifiedWord: "verified",
+        addStepBtn: "+ Add step",
+        editStepBtn: "Edit",
+        deleteStepBtn: "Delete",
+        resetPlanBtn: "Restore default steps",
+        editorTitleNew: "New checklist step",
+        editorTitleEdit: "Edit step",
+        editorSub: "Set the task, due date and place — it will appear in your plan and map",
+        editorLblTitle: "Task title",
+        editorLblDesc: "What to do and documents to bring",
+        editorLblDate: "Due date",
+        editorLblPoint: "Link to a verified map location",
+        editorLblLoc: "Where to go (address or portal)",
+        noPointOpt: "No map pin",
+        cancelBtn: "Cancel",
+        saveStepBtn: "Save",
+        originAi: "AIst",
+        originUser: "Custom",
+        originEdited: "Edited",
+        aiCardKicker: "AIst → Personal checklist",
+        aiCardSuggest: "Add this step?",
+        aiCardAdded: "✓ Added to checklist",
+        aiCardAddBtn: "+ Add to checklist",
+        aiCardAddedBtn: "✓ Added · Open plan",
+        aiCardEditBtn: "Customize",
+        aiCardOpenBtn: "Open checklist →",
+        aiCardDue: "Due:",
+        aiCardPlace: "Where:",
+        unitM: "m",
+        unitKm: "km",
+        cacheUpdatedTpl: "Cache updated {stamp} · plan, addresses, ERIP, cards and SOS available offline",
+        ramProcessedNote: "Processed in RAM · 0 bytes saved to disk",
+        photoFailMsg: "Could not send photo for translation — check your connection",
+        offlineChatFallback: "Cannot reach server. Open Plan, Map or Toolkit — all saved addresses, deadlines, ERIP paths and phone numbers remain available offline.",
+        confirmDeleteMsg: "Delete your profile settings, requests and checklist progress from Atlas?",
+        deletedAlertMsg: "Profile data and local cache deleted (Belarus Law No. 99-Z)",
+        offlineDocTitle: "Atlas — First 48 Hours Offline Guide",
+        offlineDocSub: "Generated {date} · works without internet or roaming",
+        offlineSec1: "1. Personal Document Plan",
+        offlineSec2: "2. Show-to-Local Cards",
+        offlineSec3: "3. ERIP Payment Navigator",
+        offlineSec4: "4. Emergency Numbers (SOS)",
+        offlineSec5: "5. Verified Directory",
+        offlineDueWord: "by",
+        offlineAddrWord: "Address:",
       },
       uz: {
         appTitle: "Atlas",
@@ -2031,13 +2587,13 @@
         dirTitle: "Tekshirilgan manzillar",
         dirSub: "Masofa joylashuvni serverga yubormasdan telefonda hisoblanadi",
         searchPlaceholder: "Nomi, ko‘cha yoki xizmat bo‘yicha qidirish",
-        aiSub: "Faqat tasdiqlangan qonun va OTM bazasi bo‘yicha javob beradi; pasport va raqamlar yashiriladi",
-        aiWelcome: "Ro‘yxatdan o‘tish muddati, Rossiya orqali kirish, tibbiy ko‘rik, ERIP to‘lovi haqida so‘rang yoki yozuv rasmini yuklang",
-        aiPlaceholder: "Hujjatlar, o‘qish yoki shahar bo‘yicha savol",
-        aiThinking: "Tasdiqlangan huquqiy baza tekshirilmoqda…",
+        aiSub: "Hujjatlar, muddatlar va shahar hayoti bo‘yicha yordam beradi: qonuniy savollarga manba ko‘rsatadi, shaxsiy ma’lumotlarni yashiradi",
+        aiWelcome: "Ro‘yxatdan o‘tish, Rossiya orqali kirish, ERIP, dam olish joylari haqida so‘rang yoki yozuv rasmini yuklang",
+        aiPlaceholder: "Hujjatlar, shahar yoki dam olish haqida savol",
+        aiThinking: "Javob tayyorlanmoqda…",
         photoThinking: "Rasm xotirada saqlanmasdan tarjima qilinmoqda…",
-        ticketsTitle: "Xalqaro bo‘limga murojaatlarim",
-        ticketsSub: "Universitet mutaxassislari javoblari",
+        ticketsTitle: "Ariza va murojaatlarim",
+        ticketsSub: "Ko‘rib chiqish holati va javoblar",
         refreshBtn: "Yangilash",
         segCards: "Kartochkalar",
         segErip: "ERIP to‘lov",
@@ -2048,7 +2604,7 @@
         eripTitle: "ERIP va davlat boji navigatori",
         eripSub: "Yotoqxona, kontrakt va ro‘yxatdan o‘tish to‘lovlari yo‘riqnomasi",
         phrasesTitle: "Vaziyatli so‘zlashgich",
-        phrasesSub: "Rus, belarus, ingliz va o‘zbek tillarida — ekranga chiqarish va ovozli o‘qish",
+        phrasesSub: "Rus, belarus, ingliz, o‘zbek va xitoy tillarida — ekranga chiqarish va ovozli o‘qish",
         sosTitle: "Shoshilinch raqamlar va elchixonalar",
         sosSub: "Qo‘ng‘iroq qilish uchun raqamni bosing",
         offlineCardTitle: "Dastlabki 48 soat uchun oflayn paket",
@@ -2078,12 +2634,69 @@
         copyPathBtn: "Yo‘lni nusxalash",
         banksMapBtn: "Xaritadagi banklar",
         noUniOpt: "OTMsiz (turizm)",
-        escalateBtn: "Savolni xalqaro bo‘limga yuborish",
+        escalateBtn: "Ariza yoki murojaat qoldirish",
         piiMasked: "Privacy Firewall shaxsiy ma’lumotlarni yashirdi",
         piiSentAs: "Filtrdan keyin yuborildi:",
-        sourcesLabel: "Tasdiqlangan manbalar",
+        sourcesLabel: "Huquqiy asos",
         ticketWaiting: "Javob kutilmoqda",
         ticketAnswered: "Javob berildi",
+        ticketSentMsg: "Ariza #{id} ko‘rib chiqish uchun yuborildi. Javob quyida ko‘rinadi.",
+        sortByTime: "Muddat bo‘yicha",
+        sortByDist: "Yaqinimda",
+        whereAmILbl: "Hozir qayerdaman",
+        locNone: "Geolokatsiya o‘chiq",
+        locGps: "GPS (mening joyim)",
+        submitDueLbl: "Topshirish muddati:",
+        submitPlaceLbl: "Qayerga topshirish:",
+        atlasMapBtn: "Atlas xaritasida",
+        googleRouteBtn: "Google Xaritada yo‘nalish",
+        nearbyStepBadge: "Yaqinidasiz — hozir kirishingiz mumkin",
+        nearbyBannerTitle: "Rejangizdagi manzil yaqin atrofda",
+        verifiedWord: "tekshirilgan",
+        addStepBtn: "+ Qadam qo‘shish",
+        editStepBtn: "Tahrirlash",
+        deleteStepBtn: "O‘chirish",
+        resetPlanBtn: "Standart qadamlarni tiklash",
+        editorTitleNew: "Yangi qadam",
+        editorTitleEdit: "Qadamni tahrirlash",
+        editorSub: "Vazifa, muddat va manzilni kiriting — reja va xaritada ko‘rinadi",
+        editorLblTitle: "Vazifa nomi",
+        editorLblDesc: "Nima qilish va qaysi hujjatlarni olish",
+        editorLblDate: "Oxirgi muddat",
+        editorLblPoint: "Xaritadagi tasdiqlangan manzilga bog‘lash",
+        editorLblLoc: "Qayerga borish (manzil yoki portal)",
+        noPointOpt: "Manzil tanlanmagan",
+        cancelBtn: "Bekor qilish",
+        saveStepBtn: "Saqlash",
+        originAi: "AIst",
+        originUser: "Shaxsiy",
+        originEdited: "Tahrirlangan",
+        aiCardKicker: "AIst → Shaxsiy chek-list",
+        aiCardSuggest: "Rejaga qo‘shilsinmi?",
+        aiCardAdded: "✓ Rejaga qo‘shildi",
+        aiCardAddBtn: "+ Rejaga qo‘shish",
+        aiCardAddedBtn: "✓ Qo‘shildi · Rejani ochish",
+        aiCardEditBtn: "Sozlash",
+        aiCardOpenBtn: "Rejada ochish →",
+        aiCardDue: "Muddat:",
+        aiCardPlace: "Qayerda:",
+        unitM: "m",
+        unitKm: "km",
+        cacheUpdatedTpl: "Kesh yangilandi {stamp} · reja, manzillar, ERIP, kartochkalar va SOS oflayn ishlaydi",
+        ramProcessedNote: "Operativ xotirada (RAM) qayta ishlandi · diskda 0 bayt saqlandi",
+        photoFailMsg: "Rasmni tarjimaga yuborib bo‘lmadi — internetni tekshiring",
+        offlineChatFallback: "Server bilan aloqa yo‘q. «Reja», «Xarita» yoki «Xizmatlar» bo‘limida barcha ma’lumotlar oflayn mavjud.",
+        confirmDeleteMsg: "«Atlas» bazasidan profil sozlamalari, murojaatlar va chek-listni o‘chirasizmi?",
+        deletedAlertMsg: "Profil ma’lumotlari va kesh o‘chirildi (Belarus № 99-Z Qonuni)",
+        offlineDocTitle: "Atlas — Dastlabki 48 soat uchun oflayn eslatma",
+        offlineDocSub: "Yaratildi: {date} · internetsiz ishlaydi",
+        offlineSec1: "1. Shaxsiy hujjatlar rejasi",
+        offlineSec2: "2. Ko‘rsatish kartochkalari",
+        offlineSec3: "3. ERIP to‘lov navigatori",
+        offlineSec4: "4. Shoshilinch raqamlar (SOS)",
+        offlineSec5: "5. Tekshirilgan manzillar",
+        offlineDueWord: "gacha",
+        offlineAddrWord: "Manzil:",
       },
       zh: {
         appTitle: "Atlas · 阿特拉斯",
@@ -2125,13 +2738,13 @@
         dirTitle: "核验地址名录",
         dirSub: "距离仅在手机本地计算，绝不上传您的位置信息",
         searchPlaceholder: "搜索机构名称、街道或服务",
-        aiSub: "严格依据核验法规与高校知识库回答，发送前自动脱敏护照号与电话",
-        aiWelcome: "可咨询居留登记期限、经俄入境、体检、ERIP缴费，或点击相机上传路牌照片即时翻译",
-        aiPlaceholder: "输入关于证件、宿舍或城市生活的问题",
-        aiThinking: "正在检索核验法规库…",
+        aiSub: "解答证件期限与城市生活问题：法规问题附官方依据，发送前自动脱敏个人隐私",
+        aiWelcome: "可咨询居留登记、经俄入境、ERIP缴费、城市休闲去处，或上传路牌照片翻译",
+        aiPlaceholder: "输入关于证件、城市或休闲的问题",
+        aiThinking: "正在生成回答…",
         photoThinking: "正在内存中识别并翻译路牌（不写入磁盘）…",
-        ticketsTitle: "提交给国际处的咨询",
-        ticketsSub: "高校国际交流处老师的回复",
+        ticketsTitle: "我的申请与咨询",
+        ticketsSub: "处理进度与专员回复",
         refreshBtn: "刷新",
         segCards: "出示卡",
         segErip: "ERIP缴费",
@@ -2142,7 +2755,7 @@
         eripTitle: "ERIP 与规费缴费导航",
         eripSub: "住宿费、学费及居留登记规费分步路径",
         phrasesTitle: "场景会话手册",
-        phrasesSub: "俄语、白俄罗斯语、英语 — 支持全屏展示与语音朗读",
+        phrasesSub: "俄语、白俄罗斯语、英语、乌兹别克语和中文 — 支持全屏展示与语音朗读",
         sosTitle: "紧急电话与各国使馆",
         sosSub: "点击号码即可拨打",
         offlineCardTitle: "入境前48小时离线包",
@@ -2172,45 +2785,102 @@
         copyPathBtn: "复制路径",
         banksMapBtn: "查看附近银行",
         noUniOpt: "无绑定高校（旅游）",
-        escalateBtn: "转交高校国际处老师解答",
+        escalateBtn: "提交申请或咨询",
         piiMasked: "Privacy Firewall 已自动脱敏敏感信息",
         piiSentAs: "脱敏后发送内容：",
-        sourcesLabel: "核验法规来源",
+        sourcesLabel: "法规依据",
         ticketWaiting: "等待回复",
         ticketAnswered: "已回复",
+        ticketSentMsg: "申请 #{id} 已提交审理，回复将在下方显示。",
+        sortByTime: "按紧急程度",
+        sortByDist: "离我最近",
+        whereAmILbl: "当前位置",
+        locNone: "未开启定位",
+        locGps: "GPS（当前位置）",
+        submitDueLbl: "截止时间：",
+        submitPlaceLbl: "办理地点：",
+        atlasMapBtn: "在 Atlas 地图查看",
+        googleRouteBtn: "在 Google 地图导航",
+        nearbyStepBadge: "就在附近 — 可顺路办理",
+        nearbyBannerTitle: "附近有待办事项地点",
+        verifiedWord: "核验于",
+        addStepBtn: "+ 添加步骤",
+        editStepBtn: "编辑",
+        deleteStepBtn: "删除",
+        resetPlanBtn: "恢复默认步骤",
+        editorTitleNew: "新建清单步骤",
+        editorTitleEdit: "编辑步骤",
+        editorSub: "填写任务、截止日期和地点，将同步显示在计划与地图中",
+        editorLblTitle: "任务标题",
+        editorLblDesc: "办理内容与所需证件",
+        editorLblDate: "截止日期",
+        editorLblPoint: "关联已核验地图地点",
+        editorLblLoc: "办理地点（地址或网站）",
+        noPointOpt: "不关联地点",
+        cancelBtn: "取消",
+        saveStepBtn: "保存",
+        originAi: "AIst",
+        originUser: "自定义",
+        originEdited: "已修改",
+        aiCardKicker: "AIst → 个人清单",
+        aiCardSuggest: "添加到计划？",
+        aiCardAdded: "✓ 已添加到清单",
+        aiCardAddBtn: "+ 添加到清单",
+        aiCardAddedBtn: "✓ 已添加 · 查看计划",
+        aiCardEditBtn: "调整后添加",
+        aiCardOpenBtn: "在清单中查看 →",
+        aiCardDue: "期限：",
+        aiCardPlace: "办理地点：",
+        unitM: "米",
+        unitKm: "公里",
+        cacheUpdatedTpl: "缓存已更新 {stamp} · 计划、地址、ERIP、出示卡与急救电话均可离线使用",
+        ramProcessedNote: "仅在内存 (RAM) 中处理 · 磁盘零保存",
+        photoFailMsg: "无法发送图片进行翻译，请检查网络连接",
+        offlineChatFallback: "暂时无法连接服务器。请打开“计划”“地图”或“工具箱”，已缓存的地址、期限、ERIP 与电话仍可离线查看。",
+        confirmDeleteMsg: "确定从 Atlas 删除个人设置、申请记录与清单进度吗？",
+        deletedAlertMsg: "已按白俄罗斯第 99-Z 号法律清除全部数据与本地缓存",
+        offlineDocTitle: "Atlas — 入境前48小时离线手册",
+        offlineDocSub: "生成于 {date} · 无需网络和漫游",
+        offlineSec1: "1. 个人证件办理计划",
+        offlineSec2: "2. 全屏出示沟通卡",
+        offlineSec3: "3. ERIP 缴费导航",
+        offlineSec4: "4. 紧急电话与使馆 (SOS)",
+        offlineSec5: "5. 核验地点名录",
+        offlineDueWord: "截止",
+        offlineAddrWord: "地址：",
       }
     };
 
     const QUICK_PROMPTS_BY_LANG = {
       ru: [
+        { label: "Как оформить SIM-карту?", q: "Как оформить сим-карту?" },
+        { label: "Куда сходить", q: "Где мне можно развлечься и куда сходить погулять в городе?" },
         { label: "Въезд через РФ", q: "Как оформить регистрацию при въезде в Беларусь через Россию?" },
         { label: "Штрафы ст. 24.35", q: "Какой штраф за просрочку регистрации в Беларуси?" },
-        { label: "SIM и ЕРИП", q: "Где оформить SIM-карту и как платить через ЕРИП?" },
-        { label: "Безвиз и туризм", q: "Какие правила безвизового въезда и страховки в Беларуси?" },
       ],
       by: [
+        { label: "Як аформіць SIM?", q: "Як аформіць SIM-карту?" },
+        { label: "Куды схадзіць", q: "Дзе можна адпачыць і куды схадзіць пагуляць у горадзе?" },
         { label: "Уезд праз РФ", q: "Як аформіць рэгістрацыю пры ўездзе праз Расію?" },
         { label: "Штрафы арт. 24.35", q: "Які штраф за пратэрміноўку рэгістрацыі ў Беларусі?" },
-        { label: "SIM і АРІП", q: "Дзе аформіць SIM-карту і як плаціць праз АРІП?" },
-        { label: "Бязвіз", q: "Якія правілы бязвізавага ўезду ў Беларусь?" },
       ],
       en: [
+        { label: "Get a SIM card", q: "How do I get a local SIM card?" },
+        { label: "Things to do", q: "Where can I have fun and go for a walk in the city?" },
         { label: "Entry via Russia", q: "How do I register in Belarus if I entered via Russia?" },
         { label: "Overstay fines", q: "What are the fines for late registration under Art. 24.35?" },
-        { label: "SIM & ERIP", q: "Where to get a local SIM card and pay via ERIP?" },
-        { label: "Lost passport", q: "What should I do if I lost my passport in Belarus?" },
       ],
       uz: [
+        { label: "SIM-karta olish", q: "Mahalliy SIM-kartani qanday rasmiylashtirish mumkin?" },
+        { label: "Dam olish joylari", q: "Shaharda qayerda dam olish va sayr qilish mumkin?" },
         { label: "Rossiya orqali kirish", q: "Rossiya orqali kirganda Belarusda qanday ro‘yxatdan o‘tiladi?" },
         { label: "Jarimalar (24.35)", q: "Ro‘yxatdan o‘tish muddati buzilsa qanday jarima bor?" },
-        { label: "SIM va ERIP", q: "SIM-karta olish va ERIP orqali to‘lash tartibi qanday?" },
-        { label: "Tibbiy sug‘urta", q: "Talabalar uchun tibbiy sug‘urta va ko‘rik qayerda o‘tiladi?" },
       ],
       zh: [
+        { label: "如何办电话卡", q: "如何办理白俄罗斯电话卡？" },
+        { label: "城市去处", q: "在城市里有什么好玩的地方和散步推荐？" },
         { label: "经俄罗斯入境", q: "经俄罗斯入境白俄罗斯如何办理居留登记？" },
         { label: "中白免签与期限", q: "中国公民免签入境和居留登记期限是多少天？" },
-        { label: "电话卡与ERIP", q: "如何办理白俄罗斯电话卡并使用ERIP缴费？" },
-        { label: "护照遗失处理", q: "在白俄罗斯丢失护照怎么办？" },
       ]
     };
 
@@ -2253,6 +2923,7 @@
     let allModules = { countries: [], universities: [] };
     let mapInstance = null;
     let markersLayer = null;
+    let routeLineLayer = null;
     let userLocMarker = null;
     let markersById = {};
     let loadedMapData = { city: "Витебск", university: "", center: [55.1825, 30.2245], points: [] };
@@ -2263,8 +2934,12 @@
     let filterHalal = false;
     let filterAccessible = false;
     let userCoords = null; // { lat, lon } — хранится только в оперативной памяти браузера
+    let userCoordsSource = null; // "gps" | "anchor" | null
+    let planSortMode = "time"; // "time" | "nearby"
+    let pendingMapFocus = null; // { id, lat, lon }
     let lastQuestion = "";
     let chatHistory = [];
+    let aiSuggestedSteps = [];
 
     function applyStaticTranslations() {
       document.documentElement.lang = uiLang === "by" ? "be" : uiLang;
@@ -2280,16 +2955,45 @@
         if (key) el.setAttribute("placeholder", t(key));
       });
       renderQuickPrompts();
+      populatePlanAnchorSelect();
       if (loadedPlan) renderPlanView(loadedPlan);
       if (loadedToolkit) renderToolkit(loadedToolkit);
       if (loadedMapData && loadedMapData.points) renderMapAndDirectory();
     }
 
-    function setUiLang(lang) {
+    async function setUiLang(lang) {
       uiLang = I18N[lang] ? lang : "ru";
       try { localStorage.setItem(LANG_KEY, uiLang); } catch (_) {}
-      syncUniversitiesForCountry(true);
       applyStaticTranslations();
+      await reloadLocalizedData();
+    }
+
+    async function reloadLocalizedData() {
+      const prevDest = document.getElementById("destination").value || "BY";
+      const prevUni = document.getElementById("university").value || "";
+      try {
+        const res = await fetch(`/api/modules?lang=${encodeURIComponent(uiLang)}`);
+        if (res.ok) {
+          const data = await res.json();
+          allModules = data;
+          writeOfflineCache({ modules: data });
+          const sortedCountries = [...data.countries].sort((a, b) => (a.code === "BY" ? -1 : b.code === "BY" ? 1 : 0));
+          const destSel = document.getElementById("destination");
+          destSel.innerHTML = sortedCountries
+            .map(c => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.name)} (${escapeHtml(c.code)})</option>`)
+            .join("");
+          if ([...destSel.options].some(o => o.value === prevDest)) destSel.value = prevDest;
+          syncUniversitiesForCountry(true);
+          const uniSel = document.getElementById("university");
+          if (prevUni && [...uniSel.options].some(o => o.value === prevUni)) uniSel.value = prevUni;
+        }
+      } catch (_) {}
+
+      await Promise.all([
+        restoreProfileOrDefault(true),
+        loadToolkit(),
+        document.getElementById("tab-map").classList.contains("active") ? loadMapPoints() : preloadMapCache(),
+      ]);
     }
 
     function renderQuickPrompts() {
@@ -2330,8 +3034,9 @@
       const el = document.getElementById("offline-status-text");
       if (!el || !iso) return;
       const d = new Date(iso);
-      const stamp = d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-      el.textContent = `Кэш обновлён ${stamp} · план, адреса, ЕРИП, карточки и SOS доступны без интернета`;
+      const locale = uiLang === "zh" ? "zh-CN" : (uiLang === "en" ? "en-GB" : "ru-RU");
+      const stamp = d.toLocaleString(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      el.textContent = t("cacheUpdatedTpl").replace("{stamp}", stamp);
     }
 
     window.addEventListener("offline", () => setOfflineMode(true));
@@ -2415,7 +3120,7 @@
       applyStaticTranslations();
       let data = null;
       try {
-        const res = await fetch("/api/modules");
+        const res = await fetch(`/api/modules?lang=${encodeURIComponent(uiLang)}`);
         if (!res.ok) throw new Error("http");
         data = await res.json();
         writeOfflineCache({ modules: data });
@@ -2443,15 +3148,15 @@
       loadMyTickets();
     }
 
-    async function restoreProfileOrDefault() {
+    async function restoreProfileOrDefault(skipLangOverride = false) {
       try {
-        const res = await fetch(`/api/profile?tg_id=${encodeURIComponent(USER_ID)}`);
+        const res = await fetch(`/api/profile?tg_id=${encodeURIComponent(USER_ID)}&lang=${encodeURIComponent(uiLang)}`);
         if (!res.ok) throw new Error("http");
         const prof = await res.json();
         const plan = prof.plan;
         if (prof.exists && plan) {
           populateFormFromPlan(plan);
-          if (!localStorage.getItem(LANG_KEY) && prof.lang && I18N[prof.lang]) {
+          if (!skipLangOverride && !localStorage.getItem(LANG_KEY) && prof.lang && I18N[prof.lang]) {
             uiLang = prof.lang;
             applyStaticTranslations();
           }
@@ -2497,7 +3202,7 @@
     async function preloadMapCache() {
       const uniId = document.getElementById("university").value || "vsu_vitebsk";
       try {
-        const res = await fetch(`/api/map?university_id=${encodeURIComponent(uniId)}`);
+        const res = await fetch(`/api/map?university_id=${encodeURIComponent(uniId)}&lang=${encodeURIComponent(uiLang)}`);
         if (!res.ok) return;
         const data = await res.json();
         loadedMapData = data;
@@ -2506,6 +3211,8 @@
         const cached = readOfflineCache().map;
         if (cached) loadedMapData = cached;
       }
+      populatePlanAnchorSelect();
+      if (loadedPlan) renderPlanView(loadedPlan);
     }
 
     async function refreshOfflineCache() {
@@ -2572,6 +3279,144 @@
       renderPlanView(plan);
     }
 
+    function buildGoogleMapsRouteUrl(lat, lon, addressText) {
+      const hasCoords = lat !== null && lat !== undefined && lon !== null && lon !== undefined;
+      const destParam = hasCoords
+        ? `${lat},${lon}`
+        : encodeURIComponent(`${loadedMapData.city || "Витебск"}, ${addressText || ""}`.trim());
+      let url = `https://www.google.com/maps/dir/?api=1&destination=${destParam}`;
+      if (userCoords && userCoordsSource === "anchor") {
+        url += `&origin=${userCoords.lat},${userCoords.lon}`;
+      }
+      return url;
+    }
+
+    function getStepPlaceInfo(s) {
+      let lat = s.lat;
+      let lon = s.lon;
+      let mapPointId = s.map_point_id || "";
+      let placeHours = s.place_hours || "";
+      if ((lat === null || lat === undefined || lon === null || lon === undefined) && mapPointId) {
+        const pt = (loadedMapData.points || []).find(p => p.id === mapPointId);
+        if (pt && pt.lat !== null && pt.lat !== undefined && pt.lon !== null && pt.lon !== undefined) {
+          lat = pt.lat;
+          lon = pt.lon;
+          if (!placeHours) placeHours = pt.hours || "";
+        }
+      }
+      const hasCoords = lat !== null && lat !== undefined && lon !== null && lon !== undefined;
+      const dist = (userCoords && hasCoords) ? haversineMeters(userCoords.lat, userCoords.lon, lat, lon) : null;
+      return { lat, lon, mapPointId, placeHours, hasCoords, dist };
+    }
+
+    function populatePlanAnchorSelect() {
+      const sel = document.getElementById("plan-anchor-select");
+      if (!sel) return;
+      const prevVal = sel.value;
+      const pts = (loadedMapData.points || []).filter(p => p.lat !== null && p.lat !== undefined && p.lon !== null && p.lon !== undefined);
+      const priorityCats = ["ogim", "university", "dorm", "services"];
+      const keyPts = pts.filter(p =>
+        priorityCats.includes(p.category) && (p.category !== "services" || p.id.includes("rail") || p.id.includes("belgos"))
+      ).slice(0, 10);
+
+      let html = `<option value="">${escapeHtml(t("locNone"))}</option>`;
+      html += `<option value="__gps__">${escapeHtml(t("locGps"))}</option>`;
+      keyPts.forEach(p => {
+        const catShort = t(CAT_LABELS[p.category] || p.category);
+        html += `<option value="${escapeHtml(p.id)}">${escapeHtml(catShort)}: ${escapeHtml(p.name)}</option>`;
+      });
+      sel.innerHTML = html;
+
+      if (userCoordsSource === "gps") {
+        sel.value = "__gps__";
+      } else if (userCoordsSource === "anchor" && prevVal && [...sel.options].some(o => o.value === prevVal)) {
+        sel.value = prevVal;
+      } else {
+        sel.value = "";
+      }
+    }
+
+    function syncLocationButtons() {
+      const mapBtn = document.getElementById("near-me-btn");
+      const planBtn = document.getElementById("plan-near-btn");
+      const gpsActive = userCoords && userCoordsSource === "gps";
+      if (mapBtn) {
+        mapBtn.classList.toggle("btn-primary", Boolean(userCoords));
+        mapBtn.classList.toggle("btn-secondary", !userCoords);
+      }
+      if (planBtn) {
+        planBtn.classList.toggle("btn-primary", Boolean(gpsActive));
+        planBtn.classList.toggle("btn-secondary", !gpsActive);
+      }
+      const sortTime = document.getElementById("sort-time-btn");
+      const sortNearby = document.getElementById("sort-nearby-btn");
+      if (sortTime) sortTime.classList.toggle("active", planSortMode === "time");
+      if (sortNearby) sortNearby.classList.toggle("active", planSortMode === "nearby");
+    }
+
+    function updateUserLocMarkerOnMap() {
+      if (!mapInstance) return;
+      if (userLocMarker) {
+        mapInstance.removeLayer(userLocMarker);
+        userLocMarker = null;
+      }
+      if (userCoords) {
+        userLocMarker = L.marker([userCoords.lat, userCoords.lon], {
+          icon: L.divIcon({ className: "", html: '<div class="user-pin"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }),
+        }).addTo(mapInstance);
+      } else if (routeLineLayer) {
+        mapInstance.removeLayer(routeLineLayer);
+        routeLineLayer = null;
+      }
+    }
+
+    function setPlanSortMode(mode) {
+      planSortMode = mode === "nearby" ? "nearby" : "time";
+      syncLocationButtons();
+      if (planSortMode === "nearby" && !userCoords) {
+        requestGpsLocation(false);
+        return;
+      }
+      if (loadedPlan) renderPlanView(loadedPlan);
+    }
+
+    function onPlanAnchorChange(val) {
+      const sel = document.getElementById("plan-anchor-select");
+      if (sel) sel.classList.remove("highlight");
+      if (!val) {
+        userCoords = null;
+        userCoordsSource = null;
+        if (planSortMode === "nearby") planSortMode = "time";
+      } else if (val === "__gps__") {
+        requestGpsLocation(false);
+        return;
+      } else {
+        const pt = (loadedMapData.points || []).find(p => p.id === val);
+        if (pt && pt.lat !== null && pt.lon !== null) {
+          userCoords = { lat: pt.lat, lon: pt.lon };
+          userCoordsSource = "anchor";
+        }
+      }
+      syncLocationButtons();
+      updateUserLocMarkerOnMap();
+      if (loadedPlan) renderPlanView(loadedPlan);
+      renderMapAndDirectory();
+    }
+
+    function openStepOnAtlasMap(pointId, lat, lon) {
+      pendingMapFocus = { id: pointId || "", lat: Number(lat), lon: Number(lon) };
+      activeMapCat = "";
+      filterHalal = false;
+      filterAccessible = false;
+      const searchEl = document.getElementById("map-search");
+      if (searchEl) searchEl.value = "";
+      document.querySelectorAll("#map-chips .filter-btn").forEach(c => {
+        c.classList.toggle("active", c.dataset.cat === "");
+      });
+      const btn = document.querySelector('nav button[data-tab="map"]');
+      switchTab("map", btn);
+    }
+
     function renderPlanView(plan) {
       const housingMap = {
         dorm: t("optDorm"),
@@ -2624,30 +3469,353 @@
       document.getElementById("progress-label").textContent = `${doneCount} / ${totalCount}`;
       document.getElementById("progress-fill").style.transform = `scaleX(${totalCount ? doneCount / totalCount : 0})`;
 
+      syncLocationButtons();
+
+      const enriched = plan.steps.map(s => ({ ...s, _place: getStepPlaceInfo(s) }));
+      const nearbyUncompleted = userCoords
+        ? enriched
+            .filter(s => !s.completed && s._place.dist !== null && s._place.dist <= 900)
+            .sort((a, b) => a._place.dist - b._place.dist)
+        : [];
+
+      const bannerEl = document.getElementById("plan-nearby-banner");
+      if (bannerEl) {
+        if (nearbyUncompleted.length > 0) {
+          const top = nearbyUncompleted[0];
+          const gUrl = buildGoogleMapsRouteUrl(top._place.lat, top._place.lon, top.location);
+          bannerEl.classList.add("visible");
+          bannerEl.innerHTML = `
+            <div class="nearby-banner-head">
+              <span>${escapeHtml(t("nearbyBannerTitle"))}</span>
+              <span class="place-dist">${escapeHtml(formatDistance(top._place.dist))}</span>
+            </div>
+            <div class="nearby-banner-sub"><strong>${escapeHtml(top.title)}</strong>${top.location ? " · " + escapeHtml(top.location) : ""}</div>
+            <div class="step-actions" style="margin-top:8px;">
+              ${top._place.hasCoords ? `<button type="button" class="place-action-btn primary" onclick="openStepOnAtlasMap('${escapeHtml(top._place.mapPointId)}', ${top._place.lat}, ${top._place.lon})">${ICONS.pin}<span>${escapeHtml(t("atlasMapBtn"))}</span></button>` : ""}
+              <a class="place-action-btn" target="_blank" href="${gUrl}"><span>${escapeHtml(t("googleRouteBtn"))}</span>${ICONS.link}</a>
+            </div>
+          `;
+        } else {
+          bannerEl.classList.remove("visible");
+          bannerEl.innerHTML = "";
+        }
+      }
+
+      const priorityOrder = (id) => {
+        if (id === "registration") return 0;
+        if (id.includes("international_office") || id.includes("ums")) return 1;
+        if (id.includes("insurance") || id.includes("medical") || id.includes("clinic")) return 2;
+        if (id.includes("dorm")) return 3;
+        if (id === "daily_basics") return 4;
+        if (id === "entry_docs") return 5;
+        return 6;
+      };
+
+      enriched.sort((a, b) => {
+        if (Boolean(a.completed) !== Boolean(b.completed)) return a.completed ? 1 : -1;
+        if (planSortMode === "nearby" && userCoords) {
+          const da = a._place.dist !== null ? a._place.dist : 1e9;
+          const db = b._place.dist !== null ? b._place.dist : 1e9;
+          if (da !== db) return da - db;
+        }
+        const tla = a.days_left !== null && a.days_left !== undefined ? a.days_left : 9999;
+        const tlb = b.days_left !== null && b.days_left !== undefined ? b.days_left : 9999;
+        if (tla !== tlb) return tla - tlb;
+        return priorityOrder(a.id) - priorityOrder(b.id);
+      });
+
       const container = document.getElementById("plan-steps");
-      container.innerHTML = plan.steps.map(s => {
+      container.innerHTML = enriched.map(s => {
+        const pInfo = s._place;
         const dueText = s.completed
           ? t("doneWord")
           : (s.days_left !== null ? (s.days_left >= 0 ? daysLabel(s.days_left) : t("regExpired")) : "");
+        const isNearby = !s.completed && pInfo.dist !== null && pInfo.dist <= 900;
+        const hasPlaceTarget = pInfo.hasCoords || Boolean(s.location);
+        const gRouteUrl = hasPlaceTarget ? buildGoogleMapsRouteUrl(pInfo.lat, pInfo.lon, s.location) : "";
+        const originBadge = s.origin === "ai"
+          ? `<span class="origin-badge ai">${escapeHtml(t("originAi"))}</span>`
+          : (s.origin === "user"
+            ? `<span class="origin-badge user">${escapeHtml(t("originUser"))}</span>`
+            : (s.origin === "edited" ? `<span class="origin-badge edited">${escapeHtml(t("originEdited"))}</span>` : ""));
         return `
           <div class="step ${s.completed ? "done" : s.urgency}">
             <div class="step-node" aria-hidden="true"></div>
             <div class="step-head">
               <input class="step-check" type="checkbox" ${s.completed ? "checked" : ""} onchange="toggleStep('${escapeHtml(s.id)}', this.checked)" aria-label="${escapeHtml(s.title)}" />
-              <div class="step-title">${escapeHtml(s.title)}</div>
-              ${dueText ? `<span class="step-due ${s.completed ? "" : s.urgency}">${escapeHtml(dueText)}</span>` : ""}
+              <div class="step-title">${escapeHtml(s.title)} ${originBadge}</div>
+              <div class="step-badges">
+                ${pInfo.dist !== null ? `<span class="place-dist">${escapeHtml(formatDistance(pInfo.dist))}</span>` : ""}
+                ${dueText ? `<span class="step-due ${s.completed ? "" : s.urgency}">${escapeHtml(dueText)}</span>` : ""}
+              </div>
             </div>
-            <p class="step-desc">${escapeHtml(s.description)}</p>
+            ${isNearby ? `<div class="step-nearby-badge">${ICONS.pin}<span>${escapeHtml(t("nearbyStepBadge"))}</span></div>` : ""}
+            ${s.description ? `<p class="step-desc">${escapeHtml(s.description)}</p>` : ""}
             <div class="step-meta-list">
-              ${s.location ? `<div class="meta-row">${ICONS.pin}<span>${escapeHtml(s.location)}</span></div>` : ""}
-              ${s.action_url ? `<div class="meta-row">${ICONS.link}<a href="${escapeHtml(s.action_url)}" target="_blank">${escapeHtml(s.action_label || s.action_url)}</a></div>` : ""}
+              ${s.deadline_date ? `<div class="meta-row">${ICONS.alert}<span><span class="step-meta-row-label">${escapeHtml(t("submitDueLbl"))}</span><span class="mono">${escapeHtml(formatDateRu(s.deadline_date))}</span></span></div>` : ""}
+              ${s.location ? `<div class="meta-row">${ICONS.pin}<span><span class="step-meta-row-label">${escapeHtml(t("submitPlaceLbl"))}</span>${escapeHtml(s.location)}${pInfo.placeHours ? " · " + escapeHtml(pInfo.placeHours) : ""}</span></div>` : ""}
               ${s.source_title ? `<div class="meta-row">${ICONS.book}<span>${escapeHtml(s.source_title)}${s.verified_at ? " · " + escapeHtml(formatDateRu(s.verified_at)) : ""}</span></div>` : ""}
+            </div>
+            <div class="step-actions">
+              ${pInfo.hasCoords ? `<button type="button" class="place-action-btn primary" onclick="openStepOnAtlasMap('${escapeHtml(pInfo.mapPointId)}', ${pInfo.lat}, ${pInfo.lon})">${ICONS.pin}<span>${escapeHtml(t("atlasMapBtn"))}</span></button>` : ""}
+              ${gRouteUrl ? `<a class="place-action-btn" target="_blank" href="${gRouteUrl}"><span>${escapeHtml(t("googleRouteBtn"))}</span>${ICONS.link}</a>` : ""}
+              ${s.action_url ? `<a class="place-action-btn" target="_blank" href="${escapeHtml(s.action_url)}"><span>${escapeHtml(s.action_label || s.action_url)}</span>${ICONS.link}</a>` : ""}
+              <button type="button" class="place-action-btn" onclick="openStepEditor('${escapeHtml(s.id)}')"><span>${escapeHtml(t("editStepBtn"))}</span></button>
+              ${s.is_custom ? `<button type="button" class="place-action-btn" style="color:var(--urgent);border-color:rgba(183,28,44,0.28);" onclick="deletePlanStep('${escapeHtml(s.id)}')"><span>${escapeHtml(t("deleteStepBtn"))}</span></button>` : ""}
             </div>
           </div>
         `;
       }).join("");
 
+      const resetRow = document.getElementById("plan-reset-row");
+      if (resetRow) resetRow.classList.toggle("visible", Boolean(plan.has_overrides));
+
       document.getElementById("plan-disclaimer").textContent = plan.disclaimer;
+    }
+
+    function populateEditorPointSelect(selectedId = "") {
+      const sel = document.getElementById("step-ed-point");
+      if (!sel) return;
+      const pts = (loadedMapData.points || []).filter(p => p.lat !== null && p.lat !== undefined && p.lon !== null && p.lon !== undefined);
+      sel.innerHTML = `<option value="">${escapeHtml(t("noPointOpt"))}</option>` + pts.map(p => {
+        const catShort = t(CAT_LABELS[p.category] || p.category);
+        return `<option value="${escapeHtml(p.id)}">${escapeHtml(catShort)}: ${escapeHtml(p.name)} (${escapeHtml(p.address)})</option>`;
+      }).join("");
+      sel.value = selectedId && [...sel.options].some(o => o.value === selectedId) ? selectedId : "";
+    }
+
+    function onEditorPointChange(pointId) {
+      if (!pointId) return;
+      const pt = (loadedMapData.points || []).find(p => p.id === pointId);
+      if (pt) {
+        document.getElementById("step-ed-loc").value = `${pt.name}, ${pt.address}`;
+      }
+    }
+
+    function openStepEditor(stepId) {
+      const modal = document.getElementById("step-editor-modal");
+      const titleEl = document.getElementById("step-editor-title");
+      const idEl = document.getElementById("step-ed-id");
+      const origEl = document.getElementById("step-ed-origin");
+      const nameEl = document.getElementById("step-ed-title");
+      const descEl = document.getElementById("step-ed-desc");
+      const dateEl = document.getElementById("step-ed-date");
+      const locEl = document.getElementById("step-ed-loc");
+      const delBtn = document.getElementById("step-ed-delete-btn");
+
+      if (stepId && loadedPlan) {
+        const s = (loadedPlan.steps || []).find(item => item.id === stepId);
+        if (!s) return;
+        titleEl.textContent = t("editorTitleEdit");
+        idEl.value = s.id;
+        origEl.value = s.origin === "ai" ? "ai" : "user";
+        nameEl.value = s.title || "";
+        descEl.value = s.description || "";
+        dateEl.value = s.deadline_date ? s.deadline_date.slice(0, 10) : "";
+        populateEditorPointSelect(s.map_point_id || "");
+        locEl.value = s.location || "";
+        delBtn.style.display = "inline-flex";
+      } else {
+        titleEl.textContent = t("editorTitleNew");
+        idEl.value = "";
+        origEl.value = "user";
+        nameEl.value = "";
+        descEl.value = "";
+        const defDate = new Date();
+        defDate.setDate(defDate.getDate() + 2);
+        dateEl.value = defDate.toISOString().slice(0, 10);
+        populateEditorPointSelect("");
+        locEl.value = "";
+        delBtn.style.display = "none";
+      }
+      modal.classList.add("open");
+      setTimeout(() => nameEl.focus(), 60);
+    }
+
+    function openStepEditorFromSuggestion(sIdx) {
+      const s = aiSuggestedSteps[sIdx];
+      if (!s) return;
+      const modal = document.getElementById("step-editor-modal");
+      document.getElementById("step-editor-title").textContent = t("editorTitleNew");
+      document.getElementById("step-ed-id").value = "";
+      document.getElementById("step-ed-origin").value = "ai";
+      document.getElementById("step-ed-title").value = s.title || "";
+      document.getElementById("step-ed-desc").value = s.description || "";
+      document.getElementById("step-ed-date").value = s.deadline_date ? s.deadline_date.slice(0, 10) : "";
+      populateEditorPointSelect(s.map_point_id || "");
+      document.getElementById("step-ed-loc").value = s.location || "";
+      document.getElementById("step-ed-delete-btn").style.display = "none";
+      modal.classList.add("open");
+    }
+
+    function closeStepEditor() {
+      document.getElementById("step-editor-modal").classList.remove("open");
+    }
+
+    async function saveStepFromEditor() {
+      const titleVal = document.getElementById("step-ed-title").value.trim();
+      if (!titleVal) {
+        document.getElementById("step-ed-title").focus();
+        return;
+      }
+      const payload = {
+        tg_id: USER_ID,
+        lang: uiLang,
+        step_id: document.getElementById("step-ed-id").value || null,
+        origin: document.getElementById("step-ed-origin").value || "user",
+        title: titleVal,
+        description: document.getElementById("step-ed-desc").value.trim(),
+        deadline_date: document.getElementById("step-ed-date").value || null,
+        location: document.getElementById("step-ed-loc").value.trim(),
+        map_point_id: document.getElementById("step-ed-point").value || "",
+      };
+      try {
+        const res = await fetch("/api/plan/items", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("http");
+        const data = await res.json();
+        if (data.plan) {
+          loadedPlan = data.plan;
+          writeOfflineCache({ plan: loadedPlan });
+          renderPlanView(loadedPlan);
+        }
+        closeStepEditor();
+        const planTabBtn = document.querySelector('nav button[data-tab="plan"]');
+        if (!document.getElementById("tab-plan").classList.contains("active")) {
+          switchTab("plan", planTabBtn);
+        }
+      } catch (_) {
+        alert("Не удалось сохранить шаг — проверьте подключение к серверу.");
+      }
+    }
+
+    async function deletePlanStep(stepId) {
+      if (!stepId) return;
+      try {
+        const res = await fetch(`/api/plan/items/${encodeURIComponent(stepId)}?tg_id=${encodeURIComponent(USER_ID)}&lang=${encodeURIComponent(uiLang)}`, {
+          method: "DELETE",
+        });
+        if (!res.ok) throw new Error("http");
+        const data = await res.json();
+        if (data.plan) {
+          loadedPlan = data.plan;
+          writeOfflineCache({ plan: loadedPlan });
+          renderPlanView(loadedPlan);
+        }
+      } catch (_) {
+        alert("Не удалось удалить шаг.");
+      }
+    }
+
+    async function deleteCurrentEditedStep() {
+      const sid = document.getElementById("step-ed-id").value;
+      if (!sid) return;
+      await deletePlanStep(sid);
+      closeStepEditor();
+    }
+
+    async function resetBuiltinSteps() {
+      try {
+        const res = await fetch("/api/plan/reset", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tg_id: USER_ID, lang: uiLang }),
+        });
+        if (!res.ok) throw new Error("http");
+        const data = await res.json();
+        if (data.plan) {
+          loadedPlan = data.plan;
+          writeOfflineCache({ plan: loadedPlan });
+          renderPlanView(loadedPlan);
+        }
+      } catch (_) {}
+    }
+
+    async function addSuggestedStepToPlan(sIdx, btn) {
+      const s = aiSuggestedSteps[sIdx];
+      if (!s) return;
+      if (btn && btn.dataset.added === "1") {
+        switchTab("plan", document.querySelector('nav button[data-tab="plan"]'));
+        return;
+      }
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch("/api/plan/items", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tg_id: USER_ID,
+            lang: uiLang,
+            origin: "ai",
+            title: s.title,
+            description: s.description,
+            deadline_date: s.deadline_date || null,
+            location: s.location || "",
+            map_point_id: s.map_point_id || "",
+          }),
+        });
+        if (!res.ok) throw new Error("http");
+        const data = await res.json();
+        if (data.plan) {
+          loadedPlan = data.plan;
+          writeOfflineCache({ plan: loadedPlan });
+          renderPlanView(loadedPlan);
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.dataset.added = "1";
+          btn.classList.remove("btn-primary");
+          btn.classList.add("btn-secondary");
+          btn.textContent = t("aiCardAddedBtn");
+        }
+      } catch (_) {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function formatChatMarkdown(raw) {
+      const safe = escapeHtml(raw || "");
+      const formatInline = (line) => line
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?:;]|$)/g, "$1<em>$2</em>");
+
+      const lines = safe.split(/\r?\n/);
+      let out = [];
+      let inList = false;
+      const closeList = () => { if (inList) { out.push("</ul>"); inList = false; } };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          closeList();
+          continue;
+        }
+        if (/^---+$/.test(trimmed)) {
+          closeList();
+          out.push("<hr>");
+          continue;
+        }
+        const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+          closeList();
+          out.push(`<h3>${formatInline(hMatch[2])}</h3>`);
+          continue;
+        }
+        const liMatch = trimmed.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);
+        if (liMatch) {
+          if (!inList) { out.push("<ul>"); inList = true; }
+          out.push(`<li>${formatInline(liMatch[1])}</li>`);
+          continue;
+        }
+        closeList();
+        out.push(`<p>${formatInline(trimmed)}</p>`);
+      }
+      closeList();
+      return `<div class="md-body">${out.join("")}</div>`;
     }
 
     async function toggleStep(stepId, completed) {
@@ -2687,42 +3855,59 @@
     }
 
     function formatDistance(meters) {
-      if (meters < 1000) return `${Math.round(meters / 10) * 10} м`;
-      return `${(meters / 1000).toFixed(1)} км`;
+      if (meters < 1000) return `${Math.round(meters / 10) * 10} ${t("unitM")}`;
+      return `${(meters / 1000).toFixed(1)} ${t("unitKm")}`;
     }
 
-    function toggleNearMe() {
-      const btn = document.getElementById("near-me-btn");
-      if (userCoords) {
-        userCoords = null;
-        btn.classList.remove("btn-primary");
-        btn.classList.add("btn-secondary");
-        if (userLocMarker && mapInstance) {
-          mapInstance.removeLayer(userLocMarker);
-          userLocMarker = null;
-        }
-        renderMapAndDirectory();
+    function requestGpsLocation(silent) {
+      if (!navigator.geolocation) {
+        const sel = document.getElementById("plan-anchor-select");
+        if (sel) sel.classList.add("highlight");
+        if (!silent) alert("Геолокация не поддерживается — выберите ближайший ориентир в списке «Где я сейчас».");
         return;
       }
-      if (!navigator.geolocation) return;
       navigator.geolocation.getCurrentPosition(
         pos => {
           userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-          btn.classList.remove("btn-secondary");
-          btn.classList.add("btn-primary");
-          if (mapInstance) {
-            if (userLocMarker) mapInstance.removeLayer(userLocMarker);
-            userLocMarker = L.marker([userCoords.lat, userCoords.lon], {
-              icon: L.divIcon({ className: "", html: '<div class="user-pin"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }),
-            }).addTo(mapInstance);
+          userCoordsSource = "gps";
+          const sel = document.getElementById("plan-anchor-select");
+          if (sel) {
+            sel.classList.remove("highlight");
+            sel.value = "__gps__";
           }
+          syncLocationButtons();
+          updateUserLocMarkerOnMap();
+          if (loadedPlan) renderPlanView(loadedPlan);
           renderMapAndDirectory();
         },
         () => {
-          alert("Доступ к геолокации отклонен браузером");
+          const sel = document.getElementById("plan-anchor-select");
+          if (sel) {
+            sel.classList.add("highlight");
+            sel.value = userCoordsSource === "anchor" ? sel.value : "";
+          }
+          if (!silent) {
+            alert("Доступ к геолокации отклонён. Выберите точку рядом с вами в выпадающем списке «Где я сейчас».");
+          }
         },
         { enableHighAccuracy: true, timeout: 8000 }
       );
+    }
+
+    function toggleNearMe() {
+      if (userCoords && userCoordsSource === "gps") {
+        userCoords = null;
+        userCoordsSource = null;
+        if (planSortMode === "nearby") planSortMode = "time";
+        const sel = document.getElementById("plan-anchor-select");
+        if (sel) sel.value = "";
+        syncLocationButtons();
+        updateUserLocMarkerOnMap();
+        if (loadedPlan) renderPlanView(loadedPlan);
+        renderMapAndDirectory();
+        return;
+      }
+      requestGpsLocation(false);
     }
 
     document.getElementById("map-chips").addEventListener("click", (e) => {
@@ -2744,7 +3929,7 @@
 
     async function loadMapPoints() {
       const uniId = document.getElementById("university").value || "vsu_vitebsk";
-      const qs = new URLSearchParams({ university_id: uniId, halal: filterHalal, accessible: filterAccessible });
+      const qs = new URLSearchParams({ university_id: uniId, halal: filterHalal, accessible: filterAccessible, lang: uiLang });
       if (activeMapCat) qs.set("category", activeMapCat);
       try {
         const res = await fetch("/api/map?" + qs.toString());
@@ -2773,7 +3958,19 @@
         ? `${loadedMapData.university} · ${loadedMapData.city}`
         : t("dirSub");
 
+      if (!activeMapCat && !filterHalal && !filterAccessible) {
+        populatePlanAnchorSelect();
+      }
       renderMapAndDirectory();
+      if (pendingMapFocus && mapInstance) {
+        const target = pendingMapFocus;
+        pendingMapFocus = null;
+        if (target.id && markersById[target.id]) {
+          focusPlace(target.id);
+        } else if (!Number.isNaN(target.lat) && !Number.isNaN(target.lon)) {
+          mapInstance.flyTo([target.lat, target.lon], 16, { duration: 0.45 });
+        }
+      }
     }
 
     function renderMapAndDirectory() {
@@ -2809,17 +4006,19 @@
             iconSize: [14, 14],
             iconAnchor: [7, 7],
           });
+          const popupRouteHref = buildGoogleMapsRouteUrl(p.lat, p.lon, p.address);
           const marker = L.marker([p.lat, p.lon], { icon: pinIcon })
             .addTo(markersLayer)
             .bindPopup(
               `<strong>${escapeHtml(p.name)}</strong><br>${escapeHtml(p.address)}`
               + (p.hours ? `<br>${escapeHtml(p.hours)}` : "")
               + (p.phone ? `<br><a href="tel:${escapeHtml(p.phone)}">${escapeHtml(p.phone)}</a>` : "")
-              + `<br><a target="_blank" href="https://yandex.by/maps/?rtext=~${p.lat},${p.lon}">${escapeHtml(t("routeBtn"))}</a>`
+              + `<br><a target="_blank" href="${popupRouteHref}">${escapeHtml(t("googleRouteBtn"))}</a>`
             );
           markersById[p.id] = { marker, lat: p.lat, lon: p.lon };
           bounds.push([p.lat, p.lon]);
         });
+        updateUserLocMarkerOnMap();
         if (bounds.length > 1) {
           mapInstance.fitBounds(bounds, { padding: [24, 24], maxZoom: 15 });
         } else if (bounds.length === 1) {
@@ -2830,10 +4029,10 @@
       }
 
       document.getElementById("map-list").innerHTML = points.map(p => {
-        const fullAddr = `${city}, ${p.address}`;
-        const routeHref = p._hasPin
-          ? `https://yandex.by/maps/?rtext=~${p.lat},${p.lon}`
-          : `https://yandex.by/maps/?text=${encodeURIComponent(fullAddr)}`;
+        const copyCity = loadedMapData.raw_city || city;
+        const copyStreet = p.raw_address || p.address;
+        const fullAddr = `${copyCity}, ${copyStreet}`;
+        const routeHref = buildGoogleMapsRouteUrl(p._hasPin ? p.lat : null, p._hasPin ? p.lon : null, copyStreet);
         const catLabel = t(CAT_LABELS[p.category] || p.category);
         return `
           <div class="place-row">
@@ -2863,7 +4062,19 @@
       const entry = markersById[id];
       if (!entry || !mapInstance) return;
       document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
-      mapInstance.flyTo([entry.lat, entry.lon], 16, { duration: 0.5 });
+      if (routeLineLayer) {
+        mapInstance.removeLayer(routeLineLayer);
+        routeLineLayer = null;
+      }
+      if (userCoords) {
+        routeLineLayer = L.polyline(
+          [[userCoords.lat, userCoords.lon], [entry.lat, entry.lon]],
+          { color: "#0E4D40", weight: 3, dashArray: "6 6", opacity: 0.8 }
+        ).addTo(mapInstance);
+        mapInstance.fitBounds(routeLineLayer.getBounds(), { padding: [40, 40], maxZoom: 16 });
+      } else {
+        mapInstance.flyTo([entry.lat, entry.lon], 16, { duration: 0.5 });
+      }
       setTimeout(() => entry.marker.openPopup(), 450);
     }
 
@@ -2900,6 +4111,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            tg_id: USER_ID,
             question: q,
             destination: document.getElementById("destination").value || "BY",
             university_id: document.getElementById("university").value || null,
@@ -2914,11 +4126,7 @@
         chatHistory.push({ role: "assistant", content: data.answer || "" });
         if (chatHistory.length > 8) chatHistory = chatHistory.slice(-8);
 
-        const modeLabel = data.mode === "sovereign_llm"
-          ? "Суверенный ИИ + BM25 RAG"
-          : (data.mode === "cloud_llm_scrubbed" ? "LLM + Strict BM25 RAG" : "Автономный BM25 RAG");
-
-        let html = `<div>${escapeHtml(data.answer).replace(/\n/g, "<br>")}</div>`;
+        let html = formatChatMarkdown(data.answer);
         if (data.pii_redacted_count > 0) {
           html += `
             <div class="pii-note">
@@ -2927,10 +4135,38 @@
             </div>
           `;
         }
-        if (data.sources && data.sources.length) {
-          html += `<div class="sources-box"><div style="display:flex; justify-content:space-between; gap:8px;"><span>${escapeHtml(t("sourcesLabel"))}</span><span class="mono">${escapeHtml(modeLabel)}</span></div>` + data.sources.map(
-            s => `<div><a target="_blank" href="${escapeHtml(s.source_url)}">${escapeHtml(s.source_title)}</a> · <span class="mono">${escapeHtml(formatDateRu(s.verified_at))}</span></div>`
-          ).join("") + `</div>`;
+        if (data.suggested_step) {
+          const s = data.suggested_step;
+          const sIdx = aiSuggestedSteps.push(s) - 1;
+          const statusLbl = data.step_auto_added ? t("aiCardAdded") : t("aiCardSuggest");
+          html += `
+            <div class="ai-step-card">
+              <div class="ai-step-kicker">
+                <span>${escapeHtml(t("aiCardKicker"))}</span>
+                <span class="mono">${escapeHtml(statusLbl)}</span>
+              </div>
+              <div class="ai-step-title">${escapeHtml(s.title)}</div>
+              ${s.description ? `<div class="ai-step-desc">${escapeHtml(s.description)}</div>` : ""}
+              <div class="ai-step-meta">
+                ${s.deadline_date ? `<div><strong>${escapeHtml(t("aiCardDue"))}</strong> <span class="mono">${escapeHtml(formatDateRu(s.deadline_date))}</span></div>` : ""}
+                ${s.location ? `<div><strong>${escapeHtml(t("aiCardPlace"))}</strong> ${escapeHtml(s.location)}${s.place_hours ? " · " + escapeHtml(s.place_hours) : ""}</div>` : ""}
+              </div>
+              <div class="ai-step-actions">
+                ${data.step_auto_added
+                  ? `<button type="button" class="btn btn-primary btn-sm" onclick="switchTab('plan', document.querySelector('nav button[data-tab=plan]'))">${escapeHtml(t("aiCardOpenBtn"))}</button>`
+                  : `<button type="button" class="btn btn-primary btn-sm" onclick="addSuggestedStepToPlan(${sIdx}, this)">${escapeHtml(t("aiCardAddBtn"))}</button>
+                     <button type="button" class="btn btn-secondary btn-sm" onclick="openStepEditorFromSuggestion(${sIdx})">${escapeHtml(t("aiCardEditBtn"))}</button>`}
+              </div>
+            </div>
+          `;
+          if (data.step_auto_added) {
+            restoreProfileOrDefault();
+          }
+        }
+        if (data.is_legal && data.sources && data.sources.length) {
+          html += `<div class="sources-box"><div><strong>${escapeHtml(t("sourcesLabel"))}:</strong> ` + data.sources.map(
+            s => `<a target="_blank" href="${escapeHtml(s.source_url)}">${escapeHtml(s.source_title)}</a> <span class="mono">(${escapeHtml(t("verifiedWord"))} ${escapeHtml(formatDateRu(s.verified_at))})</span>`
+          ).join(" · ") + `</div></div>`;
         }
         if (data.escalate_to_university) {
           html += `<button type="button" class="btn btn-secondary btn-full" style="margin-top:12px;" onclick="sendTicket()">${ICONS.building}<span>${escapeHtml(t("escalateBtn"))}</span></button>`;
@@ -2940,7 +4176,7 @@
       } catch (_) {
         setOfflineMode(true);
         waitEl.style.color = "";
-        waitEl.innerHTML = `<div>Нет связи с сервером. Откройте вкладки «План», «Карта» или «Сервисы» — все проверенные адреса, сроки, ЕРИП и телефоны доступны из локального офлайн-кэша.</div>`;
+        waitEl.innerHTML = `<div>${escapeHtml(t("offlineChatFallback"))}</div>`;
       } finally {
         sendBtn.disabled = false;
         box.scrollTop = box.scrollHeight;
@@ -3005,11 +4241,11 @@
         const data = await res.json();
         waitEl.style.color = "";
         waitEl.innerHTML =
-          `<div>${escapeHtml(data.translation).replace(/\n/g, "<br>")}</div>`
-          + `<div class="pii-note"><div class="pii-note-head">${ICONS.shield}<span>Обработано в оперативной памяти (RAM) · 0 байт на диске</span></div></div>`;
+          formatChatMarkdown(data.translation)
+          + `<div class="pii-note"><div class="pii-note-head">${ICONS.shield}<span>${escapeHtml(t("ramProcessedNote"))}</span></div></div>`;
       } catch (_) {
         waitEl.style.color = "";
-        waitEl.textContent = "Не удалось отправить фото на перевод — проверьте подключение к сети";
+        waitEl.textContent = t("photoFailMsg");
       }
       box.scrollTop = box.scrollHeight;
     }
@@ -3024,9 +4260,10 @@
         });
         const data = await res.json();
         const box = document.getElementById("chat-box");
+        const msgText = t("ticketSentMsg").replace("{id}", String(data.ticket_id));
         box.insertAdjacentHTML(
           "beforeend",
-          `<div class="msg bot"><div class="meta-row" style="color:var(--accent);">${ICONS.check}<span>Обращение <span class="mono">#${data.ticket_id}</span> передано в международный отдел вуза. Ответ появится ниже в блоке обращений.</span></div></div>`
+          `<div class="msg bot"><div class="meta-row" style="color:var(--accent);">${ICONS.check}<span>${escapeHtml(msgText)}</span></div></div>`
         );
         box.scrollTop = box.scrollHeight;
         loadMyTickets();
@@ -3064,7 +4301,7 @@
       const uniId = document.getElementById("university").value || "";
       let data = null;
       try {
-        const res = await fetch(`/api/toolkit?destination=${encodeURIComponent(dest)}&university_id=${encodeURIComponent(uniId)}`);
+        const res = await fetch(`/api/toolkit?destination=${encodeURIComponent(dest)}&university_id=${encodeURIComponent(uniId)}&lang=${encodeURIComponent(uiLang)}`);
         if (!res.ok) throw new Error("http");
         data = await res.json();
         writeOfflineCache({ toolkit: data });
@@ -3120,9 +4357,10 @@
           </div>
           <div class="phrase-grid">
             <span class="lang-code">RU</span><span>${escapeHtml(p.ru)}</span>
-            ${p.by ? `<span class="lang-code">BY</span><span>${escapeHtml(p.by)}</span>` : ""}
-            ${p.en ? `<span class="lang-code">EN</span><span style="color:var(--text-2);">${escapeHtml(p.en)}</span>` : ""}
-            ${p.uz ? `<span class="lang-code">UZ</span><span>${escapeHtml(p.uz)}</span>` : ""}
+            ${p.by ? `<span class="lang-code">BY</span><span${uiLang === "by" ? ' style="font-weight:600;color:var(--accent);"' : ""}>${escapeHtml(p.by)}</span>` : ""}
+            ${p.en ? `<span class="lang-code">EN</span><span${uiLang === "en" ? ' style="font-weight:600;color:var(--accent);"' : ' style="color:var(--text-2);"'}>${escapeHtml(p.en)}</span>` : ""}
+            ${p.uz ? `<span class="lang-code">UZ</span><span${uiLang === "uz" ? ' style="font-weight:600;color:var(--accent);"' : ""}>${escapeHtml(p.uz)}</span>` : ""}
+            ${p.zh ? `<span class="lang-code">ZH</span><span${uiLang === "zh" ? ' style="font-weight:600;color:var(--accent);"' : ""}>${escapeHtml(p.zh)}</span>` : ""}
           </div>
         </div>
       `).join("");
@@ -3205,9 +4443,9 @@
 
       const stepsHtml = (plan?.steps || []).map(s => `
         <div class="box">
-          <strong>${escapeHtml(s.title)}</strong>${s.deadline_date ? ` · <code>до ${escapeHtml(formatDateRu(s.deadline_date))}</code>` : ""}
+          <strong>${escapeHtml(s.title)}</strong>${s.deadline_date ? ` · <code>${escapeHtml(t("offlineDueWord"))} ${escapeHtml(formatDateRu(s.deadline_date))}</code>` : ""}
           <p>${escapeHtml(s.description)}</p>
-          ${s.location ? `<div class="muted">Адрес: ${escapeHtml(s.location)}</div>` : ""}
+          ${s.location ? `<div class="muted">${escapeHtml(t("offlineAddrWord"))} ${escapeHtml(s.location)}</div>` : ""}
         </div>
       `).join("");
 
@@ -3235,7 +4473,8 @@
         <li><strong>${escapeHtml(c.title)}:</strong> ${escapeHtml(c.phone)}${c.note ? ` — ${escapeHtml(c.note)}` : ""}</li>
       `).join("");
 
-      const htmlDoc = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Атлас — Офлайн-памятка (48 часов)</title><style>body{font-family:system-ui,sans-serif;max-width:740px;margin:0 auto;padding:20px;background:#F7F4EE;color:#1F1B16;line-height:1.5}h1{color:#0E4D40;margin-bottom:4px}h2{color:#0E4D40;margin-top:24px;border-bottom:1px solid #ddd;padding-bottom:6px}.box{background:#FDFBF7;border:1px solid #e2ddd3;border-radius:10px;padding:12px 14px;margin-bottom:10px}.muted{color:#5E554A;font-size:13px}ul{padding-left:18px}li{margin-bottom:6px}code{background:#EFE9DF;padding:2px 6px;border-radius:4px}</style></head><body><h1>Атлас — офлайн-памятка на первые 48 часов</h1><div class="muted">Сформировано ${new Date().toLocaleDateString("ru-RU")} · работает без интернета и роуминга</div><h2>1. Личный план по документам</h2>${stepsHtml}<h2>2. Карточки показа (покажите экран сотруднику)</h2>${cardsHtml}<h2>3. Навигатор ЕРИП и оплат</h2>${eripHtml}<h2>4. Экстренные телефоны (SOS)</h2><ul>${sosHtml}</ul><h2>5. Проверенные адреса (${escapeHtml(mapData.city || "Витебск")})</h2><ul>${placesHtml}</ul></body></html>`;
+      const docDate = new Date().toLocaleDateString(uiLang === "zh" ? "zh-CN" : (uiLang === "en" ? "en-GB" : "ru-RU"));
+      const htmlDoc = `<!doctype html><html lang="${uiLang === "by" ? "be" : uiLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(t("offlineDocTitle"))}</title><style>body{font-family:system-ui,sans-serif;max-width:740px;margin:0 auto;padding:20px;background:#F7F4EE;color:#1F1B16;line-height:1.5}h1{color:#0E4D40;margin-bottom:4px}h2{color:#0E4D40;margin-top:24px;border-bottom:1px solid #ddd;padding-bottom:6px}.box{background:#FDFBF7;border:1px solid #e2ddd3;border-radius:10px;padding:12px 14px;margin-bottom:10px}.muted{color:#5E554A;font-size:13px}ul{padding-left:18px}li{margin-bottom:6px}code{background:#EFE9DF;padding:2px 6px;border-radius:4px}</style></head><body><h1>${escapeHtml(t("offlineDocTitle"))}</h1><div class="muted">${escapeHtml(t("offlineDocSub").replace("{date}", docDate))}</div><h2>${escapeHtml(t("offlineSec1"))}</h2>${stepsHtml}<h2>${escapeHtml(t("offlineSec2"))}</h2>${cardsHtml}<h2>${escapeHtml(t("offlineSec3"))}</h2>${eripHtml}<h2>${escapeHtml(t("offlineSec4"))}</h2><ul>${sosHtml}</ul><h2>${escapeHtml(t("offlineSec5"))} (${escapeHtml(mapData.city || "Vitebsk")})</h2><ul>${placesHtml}</ul></body></html>`;
 
       const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -3249,13 +4488,13 @@
     }
 
     async function deleteMyData() {
-      if (!confirm("Удалить настройки профиля, обращения и прогресс чек-листа из базы «Атлас»?")) return;
+      if (!confirm(t("confirmDeleteMsg"))) return;
       try { await fetch(`/api/user/${USER_ID}`, { method: "DELETE" }); } catch (_) {}
       try {
         localStorage.removeItem(CACHE_KEY);
         localStorage.removeItem(ANON_UID_KEY);
       } catch (_) {}
-      alert("Данные профиля и локальный кэш удалены в соответствии с Законом РБ № 99-З");
+      alert(t("deletedAlertMsg"));
       location.reload();
     }
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import html
 import io
 import logging
+import uuid
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.filters import Command, CommandStart
 from aiogram.types import (
@@ -24,8 +25,9 @@ from rules import build_personal_plan
 logger = logging.getLogger("atlas.bot")
 router = Router()
 
-# Временный кэш последнего вопроса в памяти (только обезличенный текст, для кнопки «Передать в вуз»)
+# Временный кэш последнего вопроса в памяти (только обезличенный текст, для кнопки «Оставить заявку»)
 _last_scrubbed_question: dict[int, str] = {}
+_last_suggested_step: dict[int, ai.SuggestedPlanStep] = {}
 
 CONSENT_TEXT = (
     "👋 <b>Добро пожаловать в «Атлас»!</b>\n"
@@ -108,6 +110,7 @@ async def cmd_delete_data(message: Message) -> None:
         return
     uid = message.from_user.id
     _last_scrubbed_question.pop(uid, None)
+    _last_suggested_step.pop(uid, None)
     await db.delete_user_data(uid)
     await message.answer(
         "🗑 <b>Все ваши данные удалены</b> из базы «Атлас» (профиль, чек-лист, напоминания и тикеты).\n"
@@ -123,6 +126,7 @@ async def cmd_plan(message: Message) -> None:
     if not user or not message.from_user:
         return
     completed = await db.get_checklist_progress(message.from_user.id)
+    custom_items = await db.get_user_plan_items(message.from_user.id)
     plan = build_personal_plan(
         citizenship=user["citizenship"],
         destination=user["destination"],
@@ -132,6 +136,8 @@ async def cmd_plan(message: Message) -> None:
         entry_via_rf=bool(user["entry_via_rf"]),
         arrival_date=user["arrival_date"],
         completed_map=completed,
+        custom_items=custom_items,
+        lang=user.get("lang", "ru"),
     )
     lines = [
         f"📋 <b>Личный план: {html.escape(plan.destination_name)}</b>",
@@ -141,7 +147,8 @@ async def cmd_plan(message: Message) -> None:
     ]
     for idx, step in enumerate(plan.steps, 1):
         icon = "✅" if step.completed else ("🔴" if step.urgency == "urgent" else "🔹")
-        lines.append(f"{icon} <b>{idx}. {html.escape(step.title)}</b>")
+        dl_note = f" (до {step.deadline_date})" if step.deadline_date else ""
+        lines.append(f"{icon} <b>{idx}. {html.escape(step.title)}</b>{html.escape(dl_note)}")
         lines.append(html.escape(step.description))
         if step.location:
             lines.append(f"📍 {html.escape(step.location)}")
@@ -222,11 +229,47 @@ async def cb_escalate_last(callback: CallbackQuery) -> None:
     q = _last_scrubbed_question.get(uid, "Запрос консультации из чата «Атлас»")
     ticket_id = await db.create_ticket(uid, uni_id, q)
     await db.log_event("ticket", university_id=uni_id, country_code=(user or {}).get("destination"))
-    await callback.answer(f"Обращение #{ticket_id} отправлено в вуз")
+    await callback.answer(f"Заявка #{ticket_id} отправлена")
     if callback.message:
         await callback.message.answer(
-            f"🏛 Вопрос передан в международный отдел вуза (обращение <b>#{ticket_id}</b>). "
+            f"📝 Заявка <b>#{ticket_id}</b> отправлена на рассмотрение. "
             "Ответ придёт в этот чат.",
+            parse_mode="HTML",
+        )
+
+
+@router.callback_query(F.data == "add_ai_step")
+async def cb_add_ai_step(callback: CallbackQuery) -> None:
+    if not callback.from_user:
+        return
+    uid = callback.from_user.id
+    step = _last_suggested_step.pop(uid, None)
+    if not step:
+        await callback.answer("Шаг уже добавлен или устарел")
+        return
+    s_title, _ = ai.scrub_pii(step.title)
+    s_desc, _ = ai.scrub_pii(step.description)
+    s_loc, _ = ai.scrub_pii(step.location)
+    step_id = f"ai_{uuid.uuid4().hex[:8]}"
+    await db.upsert_user_plan_item(
+        uid,
+        step_id,
+        is_override=False,
+        is_deleted=False,
+        origin="ai",
+        title=s_title[:140],
+        description=s_desc[:1000],
+        deadline_date=step.deadline_date or None,
+        location=s_loc[:300],
+        map_point_id=step.map_point_id,
+    )
+    await callback.answer("Добавлено в чек-лист")
+    if callback.message:
+        await callback.message.answer(
+            f"✅ <b>Шаг добавлен в ваш план:</b> {html.escape(s_title)}\n"
+            + (f"📅 До: {html.escape(step.deadline_date)}\n" if step.deadline_date else "")
+            + (f"📍 {html.escape(s_loc)}\n" if s_loc else "")
+            + "\nПосмотреть список: /plan",
             parse_mode="HTML",
         )
 
@@ -275,22 +318,44 @@ async def handle_question(message: Message) -> None:
         parts.append(
             f"\n🔒 <i>Privacy Firewall скрыл персональные данные ({res.pii_redacted_count}) перед обработкой.</i>"
         )
-    if res.sources:
-        parts.append("\n<b>Проверенные источники:</b>")
+    if res.is_legal and res.sources:
+        parts.append("\n<b>Нормативная основа:</b>")
         for s in res.sources:
             parts.append(
                 f"• <a href=\"{html.escape(s.source_url)}\">{html.escape(s.source_title)}</a> "
                 f"(проверено {html.escape(s.verified_at)})"
             )
-    parts.append(f"\n<i>{html.escape(res.disclaimer)}</i>")
+    if res.is_legal and res.disclaimer:
+        parts.append(f"\n<i>{html.escape(res.disclaimer)}</i>")
 
-    kb = None
+    buttons: list[list[InlineKeyboardButton]] = []
+    if res.suggested_step:
+        if res.step_auto_added:
+            s_title, _ = ai.scrub_pii(res.suggested_step.title)
+            s_desc, _ = ai.scrub_pii(res.suggested_step.description)
+            s_loc, _ = ai.scrub_pii(res.suggested_step.location)
+            await db.upsert_user_plan_item(
+                message.from_user.id,
+                f"ai_{uuid.uuid4().hex[:8]}",
+                is_override=False,
+                is_deleted=False,
+                origin="ai",
+                title=s_title[:140],
+                description=s_desc[:1000],
+                deadline_date=res.suggested_step.deadline_date or None,
+                location=s_loc[:300],
+                map_point_id=res.suggested_step.map_point_id,
+            )
+            parts.append(f"\n✅ <i>Добавлено в ваш чек-лист: {html.escape(s_title)} (/plan)</i>")
+        else:
+            _last_suggested_step[message.from_user.id] = res.suggested_step
+            short_title = res.suggested_step.title[:28]
+            buttons.append([InlineKeyboardButton(text=f"➕ В чек-лист: {short_title}", callback_data="add_ai_step")])
+
     if res.escalate_to_university:
-        kb = InlineKeyboardMarkup(
-            inline_keyboard=[
-                [InlineKeyboardButton(text="🏛 Передать в международный отдел вуза", callback_data="escalate_last")]
-            ]
-        )
+        buttons.append([InlineKeyboardButton(text="📝 Оставить заявку или обращение", callback_data="escalate_last")])
+
+    kb = InlineKeyboardMarkup(inline_keyboard=buttons) if buttons else None
     await message.answer(
         "\n".join(parts),
         parse_mode="HTML",

@@ -29,6 +29,21 @@ CREATE TABLE IF NOT EXISTS checklist_progress (
     PRIMARY KEY (tg_id, step_id)
 );
 
+CREATE TABLE IF NOT EXISTS user_plan_items (
+    tg_id INTEGER NOT NULL,
+    step_id TEXT NOT NULL,
+    is_override INTEGER NOT NULL DEFAULT 0,
+    is_deleted INTEGER NOT NULL DEFAULT 0,
+    origin TEXT NOT NULL DEFAULT 'user',
+    title TEXT NOT NULL DEFAULT '',
+    description TEXT NOT NULL DEFAULT '',
+    deadline_date TEXT,
+    location TEXT NOT NULL DEFAULT '',
+    map_point_id TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (tg_id, step_id)
+);
+
 CREATE TABLE IF NOT EXISTS tickets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     tg_id INTEGER NOT NULL,
@@ -140,6 +155,7 @@ async def upsert_user(tg_id: int, **fields) -> dict:
 async def delete_user_data(tg_id: int) -> None:
     """Право на забвение (Закон РБ № 99-З): безвозвратное удаление всех данных пользователя."""
     async with aiosqlite.connect(settings.db_path) as conn:
+        await conn.execute("DELETE FROM user_plan_items WHERE tg_id = ?", (tg_id,))
         await conn.execute("DELETE FROM checklist_progress WHERE tg_id = ?", (tg_id,))
         await conn.execute("DELETE FROM tickets WHERE tg_id = ?", (tg_id,))
         await conn.execute("DELETE FROM users WHERE tg_id = ?", (tg_id,))
@@ -164,6 +180,116 @@ async def toggle_step(tg_id: int, step_id: str, completed: bool) -> None:
             ON CONFLICT(tg_id, step_id) DO UPDATE SET completed = excluded.completed
             """,
             (tg_id, step_id, int(completed)),
+        )
+        await conn.commit()
+
+
+async def get_user_plan_items(tg_id: int) -> list[dict]:
+    async with aiosqlite.connect(settings.db_path) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "SELECT * FROM user_plan_items WHERE tg_id = ? ORDER BY updated_at ASC",
+            (tg_id,),
+        )
+        return [dict(r) for r in await cur.fetchall()]
+
+
+async def upsert_user_plan_item(
+    tg_id: int,
+    step_id: str,
+    *,
+    is_override: bool = False,
+    is_deleted: bool = False,
+    origin: str = "user",
+    title: str = "",
+    description: str = "",
+    deadline_date: str | None = None,
+    location: str = "",
+    map_point_id: str = "",
+) -> dict:
+    now = _now_iso()
+    dl = deadline_date[:10] if deadline_date else None
+    async with aiosqlite.connect(settings.db_path) as conn:
+        await conn.execute(
+            """
+            INSERT INTO user_plan_items (
+                tg_id, step_id, is_override, is_deleted, origin,
+                title, description, deadline_date, location, map_point_id, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(tg_id, step_id) DO UPDATE SET
+                is_override = excluded.is_override,
+                is_deleted = excluded.is_deleted,
+                origin = excluded.origin,
+                title = excluded.title,
+                description = excluded.description,
+                deadline_date = excluded.deadline_date,
+                location = excluded.location,
+                map_point_id = excluded.map_point_id,
+                updated_at = excluded.updated_at
+            """,
+            (
+                tg_id,
+                step_id,
+                int(is_override),
+                int(is_deleted),
+                origin,
+                title.strip(),
+                description.strip(),
+                dl,
+                location.strip(),
+                map_point_id.strip(),
+                now,
+            ),
+        )
+        await conn.commit()
+    return {
+        "tg_id": tg_id,
+        "step_id": step_id,
+        "is_override": int(is_override),
+        "is_deleted": int(is_deleted),
+        "origin": origin,
+        "title": title.strip(),
+        "description": description.strip(),
+        "deadline_date": dl,
+        "location": location.strip(),
+        "map_point_id": map_point_id.strip(),
+        "updated_at": now,
+    }
+
+
+async def delete_user_plan_item(tg_id: int, step_id: str, is_builtin: bool = False) -> None:
+    async with aiosqlite.connect(settings.db_path) as conn:
+        if is_builtin:
+            now = _now_iso()
+            await conn.execute(
+                """
+                INSERT INTO user_plan_items (
+                    tg_id, step_id, is_override, is_deleted, origin, updated_at
+                ) VALUES (?, ?, 1, 1, 'edited', ?)
+                ON CONFLICT(tg_id, step_id) DO UPDATE SET
+                    is_override = 1,
+                    is_deleted = 1,
+                    updated_at = excluded.updated_at
+                """,
+                (tg_id, step_id, now),
+            )
+        else:
+            await conn.execute(
+                "DELETE FROM user_plan_items WHERE tg_id = ? AND step_id = ?",
+                (tg_id, step_id),
+            )
+            await conn.execute(
+                "DELETE FROM checklist_progress WHERE tg_id = ? AND step_id = ?",
+                (tg_id, step_id),
+            )
+        await conn.commit()
+
+
+async def reset_builtin_plan_overrides(tg_id: int) -> None:
+    async with aiosqlite.connect(settings.db_path) as conn:
+        await conn.execute(
+            "DELETE FROM user_plan_items WHERE tg_id = ? AND is_override = 1",
+            (tg_id,),
         )
         await conn.commit()
 

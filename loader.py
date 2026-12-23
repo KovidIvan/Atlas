@@ -32,6 +32,7 @@ class PhraseItem(BaseModel):
     by: str = ""
     uz: str = ""
     en: str = ""
+    zh: str = ""
 
 
 class SosContact(BaseModel):
@@ -108,6 +109,7 @@ class UniversityStep(BaseModel):
     description: str
     deadline_days: int  # через сколько дней после въезда
     location: str = ""
+    map_point_id: str = ""
     source_title: str = ""
     source_url: str = ""
 

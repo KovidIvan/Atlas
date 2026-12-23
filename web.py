@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 from contextlib import asynccontextmanager
 import logging
+import uuid
 from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
@@ -10,6 +11,7 @@ from pydantic import BaseModel
 import ai
 from config import persist_llm_config, settings
 import db
+import i18n_content
 from loader import registry
 import monitor
 from rules import build_personal_plan
@@ -75,9 +77,9 @@ async def serve_admin_panel() -> FileResponse:
 # --- Публичный API Mini App ---
 
 @app.get("/api/modules")
-async def get_modules() -> dict:
-    """Возвращает загруженные модули стран и вузов (демонстрация модульной архитектуры)."""
-    return {
+async def get_modules(lang: str = Query("ru")) -> dict:
+    """Возвращает загруженные модули стран и вузов (с локализацией под выбранный язык)."""
+    raw = {
         "countries": [
             {
                 "code": c.code,
@@ -111,14 +113,15 @@ async def get_modules() -> dict:
             "law_ref": "Закон РБ № 99-З · Указ № 60",
         },
     }
+    return i18n_content.localize_modules_response(raw, lang)
 
 
-@app.get("/api/profile")
-async def get_profile_and_plan(tg_id: int = Query(10001)) -> dict:
-    """Читает сохранённый профиль и план без перезаписи параметров по умолчанию."""
+async def _build_user_plan_for_id(tg_id: int, lang: str | None = None):
     user = await db.get_user(tg_id)
+    completed = await db.get_checklist_progress(tg_id)
+    custom_items = await db.get_user_plan_items(tg_id)
+    eff_lang = i18n_content.norm_lang(lang or ((user.get("lang") if user else None) or "ru"))
     if user:
-        completed = await db.get_checklist_progress(tg_id)
         plan = build_personal_plan(
             citizenship=user["citizenship"],
             destination=user["destination"],
@@ -128,23 +131,64 @@ async def get_profile_and_plan(tg_id: int = Query(10001)) -> dict:
             entry_via_rf=bool(user["entry_via_rf"]),
             arrival_date=user["arrival_date"],
             completed_map=completed,
+            custom_items=custom_items,
+            lang=eff_lang,
         )
-        return {
-            "exists": True,
-            "lang": user.get("lang") or "ru",
-            "plan": plan.model_dump(),
-        }
-    default_plan = build_personal_plan(
-        citizenship="UZ",
-        destination="BY",
-        university_id="vsu_vitebsk",
-        purpose="study",
-        housing_type="dorm",
-        entry_via_rf=False,
-        arrival_date=None,
-        completed_map={},
-    )
-    return {"exists": False, "lang": "ru", "plan": default_plan.model_dump()}
+    else:
+        plan = build_personal_plan(
+            citizenship="UZ",
+            destination="BY",
+            university_id="vsu_vitebsk",
+            purpose="study",
+            housing_type="dorm",
+            entry_via_rf=False,
+            arrival_date=None,
+            completed_map=completed,
+            custom_items=custom_items,
+            lang=eff_lang,
+        )
+    await i18n_content.translate_custom_steps_async(plan.steps, eff_lang, ai.translate_batch_texts)
+    return plan
+
+
+def _builtin_step_ids_for_user(user: dict | None) -> set[str]:
+    if user:
+        base_plan = build_personal_plan(
+            citizenship=user["citizenship"],
+            destination=user["destination"],
+            university_id=user["university_id"],
+            purpose=user["purpose"],
+            housing_type=user["housing_type"],
+            entry_via_rf=bool(user["entry_via_rf"]),
+            arrival_date=user["arrival_date"],
+        )
+    else:
+        base_plan = build_personal_plan(
+            citizenship="UZ",
+            destination="BY",
+            university_id="vsu_vitebsk",
+            purpose="study",
+            housing_type="dorm",
+            entry_via_rf=False,
+            arrival_date=None,
+        )
+    return {s.id for s in base_plan.steps}
+
+
+@app.get("/api/profile")
+async def get_profile_and_plan(
+    tg_id: int = Query(10001),
+    lang: str | None = Query(None),
+) -> dict:
+    """Читает сохранённый профиль и план на выбранном языке."""
+    user = await db.get_user(tg_id)
+    eff_lang = i18n_content.norm_lang(lang or ((user.get("lang") if user else None) or "ru"))
+    plan = await _build_user_plan_for_id(tg_id, lang=eff_lang)
+    return {
+        "exists": bool(user),
+        "lang": eff_lang,
+        "plan": plan.model_dump(),
+    }
 
 
 class PlanRequest(BaseModel):
@@ -174,6 +218,8 @@ async def save_and_build_plan(req: PlanRequest) -> dict:
         arrival_date=req.arrival_date,
     )
     completed = await db.get_checklist_progress(req.tg_id)
+    custom_items = await db.get_user_plan_items(req.tg_id)
+    eff_lang = i18n_content.norm_lang(req.lang)
     plan = build_personal_plan(
         citizenship=req.citizenship,
         destination=req.destination,
@@ -183,7 +229,10 @@ async def save_and_build_plan(req: PlanRequest) -> dict:
         entry_via_rf=req.entry_via_rf,
         arrival_date=req.arrival_date,
         completed_map=completed,
+        custom_items=custom_items,
+        lang=eff_lang,
     )
+    await i18n_content.translate_custom_steps_async(plan.steps, eff_lang, ai.translate_batch_texts)
     await db.log_event("plan", university_id=req.university_id, country_code=req.destination.upper())
     return plan.model_dump()
 
@@ -200,7 +249,75 @@ async def api_toggle_step(req: ToggleStepRequest) -> dict:
     return {"ok": True}
 
 
+class UpsertPlanItemRequest(BaseModel):
+    tg_id: int = 10001
+    lang: str = "ru"
+    step_id: str | None = None
+    origin: str = "user"  # user | ai
+    title: str
+    description: str = ""
+    deadline_date: str | None = None
+    location: str = ""
+    map_point_id: str = ""
+
+
+@app.post("/api/plan/items")
+async def api_upsert_plan_item(req: UpsertPlanItemRequest) -> dict:
+    clean_title, _ = ai.scrub_pii(req.title.strip())
+    clean_desc, _ = ai.scrub_pii(req.description.strip())
+    clean_loc, _ = ai.scrub_pii(req.location.strip())
+    if not clean_title:
+        raise HTTPException(status_code=400, detail="Название шага не может быть пустым")
+
+    user = await db.get_user(req.tg_id)
+    builtin_ids = _builtin_step_ids_for_user(user)
+    origin_val = req.origin if req.origin in ("user", "ai") else "user"
+    step_id = (req.step_id or "").strip() or f"{origin_val}_{uuid.uuid4().hex[:8]}"
+    is_override = step_id in builtin_ids
+
+    await db.upsert_user_plan_item(
+        req.tg_id,
+        step_id,
+        is_override=is_override,
+        is_deleted=False,
+        origin="edited" if is_override else origin_val,
+        title=clean_title[:140],
+        description=clean_desc[:1000],
+        deadline_date=req.deadline_date or None,
+        location=clean_loc[:300],
+        map_point_id=req.map_point_id.strip()[:80],
+    )
+    plan = await _build_user_plan_for_id(req.tg_id, lang=req.lang)
+    return {"ok": True, "step_id": step_id, "plan": plan.model_dump()}
+
+
+@app.delete("/api/plan/items/{step_id}")
+async def api_delete_plan_item(
+    step_id: str,
+    tg_id: int = Query(10001),
+    lang: str = Query("ru"),
+) -> dict:
+    user = await db.get_user(tg_id)
+    builtin_ids = _builtin_step_ids_for_user(user)
+    await db.delete_user_plan_item(tg_id, step_id, is_builtin=(step_id in builtin_ids))
+    plan = await _build_user_plan_for_id(tg_id, lang=lang)
+    return {"ok": True, "plan": plan.model_dump()}
+
+
+class ResetPlanRequest(BaseModel):
+    tg_id: int = 10001
+    lang: str = "ru"
+
+
+@app.post("/api/plan/reset")
+async def api_reset_plan(req: ResetPlanRequest) -> dict:
+    await db.reset_builtin_plan_overrides(req.tg_id)
+    plan = await _build_user_plan_for_id(req.tg_id, lang=req.lang)
+    return {"ok": True, "plan": plan.model_dump()}
+
+
 class AskRequest(BaseModel):
+    tg_id: int = 10001
     question: str
     destination: str = "BY"
     university_id: str | None = "vsu_vitebsk"
@@ -217,6 +334,24 @@ async def api_ask(req: AskRequest) -> dict:
         lang=req.lang,
         history=req.history,
     )
+    if res.step_auto_added and res.suggested_step:
+        s_title, _ = ai.scrub_pii(res.suggested_step.title)
+        s_desc, _ = ai.scrub_pii(res.suggested_step.description)
+        s_loc, _ = ai.scrub_pii(res.suggested_step.location)
+        step_id = f"ai_{uuid.uuid4().hex[:8]}"
+        await db.upsert_user_plan_item(
+            req.tg_id,
+            step_id,
+            is_override=False,
+            is_deleted=False,
+            origin="ai",
+            title=s_title[:140],
+            description=s_desc[:1000],
+            deadline_date=res.suggested_step.deadline_date or None,
+            location=s_loc[:300],
+            map_point_id=res.suggested_step.map_point_id,
+        )
+        res.added_step_id = step_id
     await db.log_event(
         "ask",
         university_id=req.university_id,
@@ -232,10 +367,11 @@ async def api_map(
     category: str | None = Query(None),
     halal: bool = Query(False),
     accessible: bool = Query(False),
+    lang: str = Query("ru"),
 ) -> dict:
     uni = registry.universities.get(university_id)
     if not uni:
-        return {"center": [55.1904, 30.2049], "city": "Витебск", "points": []}
+        return {"center": [55.1904, 30.2049], "city": "Витебск", "raw_city": "Витебск", "points": []}
     pts = uni.map_points
     if category:
         pts = [p for p in pts if p.category == category]
@@ -243,18 +379,20 @@ async def api_map(
         pts = [p for p in pts if p.halal]
     if accessible:
         pts = [p for p in pts if p.accessible]
-    return {
+    raw = {
         "university": uni.short_name,
         "city": uni.city,
         "center": uni.map_center,
         "points": [p.model_dump() for p in pts],
     }
+    return i18n_content.localize_map_response(raw, uni.id, lang)
 
 
 @app.get("/api/toolkit")
 async def api_toolkit(
     destination: str = Query("BY"),
     university_id: str | None = Query("vsu_vitebsk"),
+    lang: str = Query("ru"),
 ) -> dict:
     """Единый пакет для вкладки «Сервисы» и офлайн-кэша: карточки показа, ЕРИП, фразы, SOS."""
     dest = destination.upper()
@@ -272,7 +410,7 @@ async def api_toolkit(
         erip.extend([e.model_dump() for e in country.erip_guides])
         show_cards.extend([c.model_dump() for c in country.show_cards])
 
-    return {
+    raw = {
         "country": country.name if country else dest,
         "university": uni.short_name if uni else None,
         "erip_guides": erip,
@@ -291,24 +429,29 @@ async def api_toolkit(
             else None
         ),
     }
+    return i18n_content.localize_toolkit_response(raw, dest, uni.id if uni else None, lang)
 
 
 @app.get("/api/phrasebook")
-async def api_phrasebook(destination: str = Query("BY")) -> dict:
-    country = registry.countries.get(destination.upper())
+async def api_phrasebook(destination: str = Query("BY"), lang: str = Query("ru")) -> dict:
+    dest = destination.upper()
+    country = registry.countries.get(dest)
     if not country:
         return {"phrases": []}
-    return {"country": country.name, "phrases": [p.model_dump() for p in country.phrasebook]}
+    raw = {"country": country.name, "phrases": [p.model_dump() for p in country.phrasebook]}
+    return i18n_content.localize_phrasebook_response(raw, dest, lang)
 
 
 @app.get("/api/sos")
 async def api_sos(
     destination: str = Query("BY"),
     university_id: str | None = Query("vsu_vitebsk"),
+    lang: str = Query("ru"),
 ) -> dict:
-    country = registry.countries.get(destination.upper())
+    dest = destination.upper()
+    country = registry.countries.get(dest)
     uni = registry.universities.get(university_id) if university_id else None
-    return {
+    raw = {
         "country": country.name if country else destination,
         "contacts": [c.model_dump() for c in country.sos_contacts] if country else [],
         "university_office": (
@@ -323,6 +466,7 @@ async def api_sos(
             else None
         ),
     }
+    return i18n_content.localize_sos_response(raw, dest, uni.id if uni else None, lang)
 
 
 class PhotoTranslateRequest(BaseModel):
@@ -492,6 +636,7 @@ async def admin_reply_ticket(
 async def admin_reload_modules(x_admin_token: str | None = Header(None)) -> dict:
     _require_admin(x_admin_token)
     counts = registry.reload()
+    i18n_content.reload_i18n()
     ai.rag_index.rebuild()
     return {"ok": True, "loaded": counts, "rag_chunks": len(ai.rag_index.chunks)}
 

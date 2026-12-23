@@ -188,35 +188,40 @@
       "ru": "Извините, где ближайшая аптека?",
       "by": "Прабачце, дзе бліжэйшая аптэка?",
       "uz": "Kechirasiz, eng yaqin dorixona qayerda?",
-      "en": "Excuse me, where is the nearest pharmacy?"
+      "en": "Excuse me, where is the nearest pharmacy?",
+      "zh": "请问最近的药店在哪里？"
     },
     {
       "situation": "Транспорт",
       "ru": "Как доехать до университета?",
       "by": "Як даехаць да ўніверсітэта?",
       "uz": "Universitetga qanday borsam bo‘ladi?",
-      "en": "How can I get to the university?"
+      "en": "How can I get to the university?",
+      "zh": "请问怎么去大学？"
     },
     {
       "situation": "Документы / ОГиМ",
       "ru": "Мне нужно оформить временную регистрацию.",
       "by": "Мне трэба аформіць часовую рэгістрацыю.",
       "uz": "Menga vaqtinchalik ro‘yxatdan o‘tish kerak.",
-      "en": "I need to complete temporary registration."
+      "en": "I need to complete temporary registration.",
+      "zh": "我需要办理临时居留登记。"
     },
     {
       "situation": "Оплата / ЕРИП",
       "ru": "Подскажите, как оплатить услугу через ЕРИП?",
       "by": "Падкажыце, як аплаціць паслугу праз АРІП?",
       "uz": "ERIP orqali to‘lovni qanday amalga oshirish mumkin?",
-      "en": "Could you show me how to pay via ERIP?"
+      "en": "Could you show me how to pay via ERIP?",
+      "zh": "请问怎么通过 ERIP 缴费？"
     },
     {
       "situation": "Повседневное",
       "ru": "Спасибо за помощь!",
       "by": "Дзякуй за дапамогу!",
       "uz": "Yordamingiz uchun rahmat!",
-      "en": "Thank you for your help!"
+      "en": "Thank you for your help!",
+      "zh": "谢谢您的帮助！"
     }
   ],
   "sos_contacts": [

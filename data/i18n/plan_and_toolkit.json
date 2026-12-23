@@ -1,0 +1,979 @@
+{
+  "countries": {
+    "BY": {
+      "ru": "Беларусь",
+      "by": "Беларусь",
+      "en": "Belarus",
+      "uz": "Belarus",
+      "zh": "白俄罗斯"
+    },
+    "UZ": {
+      "ru": "Узбекистан",
+      "by": "Узбекістан",
+      "en": "Uzbekistan",
+      "uz": "O‘zbekiston",
+      "zh": "乌兹别克斯坦"
+    }
+  },
+  "universities": {
+    "vsu_vitebsk": {
+      "by": {
+        "name": "Віцебскі дзяржаўны ўніверсітэт імя П. М. Машэрава",
+        "short_name": "ВДУ імя П. М. Машэрава",
+        "city": "Віцебск",
+        "international_office_name": "Аддзел міжнародных сувязяў ВДУ",
+        "international_office_address": "г. Віцебск, Маскоўскі праспект, 33 (галоўны корпус, каб. 201б)",
+        "ogim_name": "АГіМ па раёне пражывання (Кастрычніцкі — вул. Церашковай, 24; Першамайскі — пр-т Будаўнікоў, 12)",
+        "ogim_address": "вул. Церашковай, 24 (інтэрнаты ВДУ) / пр-т Будаўнікоў, 12 (Першамайскі р-н)"
+      },
+      "en": {
+        "name": "Vitebsk State University named after P. M. Masherov",
+        "short_name": "VSU (Vitebsk)",
+        "city": "Vitebsk",
+        "international_office_name": "VSU International Relations Office",
+        "international_office_address": "Vitebsk, 33 Moskovsky Ave. (Main Building, Room 201b)",
+        "ogim_name": "District Migration Office (OGiM): Oktyabrsky (24 Tereshkovoy St.) / Pervomaysky (12 Stroiteley Ave.)",
+        "ogim_address": "24 Tereshkovoy St. (VSU dorms) / 12 Stroiteley Ave. (Pervomaysky District)"
+      },
+      "uz": {
+        "name": "P. M. Masherov nomidagi Vitebsk davlat universiteti",
+        "short_name": "VDU (Vitebsk)",
+        "city": "Vitebsk",
+        "international_office_name": "VDU Xalqaro aloqalar bo‘limi",
+        "international_office_address": "Vitebsk sh., Moskovskiy shoh ko‘chasi, 33 (bosh bino, 201b-xona)",
+        "ogim_name": "Yashash tumani bo‘yicha OGiM (Oktyabrskiy — Tereshkova ko‘ch., 24; Pervomayskiy — Stroiteley shoh ko‘ch., 12)",
+        "ogim_address": "Tereshkova ko‘ch., 24 (VDU yotoqxonalari) / Stroiteley shoh ko‘ch., 12"
+      },
+      "zh": {
+        "name": "维捷布斯克国立马舍罗夫大学",
+        "short_name": "VSU（维捷布斯克）",
+        "city": "维捷布斯克",
+        "international_office_name": "VSU 国际交流处",
+        "international_office_address": "维捷布斯克市 莫斯科大道 33号 (пр-т Московский, 33，主楼 201b室)",
+        "ogim_name": "所属区移民局 (OGiM)：十月区（ул. Терешковой, 24）/ 五一区（пр-т Строителей, 12）",
+        "ogim_address": "捷列什科娃街 24号 (VSU宿舍) / 建设者大道 12号 (五一区)"
+      }
+    },
+    "bsu_minsk": {
+      "by": {
+        "name": "Беларускі дзяржаўны ўніверсітэт (і гарадскі модуль г. Мінска)",
+        "short_name": "БДУ · Мінск",
+        "city": "Мінск",
+        "international_office_name": "Упраўленне міжнародных сувязяў БДУ",
+        "international_office_address": "г. Мінск, вул. Ленінградская, 20 (корпус ФМА, 4-ты паверх)",
+        "ogim_name": "АГіМ Маскоўскага РУУС г. Мінска (Студэнцкая вёска) / АГіМ па раёне пражывання",
+        "ogim_address": "г. Мінск, вул. Рафіева, 44 (Маскоўскі р-н) / вул. Фабрычная, 19 (Ленінскі р-н)"
+      },
+      "en": {
+        "name": "Belarusian State University (Minsk city module)",
+        "short_name": "BSU · Minsk",
+        "city": "Minsk",
+        "international_office_name": "BSU International Relations Department",
+        "international_office_address": "Minsk, 20 Leningradskaya St. (FIR Building, 4th floor)",
+        "ogim_name": "OGiM of Moskovsky District Police (Student Village) / local district OGiM",
+        "ogim_address": "Minsk, 44 Rafieva St. (Moskovsky District) / 19 Fabrichnaya St. (Leninsky District)"
+      },
+      "uz": {
+        "name": "Belarus davlat universiteti (Minsk shahar moduli)",
+        "short_name": "BDU · Minsk",
+        "city": "Minsk",
+        "international_office_name": "BDU Xalqaro aloqalar boshqarmasi",
+        "international_office_address": "Minsk sh., Leningradskaya ko‘ch., 20 (FMO binosi, 4-qavat)",
+        "ogim_name": "Minsk sh. Moskovskiy tumani OGiM (Talabalar shaharchasi) / yashash tumani OGiM",
+        "ogim_address": "Minsk sh., Rafiyev ko‘ch., 44 (Moskovskiy t.) / Fabrichnaya ko‘ch., 19 (Leninskiy t.)"
+      },
+      "zh": {
+        "name": "白俄罗斯国立大学（明斯克城市模块）",
+        "short_name": "BSU · 明斯克",
+        "city": "明斯克",
+        "international_office_name": "BSU 国际关系部",
+        "international_office_address": "明斯克市 列宁格勒街 20号 (ул. Ленинградская, 20，国际关系系楼 4层)",
+        "ogim_name": "明斯克莫斯科区移民局 (OGiM，学生村) / 所属区移民局",
+        "ogim_address": "拉菲耶夫街 44号 (ул. Рафиева, 44) / 工厂街 19号 (ул. Фабричная, 19)"
+      }
+    }
+  },
+  "plan_templates": {
+    "disclaimer": {
+      "by": "Даведачны план разлічаны дэтэрмінаваным алгарытмам па праверанай базе правіл (без генерацыі ШІ). Канчатковае рашэнне прымаюць органы па грамадзянстве і міграцыі.",
+      "en": "This reference plan is calculated deterministically from verified migration rules (no AI generation). Final decisions are made by migration authorities.",
+      "uz": "Ushbu ma’lumotnoma reja tasdiqlangan qoidalar asosida aniq algoritm bilan hisoblangan (AI generatsiyasisiz). Yakuniy qarorni migratsiya organlari qabul qiladi.",
+      "zh": "本参考计划由核验法规库通过确定性算法计算（非 AI 生成），最终决定以移民局为准。"
+    },
+    "entry_docs": {
+      "by": {
+        "title": "Уезд і захаванне пацвярджэння перасячэння мяжы",
+        "desc_by": "Захавайце пасадачны талон / білет і праверце штамп аб уездзе ў пашпарце. Пры ўездзе ў РБ праз мяжу з РФ штамп у пашпарт не ставіцца — абавязкова захавайце білет.",
+        "desc_other": "Захавайце пасадачны талон і праверце штамп пагранічнага кантролю ў пашпарце.",
+        "default_location": "Пункт перасячэння мяжы / вакзал прыбыцця"
+      },
+      "en": {
+        "title": "Entry & keeping proof of border crossing",
+        "desc_by": "Keep your boarding pass / ticket and check the entry stamp in your passport. When entering Belarus via Russia, no stamp is placed in your passport — keep the ticket.",
+        "desc_other": "Keep your boarding pass and check the border control stamp in your passport.",
+        "default_location": "Border checkpoint / arrival station"
+      },
+      "uz": {
+        "title": "Kirish va chegarani kesib o‘tish tasdig‘ini saqlash",
+        "desc_by": "Samolyot/poyezd chiptasini saqlang va pasportdagi kirish muhrini tekshiring. Rossiya orqali Belarusga kirganda pasportga muhr qo‘yilmaydi — chiptani albatta saqlang.",
+        "desc_other": "Chiptani saqlang va pasportdagi chegara nazorati muhrini tekshiring.",
+        "default_location": "Chegara punkti / yetib kelish vokzali"
+      },
+      "zh": {
+        "title": "入境并保留过境凭证",
+        "desc_by": "请保留登机牌或车票，并检查护照上的入境章。经俄罗斯进入白俄罗斯时护照上不会盖章，请务必妥善保存车票/登机牌。",
+        "desc_other": "请保留登机牌并核对护照上的边防入境章。",
+        "default_location": "入境口岸 / 抵达车站"
+      }
+    },
+    "registration": {
+      "by": {
+        "title_grace": "Ільготны тэрмін без рэгістрацыі — {days} сут. (да {date})",
+        "title_reg": "Часовая рэгістрацыя (тэрмін да {date})",
+        "desc_hotel": "У гасцініцы/хостэле рэгістрацыю афармляе адміністрацыя ў дзень засялення. Абавязкова вазьміце і захавайце талон/пацвярджэнне рэгістрацыі да выезду.",
+        "desc_via_rf": "Вы ўказалі ўезд у Беларусь праз тэрыторыю РФ: бясплатная анлайн-рэгістрацыя на {portal} у гэтым выпадку недаступная. Трэба асабіста звярнуцца ў {ogim} (або праз міжнародны аддзел ВНУ).",
+        "desc_dorm": "Студэнтам у інтэрнаце {uni} рэгістрацыю афармляюць цэнтралізавана праз {office}. Перадайце пашпарт і медстрахоўку спецыялісту ВНУ ў першыя 2 дні.",
+        "location_hotel": "Стойка рэгістрацыі гасцініцы / хостэла",
+        "location_online_or_ogim": "Анлайн ({portal}) або {ogim}",
+        "location_online": "Анлайн ({portal})",
+        "location_local_ogim": "мясцовы АГіМ па месцы пражывання",
+        "action_about_portal": "Пра сістэму {portal}",
+        "action_ogim_guide": "Памятка па АГіМ",
+        "action_go_portal": "Перайсці ў {portal}"
+      },
+      "en": {
+        "title_grace": "Registration-free grace period — {days} days (until {date})",
+        "title_reg": "Temporary registration (due by {date})",
+        "desc_hotel": "Hotels and hostels register guests automatically on check-in day. Keep the paper or electronic registration slip until departure.",
+        "desc_via_rf": "You entered Belarus via Russia: free online registration on {portal} is unavailable in this case. You must apply in person at {ogim} (or through the university international office).",
+        "desc_dorm": "For dormitory residents at {uni}, registration is handled centrally by {office}. Bring your passport and medical insurance within the first 2 days.",
+        "location_hotel": "Hotel / hostel reception desk",
+        "location_online_or_ogim": "Online ({portal}) or {ogim}",
+        "location_online": "Online ({portal})",
+        "location_local_ogim": "Local district OGiM office",
+        "action_about_portal": "About {portal}",
+        "action_ogim_guide": "OGiM guide",
+        "action_go_portal": "Open {portal}"
+      },
+      "uz": {
+        "title_grace": "Ro‘yxatdan o‘tmasdan yurish muddati — {days} kun ({date} gacha)",
+        "title_reg": "Vaqtinchalik ro‘yxatdan o‘tish (muddat: {date} gacha)",
+        "desc_hotel": "Mehmonxona/xostelda ro‘yxatdan o‘tishni ma’muriyat joylashgan kuni rasmiylashtiradi. Ketguningizcha talon/tasdiqnomani albatta saqlang.",
+        "desc_via_rf": "Siz Belarusga Rossiya orqali kirganingizni ko‘rsatdingiz: bu holda {portal} saytida bepul onlayn ro‘yxatdan o‘tib bo‘lmaydi. {ogim} bo‘limiga shaxsan (yoki universitet xalqaro bo‘limi orqali) murojaat qilish kerak.",
+        "desc_dorm": "{uni} yotoqxonasidagi talabalarga ro‘yxatdan o‘tish {office} orqali markazlashgan tartibda rasmiylashtiriladi. Dastlabki 2 kun ichida pasport va sug‘urtani mutaxassisga topshiring.",
+        "location_hotel": "Mehmonxona / xostel qabulxonasi",
+        "location_online_or_ogim": "Onlayn ({portal}) yoki {ogim}",
+        "location_online": "Onlayn ({portal})",
+        "location_local_ogim": "Yashash joyidagi mahalliy OGiM",
+        "action_about_portal": "{portal} haqida",
+        "action_ogim_guide": "OGiM eslatmasi",
+        "action_go_portal": "{portal} ga o‘tish"
+      },
+      "zh": {
+        "title_grace": "免登记停留期 — {days} 天（至 {date}）",
+        "title_reg": "临时居留登记（截止 {date}）",
+        "desc_hotel": "酒店或青旅会在入住当天自动为您办理登记。离境前请务必妥善保存登记回执。",
+        "desc_via_rf": "您选择了经俄罗斯进入白俄罗斯：此时无法使用 {portal} 免费在线登记，必须亲自前往 {ogim} 或通过高校国际处办理。",
+        "desc_dorm": "{uni} 宿舍学生由 {office} 统一办理居留登记。请在抵达后前 2 天内将护照和医疗保险交至国际处老师。",
+        "location_hotel": "酒店 / 青旅前台",
+        "location_online_or_ogim": "在线 ({portal}) 或 {ogim}",
+        "location_online": "在线 ({portal})",
+        "location_local_ogim": "居住地所属移民局 (OGiM)",
+        "action_about_portal": "了解 {portal}",
+        "action_ogim_guide": "移民局办理指南",
+        "action_go_portal": "前往 {portal}"
+      }
+    },
+    "rules": {
+      "BY:RU": {
+        "by": {
+          "summary": "Грамадзяне Расійскай Федэрацыі вызваляюцца ад абавязку рэгістрацыі ў Беларусі на працягу 90 сутак з даты ўезду (пры наяўнасці пашпарта і пацвярджэння даты ўезду).",
+          "protocol_note": "Пры знаходжанні звыш 90 сутак афармляецца рэгістрацыя або РВП праз міжнародны аддзел ВНУ і АГіМ.",
+          "source_title": "Пагадненне РБ і РФ ад 24.01.2006 / МЗС РБ"
+        },
+        "en": {
+          "summary": "Citizens of the Russian Federation are exempt from temporary registration in Belarus for up to 90 days from entry (with valid ID and proof of arrival date).",
+          "protocol_note": "For stays longer than 90 days, obtain temporary registration or residence permit (RVP) via the university international office and OGiM.",
+          "source_title": "BY–RF Stay Agreement (24.01.2006) / MFA Belarus"
+        },
+        "uz": {
+          "summary": "Rossiya Federatsiyasi fuqarolari Belarusga kirgan kundan boshlab 90 kun ichida ro‘yxatdan o‘tishdan ozod qilinadi (shaxsni tasdiqlovchi hujjat va chipta bilan).",
+          "protocol_note": "90 kundan ortiq qolishda OTM xalqaro bo‘limi va OGiM orqali vaqtinchalik yashash ruxsatnomasi (RVP) rasmiylashtiriladi.",
+          "source_title": "Belarus–Rossiya kelishuvi (24.01.2006) / Belarus TIV"
+        },
+        "zh": {
+          "summary": "俄罗斯公民自入境白俄罗斯之日起 90 天内免办临时登记（需持有身份证件及入境日期凭证）。",
+          "protocol_note": "连续停留超过 90 天需通过高校国际处与移民局 (OGiM) 办理登记或临时居留许可 (RVP)。",
+          "source_title": "白俄居留协议 (2006.01.24) / 白俄罗斯外交部"
+        }
+      },
+      "BY:KZ": {
+        "by": {
+          "summary": "Грамадзяне Казахстана вызваляюцца ад часовай рэгістрацыі ў Беларусі на тэрмін да 30 сутак з даты ўезду.",
+          "protocol_note": "Пры ўездзе праз РФ электронная рэгістрацыя на e-pasluga.by недаступная — звыш 30 сутак звярніцеся ў АГіМ.",
+          "source_title": "Дагавор аб ЕАЭС / МЗС РБ"
+        },
+        "en": {
+          "summary": "Citizens of Kazakhstan are exempt from temporary registration in Belarus for up to 30 days from arrival. Stays beyond 30 days require registration.",
+          "protocol_note": "If entering via Russia, e-pasluga.by online registration is unavailable — visit OGiM or your university office for stays over 30 days.",
+          "source_title": "EAEU Treaties / MFA Belarus"
+        },
+        "uz": {
+          "summary": "Qozog‘iston fuqarolari Belarusda 30 kungacha vaqtinchalik ro‘yxatdan o‘tishdan ozod etiladi. 30 kundan oshganda ro‘yxat majburiy.",
+          "protocol_note": "Rossiya orqali kirilganda e-pasluga.by ishlamaydi — 30 kundan ko‘p qolishda OGiM yoki OTM bo‘limiga murojaat qiling.",
+          "source_title": "YeOII shartnomalari / Belarus TIV"
+        },
+        "zh": {
+          "summary": "哈萨克斯坦公民自入境之日起 30 天内免办白俄罗斯临时登记；超过 30 天须办理登记。",
+          "protocol_note": "经俄罗斯入境无法使用 e-pasluga.by 在线登记，超过 30 天请联系移民局或高校国际处。",
+          "source_title": "欧亚经济联盟协议 / 白俄罗斯外交部"
+        }
+      },
+      "BY:AM": {
+        "by": {
+          "summary": "Грамадзяне Арменіі вызваляюцца ад часовай рэгістрацыі ў Беларусі на тэрмін да 30 сутак з даты ўезду.",
+          "protocol_note": "Для студэнтаў вочнай формы афармляецца РВП праз міжнародны аддзел ВНУ і АГіМ.",
+          "source_title": "Дагавор аб ЕАЭС / МЗС РБ"
+        },
+        "en": {
+          "summary": "Citizens of Armenia are exempt from temporary registration in Belarus for up to 30 days from arrival.",
+          "protocol_note": "Full-time students obtain a temporary residence permit (RVP) via the university office and OGiM.",
+          "source_title": "EAEU Treaty / MFA Belarus"
+        },
+        "uz": {
+          "summary": "Armaniston fuqarolari Belarusda 30 kungacha vaqtinchalik ro‘yxatdan o‘tishdan ozod etiladi.",
+          "protocol_note": "Kunduzgi bo‘lim talabalari uchun OTM va OGiM orqali RVP rasmiylashtiriladi.",
+          "source_title": "YeOII shartnomasi / Belarus TIV"
+        },
+        "zh": {
+          "summary": "亚美尼亚公民自入境之日起 30 天内免办白俄罗斯临时登记。",
+          "protocol_note": "全日制留学生须通过高校国际处和移民局办理年度临时居留许可 (RVP)。",
+          "source_title": "欧亚经济联盟条约 / 白俄罗斯外交部"
+        }
+      },
+      "BY:KG": {
+        "by": {
+          "summary": "Грамадзяне Кыргызстана вызваляюцца ад часовай рэгістрацыі ў Беларусі на тэрмін да 30 сутак з даты ўезду.",
+          "protocol_note": "Пры ўездзе праз РФ захавайце пасадачны талон або білет для пацвярджэння даты ўезду.",
+          "source_title": "Дагавор аб ЕАЭС / МЗС РБ"
+        },
+        "en": {
+          "summary": "Citizens of Kyrgyzstan are exempt from temporary registration in Belarus for up to 30 days from arrival.",
+          "protocol_note": "If entering via Russia, keep your boarding pass or train ticket to confirm your arrival date.",
+          "source_title": "EAEU Treaty / MFA Belarus"
+        },
+        "uz": {
+          "summary": "Qirg‘iziston fuqarolari Belarusda 30 kungacha vaqtinchalik ro‘yxatdan o‘tishdan ozod etiladi.",
+          "protocol_note": "Rossiya orqali kirilganda kirish sanasini tasdiqlash uchun chiptani saqlab qo‘ying.",
+          "source_title": "YeOII shartnomasi / Belarus TIV"
+        },
+        "zh": {
+          "summary": "吉尔吉斯斯坦公民自入境之日起 30 天内免办白俄罗斯临时登记。",
+          "protocol_note": "经俄罗斯入境请妥善保留登机牌或火车票以证明入境日期。",
+          "source_title": "欧亚经济联盟条约 / 白俄罗斯外交部"
+        }
+      },
+      "BY:CN": {
+        "by": {
+          "summary": "Грамадзянам КНР пры знаходжанні ў Беларусі звыш 10 сутак трэба аформіць часовую рэгістрацыю на працягу 10 сутак (бясплатна на e-pasluga.by пры прамым уездзе або праз ВНУ / АГіМ).",
+          "protocol_note": "Бязвізавы рэжым паміж РБ і КНР дазваляе знаходзіцца да 30 дзён за паездку (не больш за 90 дзён у годзе); для вучобы патрэбна вучэбная віза і РВП.",
+          "source_title": "Пагадненне РБ і КНР аб бязвізе / e-pasluga.by"
+        },
+        "en": {
+          "summary": "Chinese citizens staying over 10 days must complete temporary registration within 10 days of arrival (free online at e-pasluga.by on direct entry, or via university / OGiM).",
+          "protocol_note": "Mutual visa-free regime allows up to 30 days per trip (max 90 days per year); university study requires a student visa and RVP.",
+          "source_title": "BY–China Visa-Free Agreement / e-pasluga.by"
+        },
+        "uz": {
+          "summary": "XXR fuqarolari Belarusda 10 kundan ko‘p qolishsa, 10 kun ichida ro‘yxatdan o‘tishi shart (to‘g‘ridan-to‘g‘ri kirganda e-pasluga.by orqali bepul yoki OTM/OGiM orqali).",
+          "protocol_note": "O‘zaro vizasiz rejim bir safarda 30 kungacha (yiliga 90 kungacha); o‘qish uchun talabalik vizasi va RVP kerak.",
+          "source_title": "Belarus–Xitoy vizasiz kelishuvi / e-pasluga.by"
+        },
+        "zh": {
+          "summary": "中国公民在白俄罗斯停留超过 10 天须在入境后 10 天内办理临时居留登记（直飞入境可在 e-pasluga.by 免费办理，或通过高校/移民局办理）。",
+          "protocol_note": "中白互免签证每次最长可停留 30 天（每年累计不超过 90 天）；留学须持学习签证并办理临时居留许可 (RVP)。",
+          "source_title": "中白互免签证协议 / e-pasluga.by"
+        }
+      },
+      "BY:UZ": {
+        "by": {
+          "summary": "Грамадзянам Узбекістана трэба аформіць часовую рэгістрацыю на працягу 10 дзён з даты ўезду. Бясплатная анлайн-рэгістрацыя даступна на e-pasluga.by (працэдура 200.12.14.1) пры прамым уездзе.",
+          "protocol_note": "Улічаны пратакол ліпеня 2026 года аб павелічэнні тэрміну знаходжання без рэгістрацыі з 3 да 10 дзён (удакладняйце статус на дату паездкі).",
+          "source_title": "АПЭП (e-pasluga.by) · Працэдура 200.12.14.1 / МЗС РБ"
+        },
+        "en": {
+          "summary": "Citizens of Uzbekistan must complete temporary registration within 10 days of arrival. Free online registration is available at e-pasluga.by (procedure 200.12.14.1) when entering directly through Belarusian checkpoints.",
+          "protocol_note": "Reflects the July 2026 protocol extending the grace period from 3 to 10 days (confirm ratification status before travel).",
+          "source_title": "E-Pasluga (e-pasluga.by) · Proc. 200.12.14.1 / MFA Belarus"
+        },
+        "uz": {
+          "summary": "O‘zbekiston fuqarolari kirgan kundan boshlab 10 kun ichida vaqtinchalik ro‘yxatdan o‘tishlari kerak. Belarus chegarasidan to‘g‘ridan-to‘g‘ri kirilganda e-pasluga.by (200.12.14.1) orqali bepul.",
+          "protocol_note": "2026-yil iyul protokoli bilan muddat 3 kundan 10 kunga uzaytirilishi inobatga olingan (safar sanasiga ko‘ra holatini tekshiring).",
+          "source_title": "E-Pasluga (e-pasluga.by) · 200.12.14.1 / Belarus TIV"
+        },
+        "zh": {
+          "summary": "乌兹别克斯坦公民须在入境白俄罗斯后 10 天内办理临时登记。经白俄罗斯国际口岸直入时，可在 e-pasluga.by（程序 200.12.14.1）免费在线办理。",
+          "protocol_note": "已计入 2026年7月议定书将免登记期由 3 天延长至 10 天的规定（出行前请核实最新生效状态）。",
+          "source_title": "E-Pasluga (e-pasluga.by) · 程序 200.12.14.1 / 白俄罗斯外交部"
+        }
+      },
+      "BY:*": {
+        "by": {
+          "summary": "Замежным грамадзянам неабходна аформіць часовую рэгістрацыю на працягу 10 сутак з даты ўезду анлайн праз e-pasluga.by або асабіста ў АГіМ.",
+          "protocol_note": "Пры ўездзе ў Беларусь праз тэрыторыю РФ анлайн-рэгістрацыя недаступная — патрэбны асабісты візіт у АГіМ або падача праз ВНУ.",
+          "source_title": "Закон РБ № 105-З / e-pasluga.by"
+        },
+        "en": {
+          "summary": "Foreign nationals (Turkmenistan, India, Tajikistan, Azerbaijan, Sri Lanka, etc.) must register within 10 days of arrival online at e-pasluga.by or in person at OGiM.",
+          "protocol_note": "When entering Belarus via Russia, online registration is unavailable — apply in person at OGiM or via your university international office.",
+          "source_title": "Belarus Law No. 105-Z / e-pasluga.by"
+        },
+        "uz": {
+          "summary": "Xorijiy fuqarolar Belarusga kirgandan so‘ng 10 kun ichida e-pasluga.by orqali onlayn yoki OGiM bo‘limida shaxsan ro‘yxatdan o‘tishlari kerak.",
+          "protocol_note": "Rossiya orqali kirilganda onlayn ro‘yxat ishlamaydi — OGiM yoki universitet xalqaro bo‘limiga shaxsan murojaat qiling.",
+          "source_title": "Belarus № 105-Z Qonuni / e-pasluga.by"
+        },
+        "zh": {
+          "summary": "外国公民（土库曼斯坦、印度、塔吉克斯坦等）须在入境后 10 天内通过 e-pasluga.by 在线或前往移民局 (OGiM) 办理临时登记。",
+          "protocol_note": "经俄罗斯入境无法在线登记，须亲自前往移民局或通过高校国际处办理。",
+          "source_title": "白俄罗斯第 105-Z 号法律 / e-pasluga.by"
+        }
+      },
+      "UZ:BY": {
+        "by": {
+          "summary": "У гатэлях і хостэлах рэгістрацыю праз emehmon.uz афармляе адміністрацыя ў дзень засялення. Пры пражыванні ў знаёмых або ў арэндзе рэгістрацыя афармляецца праз emehmon.uz з турыстычным зборам.",
+          "protocol_note": "Пратакол ліпеня 2026 года павялічвае тэрмін з 3 да 10 дзён; для бяспекі лепш аформіць у першыя 3 працоўныя дні.",
+          "source_title": "E-mehmon (emehmon.uz) / Lex.uz"
+        },
+        "en": {
+          "summary": "Hotels and hostels register guests via emehmon.uz on check-in day (keep the slip until departure). In private stays, register on emehmon.uz and pay the tourist fee.",
+          "protocol_note": "The July 2026 protocol extends the grace period from 3 to 10 days; to be safe, register within the first 3 business days until confirmed.",
+          "source_title": "E-mehmon (emehmon.uz) / Lex.uz"
+        },
+        "uz": {
+          "summary": "Mehmonxona va xostellarda ro‘yxat emehmon.uz orqali ma’muriyat tomonidan amalga oshiriladi (talonni ketguningizcha saqlang). Shaxsiy uyda esa emehmon.uz orqali turistik yig‘im bilan rasmiylashtiriladi.",
+          "protocol_note": "2026-yil iyul protokoli muddatni 3 kundan 10 kunga uzaytiradi; ehtiyot uchun dastlabki 3 ish kunida ro‘yxatdan o‘ting.",
+          "source_title": "E-mehmon (emehmon.uz) / Lex.uz"
+        },
+        "zh": {
+          "summary": "入住酒店/青旅时前台会在当天通过 emehmon.uz 办理登记（请保留回执至离境）。借住亲友家或租房需自行在 emehmon.uz 登记并缴纳旅游税。",
+          "protocol_note": "2026年7月议定书拟将免登记期延长至 10 天；生效前稳妥起见建议前 3 个工作日内办理。",
+          "source_title": "E-mehmon (emehmon.uz) / Lex.uz"
+        }
+      },
+      "UZ:*": {
+        "by": {
+          "summary": "Па агульным правіле замежным грамадзянам патрэбна часовая рэгістрацыя на працягу 3 працоўных дзён праз гатэль або партал emehmon.uz.",
+          "protocol_note": "",
+          "source_title": "Lex.uz / E-mehmon"
+        },
+        "en": {
+          "summary": "As a general rule, foreign citizens must complete temporary registration within 3 business days via their hotel or emehmon.uz.",
+          "protocol_note": "",
+          "source_title": "Lex.uz / E-mehmon"
+        },
+        "uz": {
+          "summary": "Umumiy qoidaga ko‘ra, xorijiy fuqarolar 3 ish kuni ichida mehmonxona yoki emehmon.uz orqali vaqtinchalik ro‘yxatdan o‘tishlari kerak.",
+          "protocol_note": "",
+          "source_title": "Lex.uz / E-mehmon"
+        },
+        "zh": {
+          "summary": "按一般规定，外国公民须在 3 个工作日内通过酒店或 emehmon.uz 办理临时登记。",
+          "protocol_note": "",
+          "source_title": "Lex.uz / E-mehmon"
+        }
+      }
+    },
+    "onboarding_steps": {
+      "vsu_international_office": {
+        "by": {
+          "title": "Візіт у аддзел міжнародных сувязяў ВДУ (каб. 201б)",
+          "description": "Наведайце аддзел міжнародных сувязяў у галоўным корпусе ВДУ (Маскоўскі пр-т, 33, каб. 201б, тэл. +375 212 37-63-11) з пашпартам і білетамі для афармлення дагавора, накіравання ў інтэрнат і суправаджэння рэгістрацыі.",
+          "location": "Галоўны корпус ВДУ, пр-т Маскоўскі, 33, каб. 201б",
+          "source_title": "ВДУ імя П. М. Машэрава (vsu.by)"
+        },
+        "en": {
+          "title": "Visit VSU International Relations Office (Room 201b)",
+          "description": "Bring your passport and travel tickets to Room 201b in the main VSU building (33 Moskovsky Ave., +375 212 37-63-11) to sign your study contract, get a dorm referral and start registration.",
+          "location": "VSU Main Building, 33 Moskovsky Ave., Room 201b",
+          "source_title": "VSU named after P. M. Masherov (vsu.by)"
+        },
+        "uz": {
+          "title": "VDU Xalqaro aloqalar bo‘limiga tashrif (201b-xona)",
+          "description": "Shartnoma, yotoqxona yo‘llanmasi va ro‘yxatdan o‘tish uchun pasport hamda chiptalar bilan VDU bosh binosiga (Moskovskiy shoh ko‘ch., 33, 201b-xona, tel. +375 212 37-63-11) boring.",
+          "location": "VDU bosh binosi, Moskovskiy shoh ko‘ch., 33, 201b-xona",
+          "source_title": "VDU (vsu.by)"
+        },
+        "zh": {
+          "title": "前往 VSU 国际交流处报到（201b室）",
+          "description": "请携带护照和车票前往 VSU 主楼 201b室（莫斯科大道 33号，电话 +375 212 37-63-11），办理学习合同、宿舍分配单及居留登记手续。",
+          "location": "VSU 主楼 201b室（пр-т Московский, 33）",
+          "source_title": "维捷布斯克国立大学 (vsu.by)"
+        }
+      },
+      "vsu_dorm_checkin": {
+        "by": {
+          "title": "Засяленне ў інтэрнат ВДУ і атрыманне пропуску",
+          "description": "З накіраваннем ад універсітэта звярніцеся да загадчыка замацаванага інтэрната (№ 1–3 на пр-це Фрунзе, 29–33; № 6 на вул. Церашковай, 18; № 5 на вул. Лазо, 88). Усе інтэрнаты ВДУ адносяцца да Кастрычніцкага раёна.",
+          "location": "пр-т Фрунзе, 29–33 / вул. Церашковай, 18 / вул. Лазо, 88",
+          "source_title": "ВДУ імя П. М. Машэрава (vsu.by)"
+        },
+        "en": {
+          "title": "Check in to VSU dormitory & get a pass",
+          "description": "Present your referral to the manager of your assigned dorm (#1–3 at 29–33 Frunze Ave.; #6 at 18 Tereshkovoy St.; #5 at 88 Lazo St.). All VSU dorms belong to Oktyabrsky District.",
+          "location": "29–33 Frunze Ave. / 18 Tereshkovoy St. / 88 Lazo St.",
+          "source_title": "VSU named after P. M. Masherov (vsu.by)"
+        },
+        "uz": {
+          "title": "VDU yotoqxonasiga joylashish va ruxsatnoma olish",
+          "description": "Universitet yo‘llanmasi bilan biriktirilgan yotoqxona mudiriga murojaat qiling (№ 1–3 Frunze shoh ko‘ch., 29–33; № 6 Tereshkova ko‘ch., 18; № 5 Lazo ko‘ch., 88).",
+          "location": "Frunze shoh ko‘ch., 29–33 / Tereshkova, 18 / Lazo, 88",
+          "source_title": "VDU (vsu.by)"
+        },
+        "zh": {
+          "title": "入住 VSU 宿舍并领取通行证",
+          "description": "凭学校分配单联系宿舍管理员办理入住（1–3号楼：伏龙芝大道 29–33号；6号楼：捷列什科娃街 18号；5号楼：拉佐街 88号）。所有宿舍均属十月区。",
+          "location": "伏龙芝大道 29–33号 / 捷列什科娃街 18号 / 拉佐街 88号",
+          "source_title": "维捷布斯克国立大学 (vsu.by)"
+        }
+      },
+      "vsu_medical_exam": {
+        "by": {
+          "title": "Медыцынская страхоўка і абавязковы медагляд",
+          "description": "Аформіце медстрахоўку (напрыклад, у «Белдзяржстраху» на вул. Леніна, 8Б) і прайдзіце абавязковы медагляд (здраўпункт ВДУ на пр-це Фрунзе, 33, далей Паліклініка № 3 на пр-це Маскоўскім, 43А). Пераклад пашпарта — БелТПП (вул. Касманаўтаў, 4) і натарыус (праезд Гогаля, 11).",
+          "location": "Здраўпункт ВДУ (пр-т Фрунзе, 33) / Паліклініка № 3 (пр-т Маскоўскі, 43А)",
+          "source_title": "ВДУ / Паліклініка № 3 г. Віцебска"
+        },
+        "en": {
+          "title": "Medical insurance & mandatory health checkup",
+          "description": "Get medical insurance (e.g., Belgosstrakh, 8B Lenina St.) and complete the mandatory checkup (start at VSU health point, 33 Frunze Ave., then Polyclinic #3, 43A Moskovsky Ave.). Passport translation: BelCCI (4 Kosmonavtov St.) & Notary #1 (11 Gogolya Lane).",
+          "location": "VSU Health Point (33 Frunze Ave.) / Polyclinic #3 (43A Moskovsky Ave.)",
+          "source_title": "VSU / Vitebsk Polyclinic #3"
+        },
+        "uz": {
+          "title": "Tibbiy sug‘urta va majburiy tibbiy ko‘rik",
+          "description": "Tibbiy sug‘urta (masalan, Belgosstrax, Lenina ko‘ch., 8B) oling va tibbiy ko‘rikdan o‘ting (VDU tibbiy punkti, Frunze 33, so‘ng 3-poliklinika, Moskovskiy 43A). Tarjima — BelTPP (Kosmonavtov, 4) va notarius (Gogolya, 11).",
+          "location": "VDU tibbiy punkti (Frunze, 33) / 3-poliklinika (Moskovskiy, 43A)",
+          "source_title": "VDU / Vitebsk 3-poliklinikasi"
+        },
+        "zh": {
+          "title": "办理医疗保险与入学体检",
+          "description": "办理医疗保险（如列宁街 8B 号 Belgosstrakh），然后先到 VSU 校医室（伏龙芝大道 33号），再按指引前往第 3 综合医院体检（莫斯科大道 43A号）。护照翻译可至工商会（ул. Космонавтов, 4）和第 1 公证处（проезд Гоголя, 11）。",
+          "location": "VSU 校医室 (пр-т Фрунзе, 33) / 第3综合医院 (пр-т Московский, 43А)",
+          "source_title": "VSU / 维捷布斯克第3综合医院"
+        }
+      },
+      "bsu_ums_checkin": {
+        "by": {
+          "title": "Яўка ва Упраўленне міжнародных сувязяў БДУ (вул. Ленінградская, 20)",
+          "description": "У першыя 1–2 працоўныя дні пасля прыбыцця ў Мінск звярніцеся ва УМС БДУ (вул. Ленінградская, 20, побач з вакзалам) з пашпартам, візай і білетамі для пастаноўкі на ўлік і рэгістрацыі.",
+          "location": "вул. Ленінградская, 20 (ст. м. «Плошча Леніна»)",
+          "source_title": "БДУ (bsu.by)"
+        },
+        "en": {
+          "title": "Check in at BSU International Relations Department (20 Leningradskaya St.)",
+          "description": "Within 1–2 working days of arriving in Minsk, visit BSU IRD (20 Leningradskaya St., next to the central station) with your passport, visa and tickets to start registration.",
+          "location": "20 Leningradskaya St. (Ploshchad Lenina metro)",
+          "source_title": "BSU (bsu.by)"
+        },
+        "uz": {
+          "title": "BDU Xalqaro aloqalar boshqarmasiga kelish (Leningradskaya, 20)",
+          "description": "Minskka kelgandan 1–2 ish kuni ichida pasport, viza va chiptalar bilan BDU xalqaro bo‘limiga (Leningradskaya ko‘ch., 20, vokzal yonida) murojaat qiling.",
+          "location": "Leningradskaya ko‘ch., 20 («Ploshchad Lenina» metrosi)",
+          "source_title": "BDU (bsu.by)"
+        },
+        "zh": {
+          "title": "前往 BSU 国际关系部报到（列宁格勒街 20号）",
+          "description": "抵达明斯克后 1–2 个工作日内，携带护照、签证和车票前往 BSU 国际关系部（火车站旁，ул. Ленинградская, 20）办理报到及登记。",
+          "location": "列宁格勒街 20号（地铁列宁广场站）",
+          "source_title": "白俄罗斯国立大学 (bsu.by)"
+        }
+      },
+      "bsu_dorm_village": {
+        "by": {
+          "title": "Засяленне ў інтэрнат Студэнцкай вёскі БДУ",
+          "description": "З накіраваннем звярніцеся да адміністрацыі інтэрната БДУ (Студэнцкая вёска на пр-це Дзяржынскага / вул. Чурлёніса, ст. м. «Пятроўшчына» або вул. Кастрычніцкая).",
+          "location": "пр-т Дзяржынскага, 95–97 / вул. Чурлёніса, 7 (ст. м. «Пятроўшчына»)",
+          "source_title": "Студэнцкі гарадок БДУ"
+        },
+        "en": {
+          "title": "Check in to BSU Student Village dormitory",
+          "description": "Bring your housing referral to your assigned BSU dormitory (Student Village on Dzerzhinskogo Ave. / Churlionisa St., Petrovshchina metro, or Oktyabrskaya St.).",
+          "location": "95–97 Dzerzhinskogo Ave. / 7 Churlionisa St. (Petrovshchina metro)",
+          "source_title": "BSU Student Campus"
+        },
+        "uz": {
+          "title": "BDU Talabalar shaharchasi yotoqxonasiga joylashish",
+          "description": "Yo‘llanma bilan belgilangan BDU yotoqxonasiga boring (Dzerjinskiy shoh ko‘ch. / Churlionis ko‘ch., «Petrovshchina» metrosi yoki Oktyabrskaya ko‘ch.).",
+          "location": "Dzerjinskiy shoh ko‘ch., 95–97 / Churlionis, 7",
+          "source_title": "BDU Talabalar shaharchasi"
+        },
+        "zh": {
+          "title": "入住 BSU 学生村宿舍",
+          "description": "凭入住单前往指定宿舍办理入住（捷尔任斯基大道 / 丘尔廖尼斯街学生村，地铁彼得罗夫希纳站，或十月街宿舍）。",
+          "location": "捷尔任斯基大道 95–97号（地铁彼得罗夫希纳站）",
+          "source_title": "BSU 学生宿舍区"
+        }
+      },
+      "bsu_student_clinic": {
+        "by": {
+          "title": "Страхоўка і медагляд у 33-й студэнцкай паліклініцы",
+          "description": "Праверце поліс медстрахавання і прайдзіце абавязковы медагляд у УАЗ «33-я гарадская студэнцкая паліклініка» (вул. Сурганава, 45, корп. 4).",
+          "location": "вул. Сурганава, 45, корп. 4, г. Мінск",
+          "source_title": "33-я студэнцкая паліклініка г. Мінска"
+        },
+        "en": {
+          "title": "Insurance & medical exam at Student Polyclinic #33",
+          "description": "Verify your medical insurance policy and complete the mandatory checkup at Minsk City Student Polyclinic #33 (45 Surganova St., Bldg. 4).",
+          "location": "45 Surganova St., Bldg. 4, Minsk",
+          "source_title": "Minsk Student Polyclinic #33"
+        },
+        "uz": {
+          "title": "Sug‘urta va 33-talabalar poliklinikasida ko‘rik",
+          "description": "Tibbiy sug‘urta polisingizni tekshiring va 33-shahar talabalar poliklinikasida (Surganov ko‘ch., 45, 4-bino) ko‘rikdan o‘ting.",
+          "location": "Minsk sh., Surganov ko‘ch., 45, 4-bino",
+          "source_title": "33-talabalar poliklinikasi"
+        },
+        "zh": {
+          "title": "医疗保险与明斯克第 33 学生医院体检",
+          "description": "核对医疗保险单，并前往明斯克第 33 城市学生综合医院（ул. Сурганова, 45, корп. 4）完成留学生体检。",
+          "location": "明斯克市 苏尔加诺夫街 45号4栋",
+          "source_title": "明斯克第 33 学生医院"
+        }
+      }
+    },
+    "tourism_insurance": {
+      "by": {
+        "title": "Медыцынская страхоўка і правілы бязвізавага рэжыму",
+        "desc_by": "Праверце дзеючы поліс медстрахавання на ўвесь тэрмін паездкі («Белдзяржстрах» або «Белэксімгарант») і выконвайце калідор знаходжання.",
+        "desc_other": "Праверце медыцынскую страхоўку і захоўвайце пацвярджэнні рэгістрацыі ў гатэлях да выезду.",
+        "fallback_loc_city": "Горад прыбыцця: {city}",
+        "fallback_loc_generic": "Страхавы пункт пры ўездзе",
+        "source_title_by": "МЗС РБ / Дзяржпраграма «Турызм»"
+      },
+      "en": {
+        "title": "Medical insurance & visa-free rules",
+        "desc_by": "Verify that you hold valid medical insurance covering your entire stay (Belgosstrakh or Beleximgarant) and respect the allowed visa-free period.",
+        "desc_other": "Check your travel medical insurance and keep hotel registration slips until departure.",
+        "fallback_loc_city": "Arrival city: {city}",
+        "fallback_loc_generic": "Insurance desk at entry",
+        "source_title_by": "MFA Belarus / Tourism Program"
+      },
+      "uz": {
+        "title": "Tibbiy sug‘urta va vizasiz kirish qoidalari",
+        "desc_by": "Safar muddatiga mos amal qiluvchi tibbiy sug‘urta («Belgosstrax» yoki «Beleksimgarant») borligini tekshiring va ruxsat etilgan muddatga amal qiling.",
+        "desc_other": "Tibbiy sug‘urtani tekshiring va ketguningizcha mehmonxona talonlarini saqlang.",
+        "fallback_loc_city": "Kelish shahri: {city}",
+        "fallback_loc_generic": "Kirishdagi sug‘urta punkti",
+        "source_title_by": "Belarus TIV / Turizm dasturi"
+      },
+      "zh": {
+        "title": "医疗保险与免签停留规则",
+        "desc_by": "请确认持有覆盖全程的有效医疗保险（Belgosstrakh 或 Beleximgarant），并严格遵守免签停留天数。",
+        "desc_other": "请核对旅行医疗保险并妥善保存酒店登记回执至离境。",
+        "fallback_loc_city": "抵达城市：{city}",
+        "fallback_loc_generic": "入境口岸保险柜台",
+        "source_title_by": "白俄罗斯外交部 / 国家旅游规划"
+      }
+    },
+    "daily_basics": {
+      "by": {
+        "title": "Сувязь, банкаўская картка і патрэбныя месцы побач",
+        "description": "Аформіце мясцовую SIM-картку (патрэбны пашпарт) і праверце працу плацежных картак. Адкрыйце ўкладку «Карта», каб убачыць бліжэйшыя салоны сувязі, банкі, аптэкі і халяль-кафэ.",
+        "fallback_location": "Бліжэйшы банк або салон сувязі (укладка «Карта»)"
+      },
+      "en": {
+        "title": "Local SIM, bank card & nearby essentials",
+        "description": "Get a local SIM card (passport required) and check your payment cards. Open the Map tab to find the nearest telecom shops, banks, 24/7 pharmacies and halal food.",
+        "fallback_location": "Nearest bank or telecom shop (Map tab)"
+      },
+      "uz": {
+        "title": "Aloqa, bank kartasi va yaqin joylar",
+        "description": "Mahalliy SIM-karta oling (pasport kerak) va bank kartalaringiz ishlashini tekshiring. Yaqin bank, dorixona va halol kafelar uchun «Xarita» bo‘limini oching.",
+        "fallback_location": "Eng yaqin bank yoki aloqa saloni («Xarita» bo‘limi)"
+      },
+      "zh": {
+        "title": "电话卡、银行卡与周边生活设施",
+        "description": "凭护照办理本地电话卡并确认银行卡可用。打开“地图”标签页即可查看附近的运营商门店、银行、药店及清真餐饮。",
+        "fallback_location": "附近银行或营业厅（查看“地图”页）"
+      }
+    }
+  },
+  "show_cards": {
+    "by_card_sim": {
+      "by": {"target_role": "У салоне сувязі (МТС / A1 / life:))", "sub_note": "Для афармлення SIM-карткі ў Беларусі патрэбны пашпарт", "native_hint": "Добры дзень. Мне патрэбна мясцовая SIM-картка з інтэрнэтам. Я замежны грамадзянін, пашпарт са мной."},
+      "en": {"target_role": "At telecom store (MTS / A1 / life:))", "sub_note": "A passport is required to buy a SIM card in Belarus", "native_hint": "Hello. I need a local SIM card with mobile data. I am a foreign citizen and have my passport with me."},
+      "uz": {"target_role": "Aloqa salonida (MTS / A1 / life:))", "sub_note": "Belarusda SIM-karta olish uchun pasport talab qilinadi", "native_hint": "Salom. Menga interneti bor mahalliy SIM-karta kerak. Men xorijiy fuqaro, pasportim o‘zimda."},
+      "zh": {"target_role": "运营商营业厅（MTS / A1 / life:))", "sub_note": "在白俄罗斯办理电话卡须出示护照", "native_hint": "您好，我需要办理一张含流量的本地电话卡。我是外国公民，护照随身带着。"}
+    },
+    "by_card_pharmacy": {
+      "by": {"target_role": "Фармацэўту ў аптэцы", "sub_note": "Калі ёсць алергія на лекі — загадзя паведаміце пра гэта", "native_hint": "Добры дзень. Дапамажыце, калі ласка, падабраць сродак ад тэмпературы і прастуды без рэцэпта."},
+      "en": {"target_role": "To pharmacist", "sub_note": "Mention any drug allergies beforehand", "native_hint": "Hello. Could you please recommend over-the-counter medicine for fever and cold?"},
+      "uz": {"target_role": "Dorixonadagi farmatsevtga", "sub_note": "Dorilarga allergiyangiz bo‘lsa, oldindan ayting", "native_hint": "Salom. Iltimos, isitma va shamollashga qarshi retseptsiz dori tanlashda yordam bering."},
+      "zh": {"target_role": "对药店药剂师", "sub_note": "如有药物过敏请提前说明", "native_hint": "您好，请帮我推荐一种非处方的退烧和感冒药。"}
+    },
+    "by_card_doctor": {
+      "by": {"target_role": "Урачу або ў рэгістратуры", "sub_note": "Падрыхтуйце пашпарт, страхавы поліс і накіраванне", "native_hint": "Добры дзень. Я замежны грамадзянін, маю медстрахоўку і пашпарт. Падкажыце, да якога ўрача звярнуцца."},
+      "en": {"target_role": "To doctor or reception", "sub_note": "Have your passport, insurance policy and referral ready", "native_hint": "Hello. I am a foreign citizen with medical insurance and a passport. Please tell me which doctor to see."},
+      "uz": {"target_role": "Shifokor yoki qabulxonaga", "sub_note": "Pasport, sug‘urta polisi va yo‘llanmani tayyorlab qo‘ying", "native_hint": "Salom. Men xorijiy fuqaro, tibbiy sug‘urta va pasportim bor. Qaysi shifokorga murojaat qilishimni ayting."},
+      "zh": {"target_role": "对医生或挂号处", "sub_note": "请准备好护照、医疗保险单和转诊单", "native_hint": "您好，我是外国公民，带有医疗保险和护照。请问我应该挂哪个科室？"}
+    },
+    "by_card_bank": {
+      "by": {"target_role": "Супрацоўніку банка", "sub_note": "Вазьміце пашпарт і нумар рахунку з укладкі «ЕРІП»", "native_hint": "Добры дзень. Мне трэба абмяняць валюту на беларускія рублі і аплаціць паслугу праз АРІП."},
+      "en": {"target_role": "To bank clerk", "sub_note": "Bring your passport and account number from the ERIP tab", "native_hint": "Hello. I need to exchange currency to Belarusian rubles and pay a service via ERIP."},
+      "uz": {"target_role": "Bank xodimiga", "sub_note": "Pasport va «ERIP» bo‘limidagi hisob raqamini oling", "native_hint": "Salom. Menga valyutani Belarus rubliga almashtirish va ERIP orqali to‘lov qilish kerak."},
+      "zh": {"target_role": "对银行柜员", "sub_note": "请携带护照及 ERIP 标签页中的缴费账号", "native_hint": "您好，我需要把外币兑换成白俄罗斯卢布，并通过 ERIP 缴纳费用。"}
+    },
+    "uz_card_hotel_reg": {
+      "by": {"target_role": "На рэсэпшэне гатэля", "sub_note": "Папрасіце папяровы або электронны талон E-mehmon", "native_hint": "Добры дзень. Калі ласка, зарэгіструйце мяне ў сістэме E-mehmon і выйдзіце талон."},
+      "en": {"target_role": "At hotel reception", "sub_note": "Ask for your paper or digital E-mehmon registration slip", "native_hint": "Hello. Please register me in the E-mehmon system and give me the slip."},
+      "uz": {"target_role": "Mehmonxona qabulxonasida", "sub_note": "Qog‘oz yoki elektron E-mehmon talonini so‘rang", "native_hint": "Assalomu alaykum. Iltimos, meni E-mehmon tizimida ro‘yxatdan o‘tkazib, talon bering."},
+      "zh": {"target_role": "在酒店前台", "sub_note": "请索要纸质或电子版 E-mehmon 登记回执", "native_hint": "您好，请在 E-mehmon 系统中为我办理登记并提供回执。"}
+    },
+    "uz_card_pharmacy": {
+      "by": {"target_role": "У аптэцы (Dorixona)", "sub_note": "Аптэка ва Узбекістане пазначаецца шыльдай «Dorixona»", "native_hint": "Прабачце, ці ёсць лекі ад тэмпературы і прастуды?"},
+      "en": {"target_role": "At pharmacy (Dorixona)", "sub_note": "Pharmacies in Uzbekistan are marked with the sign 'Dorixona'", "native_hint": "Excuse me, do you have medicine for fever and cold?"},
+      "uz": {"target_role": "Dorixonada (Dorixona)", "sub_note": "O‘zbekistonda dorixona «Dorixona» deb yoziladi", "native_hint": "Kechirasiz, isitma va shamollashga qarshi dori bormi?"},
+      "zh": {"target_role": "在药店 (Dorixona)", "sub_note": "乌兹别克斯坦的药店招牌通常写着 Dorixona", "native_hint": "请问有退烧和感冒药吗？"}
+    },
+    "uz_card_bazaar": {
+      "by": {"target_role": "На базары / у кафэ", "sub_note": "На базары добразычлівы гандаль — норма зносін", "native_hint": "Колькі гэта каштуе? Зрабіце, калі ласка, крыху танней."},
+      "en": {"target_role": "At bazaar / cafe", "sub_note": "Friendly bargaining is normal at local bazaars", "native_hint": "How much is this? Could you make it a little cheaper, please?"},
+      "uz": {"target_role": "Bozor / kafeda", "sub_note": "Bozorda do‘stona savdolashish odatiy hol", "native_hint": "Bu qancha turadi? Iltimos, biroz arzonroq qilib bering."},
+      "zh": {"target_role": "在集市 / 餐厅", "sub_note": "在当地集市友好讲价是很正常的习惯", "native_hint": "这个多少钱？请便宜一点好吗？"}
+    },
+    "vsu_card_taxi_main": {
+      "by": {"target_role": "Кіроўцу таксі", "sub_note": "Арыенцір: прыпынак «ВДУ», галоўны корпус", "native_hint": "Давязіце, калі ласка, да галоўнага корпуса ВДУ імя Машэрава. Маскоўскі праспект, 33."},
+      "en": {"target_role": "To taxi driver", "sub_note": "Landmark: 'VSU' stop, main campus building", "native_hint": "Please take me to the main building of VSU named after Masherov, 33 Moskovsky Ave."},
+      "uz": {"target_role": "Taksi haydovchisiga", "sub_note": "Mo‘ljal: «VDU» bekati, bosh bino", "native_hint": "Iltimos, Masherov nomidagi VDU bosh binosiga (Moskovskiy shoh ko‘ch., 33) olib boring."},
+      "zh": {"target_role": "给出租车司机", "sub_note": "地标：“ВГУ”车站，主教学楼", "native_hint": "请送我到马舍罗夫维捷布斯克国立大学主楼（莫斯科大道 33号）。"}
+    },
+    "vsu_card_taxi_dorm": {
+      "by": {"target_role": "Кіроўцу таксі", "sub_note": "Студгарадок ВДУ (альбо вул. Церашковай, 18 для інт. № 6)", "native_hint": "Давязіце, калі ласка, да студэнцкага інтэрната ВДУ. Праспект Фрунзе, 29 / 33."},
+      "en": {"target_role": "To taxi driver", "sub_note": "VSU Student Campus (or 18 Tereshkovoy St. for Dorm #6)", "native_hint": "Please take me to the VSU student dormitory at 29/33 Frunze Ave."},
+      "uz": {"target_role": "Taksi haydovchisiga", "sub_note": "VDU talabalar shaharchasi (yoki 6-yotoqxona uchun Tereshkova, 18)", "native_hint": "Iltimos, VDU talabalar yotoqxonasiga (Frunze shoh ko‘ch., 29/33) olib boring."},
+      "zh": {"target_role": "给出租车司机", "sub_note": "VSU 学生宿舍区（6号楼请去 ул. Терешковой, 18）", "native_hint": "请送我到 VSU 学生宿舍（伏龙芝大道 29/33号）。"}
+    },
+    "vsu_card_ogim": {
+      "by": {"target_role": "Інспектару АГіМ", "sub_note": "Пры ўездзе праз РФ анлайн-рэгістрацыя недаступная — падаю асабіста", "native_hint": "Добры дзень. Я студэнт па абмене ў ВДУ імя Машэрава. Мне трэба аформіць часовую рэгістрацыю."},
+      "en": {"target_role": "To OGiM migration officer", "sub_note": "Entered via Russia — online registration unavailable, applying in person", "native_hint": "Hello. I am an exchange student at VSU named after Masherov. I need to complete temporary registration."},
+      "uz": {"target_role": "OGiM inspektoriga", "sub_note": "Rossiya orqali kirganman — onlayn ro‘yxat ishlamaydi, shaxsan topshirmoqdaman", "native_hint": "Salom. Men Masherov nomidagi VDU talabasiman. Menga vaqtinchalik ro‘yxatdan o‘tish kerak."},
+      "zh": {"target_role": "给移民局 (OGiM) 官员", "sub_note": "经俄罗斯入境无法在线登记，需现场办理", "native_hint": "您好，我是维捷布斯克国立大学的交换生，需要办理临时居留登记。"}
+    },
+    "bsu_card_taxi_ums": {
+      "by": {"target_role": "Кіроўцу таксі", "sub_note": "Побач з чыгуначным вакзалам «Мінск-Пасажырскі»", "native_hint": "Давязіце, калі ласка, да корпуса міжнародных адносін БДУ. Вуліца Ленінградская, 20."},
+      "en": {"target_role": "To taxi driver", "sub_note": "Right next to Minsk-Passazhirsky central railway station", "native_hint": "Please take me to BSU International Relations Building, 20 Leningradskaya St."},
+      "uz": {"target_role": "Taksi haydovchisiga", "sub_note": "«Minsk-Passajirskiy» temir yo‘l vokzali yonida", "native_hint": "Iltimos, BDU xalqaro munosabatlar binosiga (Leningradskaya ko‘ch., 20) olib boring."},
+      "zh": {"target_role": "给出租车司机", "sub_note": "明斯克中央火车站旁边", "native_hint": "请送我到白俄罗斯国立大学国际关系系楼（列宁格勒街 20号）。"}
+    },
+    "bsu_card_taxi_village": {
+      "by": {"target_role": "Кіроўцу таксі", "sub_note": "Маскоўскі раён г. Мінска, метро «Пятроўшчына»", "native_hint": "Давязіце, калі ласка, да Студэнцкай вёскі БДУ. Праспект Дзяржынскага, 97."},
+      "en": {"target_role": "To taxi driver", "sub_note": "Moskovsky District, Minsk (Petrovshchina metro)", "native_hint": "Please take me to BSU Student Village, 97 Dzerzhinskogo Ave."},
+      "uz": {"target_role": "Taksi haydovchisiga", "sub_note": "Minsk, Moskovskiy tumani («Petrovshchina» metrosi)", "native_hint": "Iltimos, BDU Talabalar shaharchasiga (Dzerjinskiy shoh ko‘ch., 97) olib boring."},
+      "zh": {"target_role": "给出租车司机", "sub_note": "明斯克莫斯科区（地铁彼得罗夫希纳站）", "native_hint": "请送我到 BSU 学生村（捷尔任斯基大道 97号）。"}
+    }
+  },
+  "erip_guides": {
+    "vsu_erip_dorm": {
+      "by": {
+        "title": "Аплата інтэрната ВДУ імя П. М. Машэрава",
+        "steps": ["Сістэма «Разлік» (АРІП)", "Адукацыя і развіццё", "Вышэйшая адукацыя", "г. Віцебск", "ВДУ імя Машэрава", "Інтэрнат"],
+        "input_hint": "Увядзіце асабовы рахунак студэнта (або нумар дагавора) і ПІБ плацельшчыка.",
+        "fee_note": "Чэк або нумар аперацыі АРІП захавайце — яго можа запытаць загадчык інтэрната.",
+        "source_title": "ВДУ імя П. М. Машэрава (vsu.by)"
+      },
+      "en": {
+        "title": "VSU dormitory payment (ERIP)",
+        "steps": ["ERIP system (Система «Расчёт» / ЕРИП)", "Education (Образование и развитие)", "Higher Education (Высшее образование)", "Vitebsk (г. Витебск)", "VSU Masherov (ВГУ имени Машерова)", "Dormitory (Общежитие)"],
+        "input_hint": "Enter your student personal account (or contract number) and full name.",
+        "fee_note": "Save the receipt or ERIP operation number for the dorm manager.",
+        "source_title": "VSU named after P. M. Masherov (vsu.by)"
+      },
+      "uz": {
+        "title": "VDU yotoqxonasi to‘lovi (ERIP)",
+        "steps": ["ERIP tizimi (Система «Расчёт» / ЕРИП)", "Ta’lim (Образование и развитие)", "Oliy ta’lim (Высшее образование)", "Vitebsk sh. (г. Витебск)", "VDU (ВГУ имени Машерова)", "Yotoqxona (Общежитие)"],
+        "input_hint": "Talaba shaxsiy hisob raqami (yoki shartnoma raqami) va F.I.Sh. ni kiriting.",
+        "fee_note": "Chek yoki ERIP operatsiya raqamini saqlab qo‘ying.",
+        "source_title": "VDU (vsu.by)"
+      },
+      "zh": {
+        "title": "VSU 宿舍费缴纳 (ERIP)",
+        "steps": ["ERIP 系统 (Система «Расчёт» / ЕРИП)", "教育与发展 (Образование и развитие)", "高等教育 (Высшее образование)", "维捷布斯克市 (г. Витебск)", "维捷布斯克国立大学 (ВГУ имени Машерова)", "宿舍 (Общежитие)"],
+        "input_hint": "请输入学生个人账号（或合同编号）及付款人姓名。",
+        "fee_note": "请保留电子回执或 ERIP 交易号供宿管核对。",
+        "source_title": "VSU (vsu.by)"
+      }
+    },
+    "vsu_erip_tuition": {
+      "by": {
+        "title": "Аплата навучання ў ВДУ імя П. М. Машэрава",
+        "steps": ["Сістэма «Разлік» (АРІП)", "Адукацыя і развіццё", "Вышэйшая адукацыя", "г. Віцебск", "ВДУ імя Машэрава", "Навучанне"],
+        "input_hint": "Увядзіце нумар дагавора / асабовы рахунак і праверце суму.",
+        "fee_note": "Аплаціць можна ў мабільным банку, інфакіёску або касе Беларусбанка.",
+        "source_title": "ВДУ імя П. М. Машэрава (vsu.by)"
+      },
+      "en": {
+        "title": "VSU tuition payment (ERIP)",
+        "steps": ["ERIP system (Система «Расчёт» / ЕРИП)", "Education (Образование и развитие)", "Higher Education (Высшее образование)", "Vitebsk (г. Витебск)", "VSU Masherov (ВГУ имени Машерова)", "Tuition (Обучение)"],
+        "input_hint": "Enter your contract / account number and double-check the amount.",
+        "fee_note": "Pay via mobile banking, self-service kiosk or any Belarusbank branch.",
+        "source_title": "VSU named after P. M. Masherov (vsu.by)"
+      },
+      "uz": {
+        "title": "VDU o‘qish to‘lovi (ERIP)",
+        "steps": ["ERIP tizimi (Система «Расчёт» / ЕРИП)", "Ta’lim (Образование и развитие)", "Oliy ta’lim (Высшее образование)", "Vitebsk sh. (г. Витебск)", "VDU (ВГУ имени Машерова)", "O‘qish (Обучение)"],
+        "input_hint": "Shartnoma / shaxsiy hisob raqamini kiriting va summani tekshiring.",
+        "fee_note": "Mobil bank, infokiosk yoki Belarusbank kassasida to‘lash mumkin.",
+        "source_title": "VDU (vsu.by)"
+      },
+      "zh": {
+        "title": "VSU 学费缴纳 (ERIP)",
+        "steps": ["ERIP 系统 (Система «Расчёт» / ЕРИП)", "教育与发展 (Образование и развитие)", "高等教育 (Высшее образование)", "维捷布斯克市 (г. Витебск)", "维捷布斯克国立大学 (ВГУ имени Машерова)", "学费 (Обучение)"],
+        "input_hint": "请输入合同号/个人账号并核对金额。",
+        "fee_note": "可通过手机银行、自助机或白俄罗斯银行柜台缴费。",
+        "source_title": "VSU (vsu.by)"
+      }
+    },
+    "vitebsk_erip_ogim_okt": {
+      "by": {
+        "title": "Дзяржпошліна АГіМ Кастрычніцкага раёна (інтэрнаты ВДУ)",
+        "steps": ["Сістэма «Разлік» (АРІП)", "МУС", "Грамадзянства і міграцыя", "Віцебская вобласць", "Віцебск (Кастрычніцкі р-н) / АГіМ Кастрычніцкага РАУС", "Часовае знаходжанне (Рэгістрацыя замежнікаў)"],
+        "input_hint": "Увядзіце нумар пашпарта замежнага грамадзяніна. Захавайце нумар аперацыі АРІП.",
+        "fee_note": "Пры прамым уездзе (не праз РФ) рэгістрацыя на e-pasluga.by бясплатная.",
+        "source_title": "МУС РБ / Віцебскі аблвыканкам"
+      },
+      "en": {
+        "title": "State fee — Oktyabrsky District OGiM (VSU dorms)",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "MVD (МВД)", "Citizenship & Migration (Гражданство и миграция)", "Vitebsk Region (Витебская область)", "Oktyabrsky District OGiM (Октябрьский р-н)", "Temporary Stay (Временное пребывание)"],
+        "input_hint": "Enter the foreign passport number and save the ERIP transaction ID for the officer.",
+        "fee_note": "Direct entry into Belarus (not via Russia) allows free registration on e-pasluga.by.",
+        "source_title": "MIA Belarus / Vitebsk Region"
+      },
+      "uz": {
+        "title": "Oktyabrskiy tumani OGiM davlat boji (VDU yotoqxonalari)",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "IIV (МВД)", "Fuqarolik va migratsiya (Гражданство и миграция)", "Vitebsk viloyati (Витебская область)", "Oktyabrskiy tumani OGiM (Октябрьский р-н)", "Vaqtinchalik bo‘lish (Временное пребывание)"],
+        "input_hint": "Xorijiy pasport raqamini kiriting va ERIP operatsiya raqamini saqlang.",
+        "fee_note": "To‘g‘ridan-to‘g‘ri kirilganda (Rossiyasiz) e-pasluga.by da ro‘yxat bepul.",
+        "source_title": "Belarus IIV"
+      },
+      "zh": {
+        "title": "维捷布斯克十月区移民局规费（VSU 宿舍）",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "内务部 (МВД)", "国籍与移民 (Гражданство и миграция)", "维捷布斯克州 (Витебская область)", "十月区移民局 (Октябрьский р-н)", "临时居留登记 (Временное пребывание)"],
+        "input_hint": "请输入外国护照号码并保存 ERIP 交易号以备查验。",
+        "fee_note": "直飞入境白俄罗斯（不经俄罗斯）可在 e-pasluga.by 免费办理。",
+        "source_title": "白俄罗斯内务部"
+      }
+    },
+    "vitebsk_erip_ogim_perv": {
+      "by": {
+        "title": "Дзяржпошліна АГіМ Першамайскага раёна (пр-т Маскоўскі, Чкалава)",
+        "steps": ["Сістэма «Разлік» (АРІП)", "МУС", "Грамадзянства і міграцыя", "Віцебская вобласць", "Віцебск (Першамайскі р-н) / АГіМ Першамайскага РАУС", "Часовае знаходжанне (Рэгістрацыя замежнікаў)"],
+        "input_hint": "Увядзіце нумар пашпарта замежнага грамадзяніна і запішыце нумар транзакцыі АРІП.",
+        "fee_note": "Патрэбна пры асабістым звароце ў АГіМ на пр-це Будаўнікоў, 12.",
+        "source_title": "МУС РБ / Віцебскі аблвыканкам"
+      },
+      "en": {
+        "title": "State fee — Pervomaysky District OGiM (Moskovsky Ave., Chkalova)",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "MVD (МВД)", "Citizenship & Migration (Гражданство и миграция)", "Vitebsk Region (Витебская область)", "Pervomaysky District OGiM (Первомайский р-н)", "Temporary Stay (Временное пребывание)"],
+        "input_hint": "Enter your passport number and write down the ERIP transaction ID.",
+        "fee_note": "Required for in-person filing at 12 Stroiteley Ave. (including entry via Russia).",
+        "source_title": "MIA Belarus / Vitebsk Region"
+      },
+      "uz": {
+        "title": "Pervomayskiy tumani OGiM davlat boji (Moskovskiy, Chkalova)",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "IIV (МВД)", "Fuqarolik va migratsiya (Гражданство и миграция)", "Vitebsk viloyati (Витебская область)", "Pervomayskiy tumani OGiM (Первомайский р-н)", "Vaqtinchalik bo‘lish (Временное пребывание)"],
+        "input_hint": "Pasport raqamini kiriting va ERIP tranzaksiya raqamini yozib oling.",
+        "fee_note": "Stroiteley shoh ko‘ch., 12 manzilidagi OGiM ga shaxsan borishda kerak.",
+        "source_title": "Belarus IIV"
+      },
+      "zh": {
+        "title": "维捷布斯克五一区移民局规费（莫斯科大道/契卡洛夫街）",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "内务部 (МВД)", "国籍与移民 (Гражданство и миграция)", "维捷布斯克州 (Витебская область)", "五一区移民局 (Первомайский р-н)", "临时居留登记 (Временное пребывание)"],
+        "input_hint": "请输入外国护照号码并记录 ERIP 交易号。",
+        "fee_note": "亲自前往 пр-т Строителей, 12 办理登记（含经俄罗斯入境）时需缴纳。",
+        "source_title": "白俄罗斯内务部"
+      }
+    },
+    "bsu_erip_dorm": {
+      "by": {
+        "title": "Аплата інтэрната БДУ праз АРІП",
+        "steps": ["Сістэма «Разлік» (АРІП)", "Адукацыя і развіццё", "Вышэйшая адукацыя", "г. Мінск", "БДУ", "Інтэрнат"],
+        "input_hint": "Увядзіце нумар асабовага рахунку пражываючага ў Студгарадку БДУ.",
+        "fee_note": "Захавайце электронны чэк з нумарам аперацыі АРІП.",
+        "source_title": "БДУ (bsu.by)"
+      },
+      "en": {
+        "title": "BSU dormitory payment via ERIP",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "Education (Образование и развитие)", "Higher Education (Высшее образование)", "Minsk (г. Минск)", "BSU (БГУ)", "Dormitory (Общежитие)"],
+        "input_hint": "Enter your personal account number in the BSU Student Campus.",
+        "fee_note": "Keep the electronic receipt with the ERIP transaction ID.",
+        "source_title": "BSU (bsu.by)"
+      },
+      "uz": {
+        "title": "BDU yotoqxonasi to‘lovi (ERIP)",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "Ta’lim (Образование и развитие)", "Oliy ta’lim (Высшее образование)", "Minsk (г. Минск)", "BDU (БГУ)", "Yotoqxona (Общежитие)"],
+        "input_hint": "BDU Talabalar shaharchasidagi shaxsiy hisob raqamingizni kiriting.",
+        "fee_note": "ERIP operatsiya raqami yozilgan chekni saqlang.",
+        "source_title": "BDU (bsu.by)"
+      },
+      "zh": {
+        "title": "BSU 宿舍费缴纳 (ERIP)",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "教育与发展 (Образование и развитие)", "高等教育 (Высшее образование)", "明斯克 (г. Минск)", "白俄罗斯国立大学 (БГУ)", "宿舍 (Общежитие)"],
+        "input_hint": "请输入在 BSU 学生村的个人住宿账号。",
+        "fee_note": "请保存带有 ERIP 交易号的电子回执。",
+        "source_title": "BSU (bsu.by)"
+      }
+    },
+    "minsk_erip_ogim": {
+      "by": {
+        "title": "Дзяржпошліна АГіМ г. Мінска (рэгістрацыя / РВП)",
+        "steps": ["Сістэма «Разлік» (АРІП)", "МУС", "Грамадзянства і міграцыя", "Для замежнікаў без віду на жыхарства", "г. Мінск (выберыце свой раён)", "Часовае знаходжанне або Часовае пражыванне"],
+        "input_hint": "Увядзіце серыю і нумар пашпарта лацініцай.",
+        "fee_note": "Запішыце ўліковы нумар аперацыі АРІП для інспектара АГіМ.",
+        "source_title": "ГУУС Мінгарвыканкама / МУС РБ"
+      },
+      "en": {
+        "title": "Minsk OGiM state fee (registration / RVP)",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "MVD (МВД)", "Citizenship & Migration (Гражданство и миграция)", "Foreigners without PR (Для иностранцев без ВНЖ)", "Minsk — pick your district (г. Минск)", "Temporary stay or residence"],
+        "input_hint": "Enter your passport series and number in Latin letters.",
+        "fee_note": "Record the ERIP transaction ID to show the OGiM officer.",
+        "source_title": "Minsk Police / MIA Belarus"
+      },
+      "uz": {
+        "title": "Minsk sh. OGiM davlat boji (ro‘yxat / RVP)",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "IIV (МВД)", "Fuqarolik va migratsiya (Гражданство и миграция)", "Doimiy yashash guvohnomasisiz xorijliklar", "Minsk — tumaningizni tanlang (г. Минск)", "Vaqtinchalik bo‘lish yoki yashash"],
+        "input_hint": "Pasport seriyasi va raqamini lotin harflarida kiriting.",
+        "fee_note": "OGiM inspektori uchun ERIP operatsiya raqamini yozib oling.",
+        "source_title": "Minsk IIB / Belarus IIV"
+      },
+      "zh": {
+        "title": "明斯克移民局 (OGiM) 规费（登记 / 居留）",
+        "steps": ["ERIP (Система «Расчёт» / ЕРИП)", "内务部 (МВД)", "国籍与移民 (Гражданство и миграция)", "无永居外国人 (Для иностранцев без ВНЖ)", "明斯克市 — 选择所属区 (г. Минск)", "临时停留或临时居留"],
+        "input_hint": "请用拉丁字母输入护照系列号及号码。",
+        "fee_note": "请记录 ERIP 交易号供移民官核验。",
+        "source_title": "明斯克警局 / 白俄罗斯内务部"
+      }
+    },
+    "uz_emehmon_fee": {
+      "by": {
+        "title": "Аплата турыстычнага збору (самастойная рэгістрацыя)",
+        "steps": ["Адкрыйце партал emehmon.uz", "Увайдзіце як прымаючая асоба або турыст", "Укажыце даныя пашпарта, даты і адрас", "Аплаціце збор анлайн (Uzcard / Humo / Visa / Mastercard)", "Спампуйце электронны талон рэгістрацыі"],
+        "input_hint": "У гатэлі рэгістрацыю афармляе адміністрацыя — асобна плаціць не трэба.",
+        "fee_note": "Захоўвайце талон да пашпартнага кантролю пры вылеце.",
+        "source_title": "E-mehmon (emehmon.uz)"
+      },
+      "en": {
+        "title": "Tourist fee payment (self-registration in Uzbekistan)",
+        "steps": ["Open emehmon.uz", "Sign in as host or independent traveler", "Enter passport details, dates and address", "Pay tourist fee online (Uzcard / Humo / Visa / Mastercard)", "Download the electronic registration slip"],
+        "input_hint": "Hotels register you automatically — no separate payment on the website is needed.",
+        "fee_note": "Keep the slip until passport control on departure.",
+        "source_title": "E-mehmon (emehmon.uz)"
+      },
+      "uz": {
+        "title": "Turistik yig‘im to‘lovi (mustaqil ro‘yxatdan o‘tish)",
+        "steps": ["emehmon.uz portalini oching", "Mezbon yoki sayyoh sifatida kiring", "Pasport ma’lumotlari, sana va manzilni kiriting", "Yig‘imni onlayn to‘lang (Uzcard / Humo / Visa / Mastercard)", "Elektron ro‘yxat talonini yuklab oling"],
+        "input_hint": "Mehmonxonada ro‘yxatni ma’muriyat qiladi — saytda alohida to‘lash shart emas.",
+        "fee_note": "Talonni uchish paytidagi pasport nazoratigacha saqlang.",
+        "source_title": "E-mehmon (emehmon.uz)"
+      },
+      "zh": {
+        "title": "缴纳乌兹别克斯坦旅游税（自助登记）",
+        "steps": ["打开 emehmon.uz", "选择房东或自由行旅客身份登录", "填写护照信息、日期和住址", "在线支付旅游税 (Uzcard / Humo / Visa / Mastercard)", "下载电子登记回执"],
+        "input_hint": "入住酒店由前台统一办理，无需在网站单独缴费。",
+        "fee_note": "请保留回执至离境边检。",
+        "source_title": "E-mehmon (emehmon.uz)"
+      }
+    }
+  },
+  "phrase_situations": {
+    "Аптека": {"by": "Аптэка", "en": "Pharmacy", "uz": "Dorixona", "zh": "药店"},
+    "Транспорт": {"by": "Транспарт", "en": "Transport", "uz": "Transport", "zh": "交通"},
+    "Документы / ОГиМ": {"by": "Дакументы / АГіМ", "en": "Documents / OGiM", "uz": "Hujjatlar / OGiM", "zh": "证件 / 移民局"},
+    "Оплата / ЕРИП": {"by": "Аплата / АРІП", "en": "Payment / ERIP", "uz": "To‘lov / ERIP", "zh": "缴费 / ERIP"},
+    "Повседневное": {"by": "Штодзённае", "en": "Everyday", "uz": "Kundalik", "zh": "日常用语"},
+    "Приветствие": {"by": "Прывітанне", "en": "Greeting", "uz": "Salomlashish", "zh": "问候"},
+    "На базаре": {"by": "На базары", "en": "At the bazaar", "uz": "Bozorda", "zh": "在集市"},
+    "В мечети / на экскурсии": {"by": "У мячэці / на экскурсіі", "en": "Mosque / sightseeing", "uz": "Masjidda / ekskursiyada", "zh": "清真寺 / 游览"},
+    "Навигация": {"by": "Навігацыя", "en": "Directions", "uz": "Yo‘nalish so‘rash", "zh": "问路"}
+  },
+  "sos_contacts": {
+    "Единый номер экстренных служб / МЧС": {
+      "by": {"title": "Адзіны нумар экстранных службаў / МНС", "note": "Кругласутачна, працуе нават без SIM-карткі"},
+      "en": {"title": "Emergency Services / Rescue (112)", "note": "24/7, works even without a SIM card"},
+      "uz": {"title": "Yagona favqulodda xizmat / FVV (112)", "note": "24/7, SIM-kartasiz ham ishlaydi"},
+      "zh": {"title": "紧急救援统一电话 (112)", "note": "24小时，无 SIM 卡亦可拨打"}
+    },
+    "Милиция": {
+      "by": {"title": "Міліцыя", "note": "Кругласутачна"},
+      "en": {"title": "Police", "note": "24/7"},
+      "uz": {"title": "Militsiya / Politsiya", "note": "24/7"},
+      "zh": {"title": "警察", "note": "24小时"}
+    },
+    "Скорая медицинская помощь": {
+      "by": {"title": "Хуткая медыцынская дапамога", "note": "Кругласутачна, экстранны выклік бясплатны"},
+      "en": {"title": "Ambulance", "note": "24/7, emergency calls are free"},
+      "uz": {"title": "Tez tibbiy yordam", "note": "24/7, shoshilinch chaqiruv bepul"},
+      "zh": {"title": "急救中心", "note": "24小时，紧急呼叫免费"}
+    },
+    "Департамент по гражданству и миграции МВД РБ": {
+      "by": {"title": "Дэпартамент па грамадзянстве і міграцыі МУС РБ", "note": "Даведачная лінія па пытаннях знаходжання замежнікаў"},
+      "en": {"title": "Citizenship & Migration Department (MIA Belarus)", "note": "Information line on foreign stay rules"},
+      "uz": {"title": "Belarus IIV Fuqarolik va migratsiya departamenti", "note": "Xorijliklar bo‘lishi bo‘yicha ma’lumot liniyasi"},
+      "zh": {"title": "白俄罗斯内务部国籍与移民局", "note": "外国人居留政策咨询热线"}
+    },
+    "Посольство КНР в Республике Беларусь": {
+      "by": {"title": "Пасольства КНР у Рэспубліцы Беларусь", "note": "г. Мінск, вул. Берасцянская, 22"},
+      "en": {"title": "Embassy of China in Belarus", "note": "Minsk, 22 Berestyanskaya St."},
+      "uz": {"title": "XXR ning Belarusdagi elchixonasi", "note": "Minsk sh., Berestyanskaya ko‘ch., 22"},
+      "zh": {"title": "中国驻白俄罗斯大使馆", "note": "明斯克市 别列斯佳恩街 22号 (ул. Берестянская, 22)"}
+    },
+    "Посольство Российской Федерации в РБ": {
+      "by": {"title": "Пасольства Расійскай Федэрацыі ў РБ", "note": "г. Мінск, вул. Нававіленская, 1А"},
+      "en": {"title": "Embassy of Russia in Belarus", "note": "Minsk, 1A Novovilenskaya St."},
+      "uz": {"title": "Rossiya Federatsiyasining Belarusdagi elchixonasi", "note": "Minsk sh., Novovilenskaya ko‘ch., 1A"},
+      "zh": {"title": "俄罗斯驻白俄罗斯大使馆", "note": "明斯克市 新维连街 1A号 (ул. Нововиленская, 1А)"}
+    },
+    "Посольство Республики Узбекистан в РБ": {
+      "by": {"title": "Пасольства Рэспублікі Узбекістан у РБ", "note": "г. Мінск, вул. Пакроўская, 24"},
+      "en": {"title": "Embassy of Uzbekistan in Belarus", "note": "Minsk, 24 Pokrovskaya St."},
+      "uz": {"title": "O‘zbekiston Respublikasining Belarusdagi elchixonasi", "note": "Minsk sh., Pokrovskaya ko‘ch., 24"},
+      "zh": {"title": "乌兹别克斯坦驻白俄罗斯大使馆", "note": "明斯克市 波克罗夫街 24号 (ул. Покровская, 24)"}
+    },
+    "Посольство Республики Казахстан в РБ": {
+      "by": {"title": "Пасольства Рэспублікі Казахстан у РБ", "note": "г. Мінск, пр-т Пераможцаў, 67"},
+      "en": {"title": "Embassy of Kazakhstan in Belarus", "note": "Minsk, 67 Pobediteley Ave."},
+      "uz": {"title": "Qozog‘iston Respublikasining Belarusdagi elchixonasi", "note": "Minsk sh., Pobediteley shoh ko‘ch., 67"},
+      "zh": {"title": "哈萨克斯坦驻白俄罗斯大使馆", "note": "明斯克市 胜利者大道 67号 (пр-т Победителей, 67)"}
+    },
+    "Посольство Туркменистана в РБ": {
+      "by": {"title": "Пасольства Туркменістана ў РБ", "note": "г. Мінск, пр-т Пераможцаў, 69"},
+      "en": {"title": "Embassy of Turkmenistan in Belarus", "note": "Minsk, 69 Pobediteley Ave."},
+      "uz": {"title": "Turkmanistonning Belarusdagi elchixonasi", "note": "Minsk sh., Pobediteley shoh ko‘ch., 69"},
+      "zh": {"title": "土库曼斯坦驻白俄罗斯大使馆", "note": "明斯克市 胜利者大道 69号 (пр-т Победителей, 69)"}
+    },
+    "Пожарная / МЧС": {
+      "by": {"title": "Пажарная / МНС", "note": "Кругласутачна"},
+      "en": {"title": "Fire / Emergency Rescue", "note": "24/7"},
+      "uz": {"title": "Yong‘in xavfsizligi / FVV", "note": "24/7"},
+      "zh": {"title": "火警 / 应急救援", "note": "24小时"}
+    },
+    "Милиция / ОВД": {
+      "by": {"title": "Міліцыя / АУС", "note": "Турыстычная паліцыя ў турыстычных гарадах"},
+      "en": {"title": "Police", "note": "Tourist police available in major tourist cities"},
+      "uz": {"title": "Militsiya / IIB", "note": "Sayyohlik shaharlarida turistik politsiya mavjud"},
+      "zh": {"title": "警察", "note": "主要旅游城市设有旅游警察"}
+    },
+    "Скорая помощь": {
+      "by": {"title": "Хуткая дапамога", "note": "Кругласутачна"},
+      "en": {"title": "Ambulance", "note": "24/7"},
+      "uz": {"title": "Tez yordam", "note": "24/7"},
+      "zh": {"title": "急救车", "note": "24小时"}
+    },
+    "Посольство Республики Беларусь в Ташкенте": {
+      "by": {"title": "Пасольства Рэспублікі Беларусь у Ташкенце", "note": "вул. Ях'ё Гулямава, 75, Ташкент"},
+      "en": {"title": "Embassy of Belarus in Tashkent", "note": "75 Yahyo Gulyamov St., Tashkent"},
+      "uz": {"title": "Belarus Respublikasining Toshkentdagi elchixonasi", "note": "Toshkent sh., Yahyo G‘ulomov ko‘ch., 75"},
+      "zh": {"title": "白俄罗斯驻塔什干大使馆", "note": "塔什干 Yahyo Gulyamov 街 75号"}
+    }
+  }
+}
